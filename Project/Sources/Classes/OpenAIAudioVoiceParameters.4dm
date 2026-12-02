@@ -6,13 +6,13 @@ property audio_sample : Variant
 // The ID of the consent recording that authorizes the creation of the voice from `audio_sample`, ie. cons_1234
 property consent : Text
 
-// The file name of `audio_sample` when it is a blob, to identify its format
+// The file name of `audio_sample` sent to the server, ie. "sample.wav": its extension tells the audio format. By default the name of the file, or deduced from the content of a blob.
 property filename : Text
 
 // A description of the desired voice, to create it without audio sample
 property prompt : Text
 
-// "audio_sample" or "prompt". By default deduced from the other parameters.
+// "audio_sample" or "prompt". Not sent by default: the server then uses "audio_sample" (OpenAI).
 property type : Text
 
 // The model that creates the voice from the `prompt`. Default: auto

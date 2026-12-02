@@ -1,6 +1,6 @@
 # OpenAIAudioVoiceDeletedResult
 
-The `OpenAIAudioVoiceDeletedResult` class contains the result of the deletion of a [voice](OpenAIAudioVoicesAPI.md#delete) or of a [consent recording](OpenAIAudioVoiceConsentsAPI.md#delete).
+The `OpenAIAudioVoiceDeletedResult` class contains the result of the deletion of a [voice](OpenAIAudioVoicesAPI.md#delete). For a consent recording, see [OpenAIAudioVoiceConsentDeletedResult](OpenAIAudioVoiceConsentDeletedResult.md).
 
 ## Inherits
 
@@ -15,4 +15,3 @@ The `OpenAIAudioVoiceDeletedResult` class contains the result of the deletion of
 ## See also
 
 - [OpenAIAudioVoicesAPI](OpenAIAudioVoicesAPI.md)
-- [OpenAIAudioVoiceConsentsAPI](OpenAIAudioVoiceConsentsAPI.md)

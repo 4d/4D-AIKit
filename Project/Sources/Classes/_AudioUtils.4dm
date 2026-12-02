@@ -33,6 +33,7 @@ Function filename($blob : 4D.Blob) : Text
 	return "audio."+This.format($blob)
 
 	// The part to send an audio file or blob in a multipart request, Null if it is not one of them.
+	// $filename, if any, is the file name sent to the server: its extension tells the audio format.
 Function filePart($file : Variant; $filename : Text) : Object
 	Case of
 		: (Value type($file)=Is BLOB)

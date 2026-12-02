@@ -44,10 +44,10 @@ var $params:=cs.AIKit.OpenAIAudioSpeechParameters.new()
 $params.response_format:="wav"
 $params.speed:=0.9
 
-var $result:=$client.audio.speech("Hello world"; "tts-1"; "alloy"; $params)
+var $result:=$client.audio.speech.create("Hello world"; "speech"; "alloy"; $params)
 ```
 
-With instructions (gpt-4o-mini-tts):
+With instructions:
 
 ```4d
 var $params:=cs.AIKit.OpenAIAudioSpeechParameters.new({
@@ -55,7 +55,7 @@ var $params:=cs.AIKit.OpenAIAudioSpeechParameters.new({
     response_format: "mp3"
 })
 
-var $result:=$client.audio.speech("Great news everyone!"; "gpt-4o-mini-tts"; "coral"; $params)
+var $result:=$client.audio.speech.create("Great news everyone!"; "speech"; "coral"; $params)
 ```
 
 ## See also

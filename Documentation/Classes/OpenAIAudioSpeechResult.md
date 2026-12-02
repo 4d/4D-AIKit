@@ -27,16 +27,16 @@ Returns the generated audio as a blob, or `Null` if there is no audio, ie. if th
 #### Example
 
 ```4d
-var $result:=$client.audio.speech("Hello world"; "tts-1"; "alloy")
+var $result:=$client.audio.speech.create("Hello world"; "speech"; "alloy")
 
 var $blob:=$result.asBlob()
 ```
 
 ---
 
-### saveAudioToDisk()
+### saveToDisk()
 
-**saveAudioToDisk**(*file* : 4D.File) : Boolean
+**saveToDisk**(*file* : 4D.File) : Boolean
 
 Saves the generated audio to disk.
 
@@ -48,10 +48,10 @@ Saves the generated audio to disk.
 #### Example
 
 ```4d
-var $result:=$client.audio.speech("Welcome to our application"; "tts-1-hd"; "nova")
+var $result:=$client.audio.speech.create("Welcome to our application"; "speech"; "nova")
 
 If ($result.success)
-    var $saved:=$result.saveAudioToDisk(Folder(fk desktop folder).file("welcome.mp3"))
+    var $saved:=$result.saveToDisk(Folder(fk desktop folder).file("welcome.mp3"))
     If ($saved)
         ALERT("Audio saved successfully!")
     End if
@@ -62,9 +62,9 @@ With custom format:
 
 ```4d
 var $params:=cs.AIKit.OpenAIAudioSpeechParameters.new({response_format: "wav"})
-var $result:=$client.audio.speech("Test audio"; "tts-1"; "echo"; $params)
+var $result:=$client.audio.speech.create("Test audio"; "speech"; "echo"; $params)
 
-$result.saveAudioToDisk(Folder(fk desktop folder).file("test.wav"))
+$result.saveToDisk(Folder(fk desktop folder).file("test.wav"))
 ```
 
 ## See also

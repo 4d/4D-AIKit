@@ -1,12 +1,12 @@
-// Deletion status of a voice or of a voice consent
+// Deletion status of a voice
 
-// The ID of the deleted object
+// The ID of the deleted voice
 property id : Text
 
-// Whether the object was successfully deleted
+// Whether the voice was successfully deleted
 property deleted : Boolean
 
-// The object type, ie. "audio.voice.deleted" or "audio.voice_consent"
+// The object type, which is always "audio.voice.deleted"
 property object : Text
 
 Class constructor($object : Object)

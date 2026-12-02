@@ -23,7 +23,7 @@ Servers do not agree on the name of the identifier. `id` is filled with the firs
 
 | Property    | Type           | Description |
 |-------------|----------------|-------------|
-| `reference` | Text or Object | The value to pass as *voice* of [speech()](OpenAIAudioAPI.md#speech): `{id: "voice_1234"}` for an OpenAI custom voice, otherwise the `id`. |
+| `reference` | Text or Object | The value to pass as *voice* of [speech.create()](OpenAIAudioSpeechAPI.md#create): `{id: "voice_1234"}` for an OpenAI custom voice, otherwise the `id`. |
 
 ## See also
 

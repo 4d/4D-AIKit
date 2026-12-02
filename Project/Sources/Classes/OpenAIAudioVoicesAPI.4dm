@@ -18,7 +18,7 @@ Class constructor($client : cs.OpenAI)
 * @param $name {Text} The name of the voice (required)
 * @param $parameters {cs.OpenAIAudioVoiceParameters} `audio_sample` and `consent`, or `prompt` (required)
 * @return {cs.OpenAIAudioVoiceResult} Result containing the voice
-* @throws Error if name is empty, or without valid audio_sample or prompt
+* @throws Error if name is empty, or if audio_sample is set but is not 4D.File or 4D.Blob
 */
 Function create($name : Text; $parameters : cs.OpenAIAudioVoiceParameters) : cs.OpenAIAudioVoiceResult
 	If (Length($name)=0)
@@ -37,21 +37,14 @@ Function create($name : Text; $parameters : cs.OpenAIAudioVoiceParameters) : cs.
 		
 		var $part:=cs._AudioUtils.me.filePart($parameters.audio_sample; String($parameters.filename))
 		If ($part=Null)
-			throw(1; "Expected a 4D.File or a 4D.Blob/Blob for `audio_sample`")
+			throw(1; "Expected a 4D.File or 4D.Blob/Blob for `audio_sample`")
 		End if 
 		
 		$result:=This._client._postFiles("/audio/voices"; $body; {audio_sample: $part}; $parameters; cs.OpenAIAudioVoiceResult)
 		
 	Else 
 		
-		If (Length(String($parameters.prompt))=0)
-			throw(1; "Expected an `audio_sample` or a `prompt`")
-		End if 
-		
-		If ($body.type=Null)
-			$body.type:="prompt"
-		End if 
-		
+		// sent as is: the server checks that the options match the `type`
 		$result:=This._client._post("/audio/voices"; $body; $parameters; cs.OpenAIAudioVoiceResult)
 		
 	End if 
@@ -89,7 +82,7 @@ Function delete($voiceId : Text; $parameters : cs.OpenAIParameters) : cs.OpenAIA
 	return $result
 	
 /*
-* List the voices to use with speech().
+* List the voices to use with speech.create().
 *
 * A server like OpenAI has no endpoint for that: the result is then its well-known voices,
 * followed by the custom voices of the client, without any request.

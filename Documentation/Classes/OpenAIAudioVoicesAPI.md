@@ -1,13 +1,13 @@
 # OpenAIAudioVoicesAPI
 
-The `OpenAIAudioVoicesAPI` manages the text-to-speech voices: create or delete a custom voice, and list the voices to use with [speech()](OpenAIAudioAPI.md#speech).
+The `OpenAIAudioVoicesAPI` manages the text-to-speech voices: create or delete a custom voice, and list the voices to use with [speech.create()](OpenAIAudioSpeechAPI.md#create).
 
 It is available with `$client.audio.voices`.
 
 https://developers.openai.com/api/reference/resources/audio/subresources/voices
 
 > [!NOTE]
-> With OpenAI, a voice created from an audio sample is limited to eligible customers, and requires a [consent recording](OpenAIAudioVoiceConsentsAPI.md). A voice created from a prompt works only with GPT-Live, not with `speech()`.
+> With OpenAI, a voice created from an audio sample is limited to eligible customers, and requires a [consent recording](OpenAIAudioVoiceConsentsAPI.md). A voice created from a prompt works only with GPT-Live, not with `speech.create()`.
 
 ## Properties
 
@@ -26,27 +26,27 @@ Creates a custom voice, from an audio sample with its consent recording, or from
 | Parameter       | Type                                                        | Description |
 |-----------------|-------------------------------------------------------------|-------------|
 | *name*          | Text                                                        | The name of the voice. |
-| *parameters*    | [OpenAIAudioVoiceParameters](OpenAIAudioVoiceParameters.md) | `audio_sample` and `consent`, or `prompt`. |
+| *parameters*    | [OpenAIAudioVoiceParameters](OpenAIAudioVoiceParameters.md) | `audio_sample` and `consent`, or `type: "prompt"` and `prompt`. |
 | Function result | [OpenAIAudioVoiceResult](OpenAIAudioVoiceResult.md)         | The result containing the voice. |
 
-An error is thrown if *name* is empty, or without valid `audio_sample` or `prompt`.
+An error is thrown if *name* is empty, or if `audio_sample` is set but is not a file or a blob. The other options are sent as is: the server checks that they match the `type` (OpenAI: `audio_sample` by default), and returns an [error](OpenAIError.md) in the result otherwise.
 
 If success, the voice is added to the [custom voices](#custom-voices) of the client. With an [asynchronous call](../asynchronous-call.md), do it in your callback with `add()`.
 
 ```4d
 // a consent recording, then the voice
-var $consent:=$client.audio.voiceConsents.create("John Doe"; "en-US"; File("/RESOURCES/audio/consent.wav")).consent
+var $consent:=$client.audio.voiceConsents.create(File("/RESOURCES/audio/consent.wav"); "John Doe"; "en-US").consent
 
 var $result:=$client.audio.voices.create("John"; {audio_sample: File("/RESOURCES/audio/sample.wav"); consent: $consent.id})
 If ($result.success)
-    var $speech:=$client.audio.speech("Hello"; "gpt-4o-mini-tts"; $result.voice.reference)  // {id: "voice_1234"}
+    var $speech:=$client.audio.speech.create("Hello"; "speech"; $result.voice.reference)  // {id: "voice_1234"}
 End if
 ```
 
 From a prompt:
 
 ```4d
-var $result:=$client.audio.voices.create("Warm narrator"; {prompt: "A warm, calm narrator with a low voice"})
+var $result:=$client.audio.voices.create("Warm narrator"; {type: "prompt"; prompt: "A warm, calm narrator with a low voice"})
 ```
 
 ### delete()
@@ -74,7 +74,7 @@ End if
 
 **list**(*parameters* : OpenAIAudioVoiceListParameters) : OpenAIAudioVoiceListResult
 
-Lists the voices to use with `speech()`.
+Lists the voices to use with `speech.create()`.
 
 | Parameter       | Type                                                                | Description |
 |-----------------|---------------------------------------------------------------------|-------------|
@@ -96,7 +96,7 @@ For each ($voice; $voices)
     // $voice.id -> "alloy", $voice.name -> "Alloy"
 End for each
 
-var $result:=$client.audio.speech("Hello"; "gpt-4o-mini-tts"; $voices[0].reference)
+var $result:=$client.audio.speech.create("Hello"; "speech"; $voices[0].reference)
 ```
 
 Only the voices of a model:

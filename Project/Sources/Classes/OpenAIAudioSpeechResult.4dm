@@ -22,9 +22,9 @@ Function get mimeType() : Text
 	End if
 	return String:C10(This:C1470.headers["content-type"])  // `headers` keys are in lowercase, whatever the server sends
 
-	// Save the audio to disk
+	// Save the audio to disk, whatever the extension of the file. An existing file is replaced.
 	// Returns false if audio data could not be retrieved
-Function saveAudioToDisk($file : 4D:C1709.File) : Boolean
+Function saveToDisk($file : 4D:C1709.File) : Boolean
 	If (Not:C34(Asserted:C1132($file#Null:C1517; "You must provide a non null file")))
 		return False:C215
 	End if

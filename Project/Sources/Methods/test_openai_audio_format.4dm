@@ -23,6 +23,10 @@ ASSERT:C1129($speechBody.speed=10; "Speed is not limited on client side")
 // MARK:- parameters: filename is not a body field
 $transcriptionBody:=cs:C1710.OpenAIAudioTranscriptionParameters.new({filename: "a.wav"}).body()
 ASSERT:C1129(Not:C34(OB Is defined:C1231($transcriptionBody; "filename")); "filename must not be sent as a field")
+$transcriptionBody:=cs:C1710.OpenAIAudioTranscriptionParameters.new({}).body()
+ASSERT:C1129(Not:C34(OB Is defined:C1231($transcriptionBody; "temperature")); "temperature not set must not be sent")
+$transcriptionBody:=cs:C1710.OpenAIAudioTranscriptionParameters.new({temperature: 0}).body()
+ASSERT:C1129($transcriptionBody.temperature=0; "temperature 0 is sent when set")
 
 // MARK:- multipart encoding
 $transcriptionBody:=cs:C1710.OpenAIAudioTranscriptionParameters.new({\
@@ -99,13 +103,15 @@ $part:=cs:C1710._AudioUtils.me.filePart(4D:C1709.Blob.new($bytes); "voice.opus")
 ASSERT:C1129($part.filename="voice.opus"; "Given filename wins over signature: "+$part.filename)
 $part:=cs:C1710._AudioUtils.me.filePart(File:C1566("/PACKAGE/sample.wav"); "")
 ASSERT:C1129($part.filename="sample.wav"; "File keeps its name: "+$part.filename)
+$part:=cs:C1710._AudioUtils.me.filePart(File:C1566("/PACKAGE/sample.mp3"); "sample.wav")
+ASSERT:C1129($part.filename="sample.wav"; "Given filename wins over the file name: "+$part.filename)
 ASSERT:C1129(cs:C1710._AudioUtils.me.filePart("not a file"; "")=Null:C1517; "Text is not a file")
 ASSERT:C1129(cs:C1710._AudioUtils.me.filePart({}; "")=Null:C1517; "Object is not a file")
 
 // MARK:- required arguments
 var $thrown:=False:C215
 Try
-	$client.audio.speech(""; "model"; "voice")
+	$client.audio.speech.create(""; "model"; "voice")
 Catch
 	$thrown:=True:C214
 End try
@@ -113,7 +119,7 @@ ASSERT:C1129($thrown; "Empty input must throw")
 
 $thrown:=False:C215
 Try
-	$client.audio.speech("input"; "model"; {name: "no id"})
+	$client.audio.speech.create("input"; "model"; {name: "no id"})
 Catch
 	$thrown:=True:C214
 End try
@@ -121,7 +127,7 @@ ASSERT:C1129($thrown; "Custom voice without id must throw")
 
 $thrown:=False:C215
 Try
-	$client.audio.transcription("not a file"; "model")
+	$client.audio.transcriptions.create("not a file"; "model")
 Catch
 	$thrown:=True:C214
 End try
@@ -143,7 +149,7 @@ $headers:={}
 $headers["content-type"]:="application/json"
 $speech.request:={response: {status: 401; headers: $headers; body: {error: {message: "bad key"}}}}
 ASSERT:C1129($speech.asBlob()=Null:C1517; "No blob on API error")
-ASSERT:C1129(Not:C34($speech.saveAudioToDisk(Folder:C1567(Temporary folder:C486; fk platform path:K87:2).file("aikit_no_audio.mp3"))); "Nothing to save on API error")
+ASSERT:C1129(Not:C34($speech.saveToDisk(Folder:C1567(Temporary folder:C486; fk platform path:K87:2).file("aikit_no_audio.mp3"))); "Nothing to save on API error")
 
 $speech:=cs:C1710.OpenAIAudioSpeechResult.new()
 ASSERT:C1129($speech.asBlob()=Null:C1517; "No blob without response")
@@ -186,11 +192,11 @@ var $aliased:=cs:C1710.OpenAI.new("key")
 $aliased.maxRetries:=0
 $aliased._providers._providers:={providers: {local: {baseURL: "http://127.0.0.1:1/local/v1"; apiKey: "localkey"}}; models: {myWhisper: {provider: "local"; model: "whisper"}}}
 
-var $aliasResult:=$aliased.audio.transcription(4D:C1709.Blob.new($audio); "local:whisper")
+var $aliasResult:=$aliased.audio.transcriptions.create(4D:C1709.Blob.new($audio); "local:whisper")
 ASSERT:C1129($aliasResult.request.url="http://127.0.0.1:1/local/v1/audio/transcriptions"; "provider:model must use provider URL: "+$aliasResult.request.url)
 ASSERT:C1129($aliasResult.request.headers.Authorization="Bearer localkey"; "provider:model must use provider key")
 
-$aliasResult:=$aliased.audio.transcription(4D:C1709.Blob.new($audio); "myWhisper")
+$aliasResult:=$aliased.audio.transcriptions.create(4D:C1709.Blob.new($audio); "myWhisper")
 ASSERT:C1129($aliasResult.request.url="http://127.0.0.1:1/local/v1/audio/transcriptions"; "alias must use provider URL: "+$aliasResult.request.url)
 
 // MARK:- no response, no crash

@@ -1,4 +1,4 @@
-// Result class for the deletion of a voice or of a voice consent
+// Result class for the deletion of a voice
 Class extends OpenAIResult
 
 /*

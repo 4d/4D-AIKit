@@ -70,8 +70,8 @@ The API provides access to multiple resources that allow seamless interaction wi
 ```4d
 $client.chat.completions.create(...)
 $client.images.generate(...)
-$client.audio.speech(...)
-$client.audio.transcription(...)
+$client.audio.speech.create(...)
+$client.audio.transcriptions.create(...)
 $client.audio.voices.list(...)
 $client.files.create(...)
 $client.model.lists(...)

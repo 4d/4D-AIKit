@@ -28,13 +28,13 @@ property response_format : Text
 // Enable streaming of the transcription response. You must provide a formula.
 property stream : Boolean
 
-// Sampling temperature between 0 and 1. Default: 0
-property temperature : Real
+// Sampling temperature between 0 and 1. Not sent when negative (default -1): the provider default is used.
+property temperature : Real:=-1
 
 // The timestamp granularities to populate, ie. "word" and "segment". Need the response format verbose_json.
 property timestamp_granularities : Collection
 
-// File name to use for blob uploads, its extension tells the audio format (optional)
+// The file name sent to the server, ie. "audio.wav": its extension tells the audio format. By default the name of the file, or deduced from the content of a blob. Not sent as a field.
 property filename : Text
 
 Class extends OpenAIParameters

@@ -14,7 +14,7 @@ To create the voice from an audio sample:
 |----------------|--------------------|-------------|
 | `audio_sample` | 4D.File or 4D.Blob | The audio sample of the voice. OpenAI accepts at most 60 seconds and 10 MiB, in `mp3`, `wav`, `ogg`, `aac`, `flac`, `webm` or `mp4` format. |
 | `consent`      | Text               | The ID of the [consent recording](OpenAIAudioVoiceConsentsAPI.md) that authorizes it, ie. `cons_1234`. |
-| `filename`     | Text               | The file name of `audio_sample` when it is a blob. By default it is deduced from the signature of the content. |
+| `filename`     | Text               | The file name of `audio_sample` sent to the server, ie. `"sample.wav"`: its extension tells the audio format. By default the name of the file, or deduced from the signature of a blob. |
 
 To create the voice from a description:
 
@@ -26,7 +26,7 @@ To create the voice from a description:
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `type`   | Text | `audio_sample` or `prompt`. By default deduced from the other parameters. |
+| `type`   | Text | `audio_sample` or `prompt`. Not sent by default: the server then uses `audio_sample` (OpenAI). |
 
 ## See also
 

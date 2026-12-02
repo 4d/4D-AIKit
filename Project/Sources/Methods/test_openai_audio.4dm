@@ -5,7 +5,7 @@ If ($client=Null:C1517)
 End if 
 
 // MARK:- Test Speech Generation (Text-to-Speech)
-var $result:=$client.audio.speech("Hello, this is a test of the text to speech API."; "tts-1"; "alloy")
+var $result:=$client.audio.speech.create("Hello, this is a test of the text to speech API."; "tts-1"; "alloy")
 
 If (Asserted:C1132(Bool:C1537($result.success); "Cannot generate speech: "+JSON Stringify:C1217($result.errors)))
 	
@@ -23,7 +23,7 @@ If (Asserted:C1132(Bool:C1537($result.success); "Cannot generate speech: "+JSON 
 End if 
 
 // MARK:- Test Speech with different voice
-$result:=$client.audio.speech("Testing different voices."; "tts-1"; "echo")
+$result:=$client.audio.speech.create("Testing different voices."; "tts-1"; "echo")
 
 If (Asserted:C1132(Bool:C1537($result.success); "Cannot generate speech with echo voice"))
 	$audioBlob:=$result.asBlob()
@@ -36,7 +36,7 @@ var $params:=cs:C1710.OpenAIAudioSpeechParameters.new()
 $params.response_format:="opus"
 $params.speed:=1.25
 
-$result:=$client.audio.speech("This is faster speech in opus format."; "tts-1"; "nova"; $params)
+$result:=$client.audio.speech.create("This is faster speech in opus format."; "tts-1"; "nova"; $params)
 
 If (Asserted:C1132(Bool:C1537($result.success); "Cannot generate speech with parameters"))
 	$audioBlob:=$result.asBlob()
@@ -51,10 +51,10 @@ If (Not:C34($testDataFolder.exists))
 End if 
 
 var $audioFile:=$testDataFolder.file("test_speech.mp3")
-$result:=$client.audio.speech("Save this audio to disk."; "tts-1"; "alloy")
+$result:=$client.audio.speech.create("Save this audio to disk."; "tts-1"; "alloy")
 
 If (Asserted:C1132(Bool:C1537($result.success); "Cannot generate speech for save test"))
-	var $saved:=$result.saveAudioToDisk($audioFile)
+	var $saved:=$result.saveToDisk($audioFile)
 	ASSERT:C1129($saved; "Audio should be saved successfully")
 	ASSERT:C1129($audioFile.exists; "Audio file should exist")
 	ASSERT:C1129($audioFile.size>0; "Saved audio file should have data")
@@ -62,7 +62,7 @@ End if
 
 /*// MARK:- Test invalid voice (should fail)
 Try
-$result:=$client.audio.speech("Invalid voice test"; "tts-1"; "invalid_voice")
+$result:=$client.audio.speech.create("Invalid voice test"; "tts-1"; "invalid_voice")
 ASSERT(False; "Should have thrown error for invalid voice")
 Catch
 ASSERT(True; "Correctly throws error for invalid voice")
@@ -72,7 +72,7 @@ End try*/
 // Note: We'll use the audio file we just created for transcription
 If ($audioFile.exists)
 	
-	var $resultTranscription:=$client.audio.transcription($audioFile; "gpt-transcribe")
+	var $resultTranscription:=$client.audio.transcriptions.create($audioFile; "gpt-transcribe")
 	
 	If (Asserted:C1132(Bool:C1537($resultTranscription.success); "Cannot transcribe audio: "+JSON Stringify:C1217($resultTranscription.errors)))
 		
@@ -97,7 +97,7 @@ If ($audioFile.exists)
 	$transcriptParams.language:="en"
 	$transcriptParams.response_format:="json"
 	
-	$resultTranscription:=$client.audio.transcription($audioFile; "whisper-1"; $transcriptParams)
+	$resultTranscription:=$client.audio.transcriptions.create($audioFile; "whisper-1"; $transcriptParams)
 	
 	If (Asserted:C1132(Bool:C1537($resultTranscription.success); "Cannot transcribe with language parameter"))
 		ASSERT:C1129(Length:C16($resultTranscription.text)>0; "Transcription text must not be empty")
@@ -111,7 +111,7 @@ If ($audioFile.exists)
 	$transcriptParams:=cs:C1710.OpenAIAudioTranscriptionParameters.new()
 	$transcriptParams.response_format:="text"
 	
-	$resultTranscription:=$client.audio.transcription($audioFile; "whisper-1"; $transcriptParams)
+	$resultTranscription:=$client.audio.transcriptions.create($audioFile; "whisper-1"; $transcriptParams)
 	
 	If (Asserted:C1132(Bool:C1537($resultTranscription.success); "Cannot transcribe with text format"))
 		var $textContent:=$resultTranscription.textContent
@@ -128,7 +128,7 @@ If ($audioFile.exists)
 	$transcriptParams:=cs:C1710.OpenAIAudioTranscriptionParameters.new()
 	$transcriptParams.response_format:="srt"
 	
-	$resultTranscription:=$client.audio.transcription($audioFile; "whisper-1"; $transcriptParams)
+	$resultTranscription:=$client.audio.transcriptions.create($audioFile; "whisper-1"; $transcriptParams)
 	
 	If (Asserted:C1132(Bool:C1537($resultTranscription.success); "Cannot transcribe with srt format"))
 		// For SRT format, use textContent
@@ -146,7 +146,7 @@ If ($audioFile.exists)
 	$transcriptParams:=cs:C1710.OpenAIAudioTranscriptionParameters.new()
 	$transcriptParams.response_format:="vtt"
 	
-	$resultTranscription:=$client.audio.transcription($audioFile; "whisper-1"; $transcriptParams)
+	$resultTranscription:=$client.audio.transcriptions.create($audioFile; "whisper-1"; $transcriptParams)
 	
 	If (Asserted:C1132(Bool:C1537($resultTranscription.success); "Cannot transcribe with vtt format"))
 		// For VTT format, use textContent
@@ -166,7 +166,7 @@ If ($audioFile.exists)
 	$transcriptParams.timestamp_granularities:=["word"; "segment"]
 	$transcriptParams.temperature:=0.2
 	
-	$resultTranscription:=$client.audio.transcription($audioFile; "whisper-1"; $transcriptParams)
+	$resultTranscription:=$client.audio.transcriptions.create($audioFile; "whisper-1"; $transcriptParams)
 	
 	If (Asserted:C1132(Bool:C1537($resultTranscription.success); "Cannot transcribe with timestamps: "+JSON Stringify:C1217($resultTranscription.errors)))
 		$transcription:=$resultTranscription.transcription
@@ -186,7 +186,7 @@ If ($audioFile.exists)
 	$transcriptParams.keywords:=["audio"; "disk"]
 	$transcriptParams.languages:=["en"]
 	
-	$resultTranscription:=$client.audio.transcription($audioFile; "gpt-transcribe"; $transcriptParams)
+	$resultTranscription:=$client.audio.transcriptions.create($audioFile; "gpt-transcribe"; $transcriptParams)
 	
 	If (Asserted:C1132(Bool:C1537($resultTranscription.success); "Cannot transcribe with keywords: "+JSON Stringify:C1217($resultTranscription.errors)))
 		ASSERT:C1129(Length:C16($resultTranscription.text)>0; "Transcription text must not be empty")
@@ -197,7 +197,7 @@ End if
 // MARK:- Test Transcription of a blob without file name
 If ($audioFile.exists)
 	
-	$resultTranscription:=$client.audio.transcription($audioFile.getContent(); "gpt-transcribe")
+	$resultTranscription:=$client.audio.transcriptions.create($audioFile.getContent(); "gpt-transcribe")
 	
 	If (Asserted:C1132(Bool:C1537($resultTranscription.success); "Cannot transcribe a blob: "+JSON Stringify:C1217($resultTranscription.errors)))
 		ASSERT:C1129(Length:C16($resultTranscription.text)>0; "Transcription text must not be empty")
@@ -206,7 +206,7 @@ If ($audioFile.exists)
 End if 
 
 // MARK:- Test API error
-var $badResult:=$client.audio.speech("Hello"; "bad"; "alloy")
+var $badResult:=$client.audio.speech.create("Hello"; "bad"; "alloy")
 If (Asserted:C1132(Not:C34($badResult.success); "A bad model must fail"))
 	ASSERT:C1129($badResult.errors.length>0; "A bad model must give errors")
 	ASSERT:C1129($badResult.asBlob()=Null:C1517; "No blob on API error")

@@ -1,6 +1,6 @@
 // A text-to-speech voice: a built-in one, a custom one, or one listed by a compatible server
 
-// The voice identifier, to use as voice of speech()
+// The voice identifier, to use as voice of speech.create()
 property id : Text
 
 // The name of the voice
@@ -63,7 +63,7 @@ Class constructor($voice : Variant)
 	End if 
 	
 /*
-* The value to pass as voice of speech(): an object with the id for an OpenAI custom voice, otherwise the id.
+* The value to pass as voice of speech.create(): an object with the id for an OpenAI custom voice, otherwise the id.
 * @return {Variant} Text or Object
 */
 Function get reference : Variant

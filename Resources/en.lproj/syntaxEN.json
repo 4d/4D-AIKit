@@ -733,6 +733,52 @@
 				],
 				"Summary": ""
 			}
+		},
+		"OpenAIAudioTranscriptionsAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioSpeechAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioVoiceConsentDeleted": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioVoiceConsentDeletedResult": {
+			"new()": {
+				"Syntax": "**.new**()",
+				"Params": [],
+				"Summary": ""
+			}
 		}
 	},
 	"OpenAIModerationItem": {
@@ -3137,62 +3183,11 @@
 		"_inheritedFrom_": "OpenAIResult"
 	},
 	"OpenAIAudioAPI": {
-		"transcription()": {
-			"Syntax": "**.transcription**( *file* : Variant; *model* : Text; *parameters* : cs.AIKit.OpenAIAudioTranscriptionParameters ) : cs.AIKit.OpenAIAudioTranscriptionResult",
-			"Params": [
-				[
-					"file",
-					"Variant",
-					"->"
-				],
-				[
-					"model",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIAudioTranscriptionParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioTranscriptionResult",
-					"<-"
-				]
-			],
-			"Summary": ""
+		"transcriptions": {
+			"Syntax": "transcriptions : cs.AIKit.OpenAIAudioTranscriptionsAPI"
 		},
-		"speech()": {
-			"Syntax": "**.speech**( *input* : Text; *model* : Text; *voice* : Variant; *parameters* : cs.AIKit.OpenAIAudioSpeechParameters ) : cs.AIKit.OpenAIAudioSpeechResult",
-			"Params": [
-				[
-					"input",
-					"Text",
-					"->"
-				],
-				[
-					"model",
-					"Text",
-					"->"
-				],
-				[
-					"voice",
-					"Variant",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIAudioSpeechParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioSpeechResult",
-					"<-"
-				]
-			],
-			"Summary": ""
+		"speech": {
+			"Syntax": "speech : cs.AIKit.OpenAIAudioSpeechAPI"
 		},
 		"_inheritedFrom_": "OpenAIAPIResource",
 		"voices": {
@@ -3203,8 +3198,8 @@
 		}
 	},
 	"OpenAIAudioSpeechResult": {
-		"saveAudioToDisk()": {
-			"Syntax": "**.saveAudioToDisk**( *file* : 4D.File ) : Boolean",
+		"saveToDisk()": {
+			"Syntax": "**.saveToDisk**( *file* : 4D.File ) : Boolean",
 			"Params": [
 				[
 					"file",
@@ -3340,8 +3335,13 @@
 	},
 	"OpenAIAudioVoiceConsentsAPI": {
 		"create()": {
-			"Syntax": "**.create**( *name* : Text; *language* : Text; *recording* : Variant; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceConsentResult",
+			"Syntax": "**.create**( *recording* : Variant; *name* : Text; *language* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceConsentResult",
 			"Params": [
+				[
+					"recording",
+					"Variant",
+					"->"
+				],
 				[
 					"name",
 					"Text",
@@ -3350,11 +3350,6 @@
 				[
 					"language",
 					"Text",
-					"->"
-				],
-				[
-					"recording",
-					"Variant",
 					"->"
 				],
 				[
@@ -3434,7 +3429,7 @@
 			"Summary": ""
 		},
 		"delete()": {
-			"Syntax": "**.delete**( *consentId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceDeletedResult",
+			"Syntax": "**.delete**( *consentId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceConsentDeletedResult",
 			"Params": [
 				[
 					"consentId",
@@ -3448,7 +3443,7 @@
 				],
 				[
 					"",
-					"cs.AIKit.OpenAIAudioVoiceDeletedResult",
+					"cs.AIKit.OpenAIAudioVoiceConsentDeletedResult",
 					"<-"
 				]
 			],
@@ -3664,5 +3659,82 @@
 			"Summary": ""
 		},
 		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIAudioTranscriptionsAPI": {
+		"create()": {
+			"Syntax": "**.create**( *file* : Variant; *model* : Text; *parameters* : cs.AIKit.OpenAIAudioTranscriptionParameters ) : cs.AIKit.OpenAIAudioTranscriptionResult",
+			"Params": [
+				[
+					"file",
+					"Variant",
+					"->"
+				],
+				[
+					"model",
+					"Text",
+					"->"
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIAudioTranscriptionParameters",
+					"->"
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioTranscriptionResult",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIAudioSpeechAPI": {
+		"create()": {
+			"Syntax": "**.create**( *input* : Text; *model* : Text; *voice* : Variant; *parameters* : cs.AIKit.OpenAIAudioSpeechParameters ) : cs.AIKit.OpenAIAudioSpeechResult",
+			"Params": [
+				[
+					"input",
+					"Text",
+					"->"
+				],
+				[
+					"model",
+					"Text",
+					"->"
+				],
+				[
+					"voice",
+					"Variant",
+					"->"
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIAudioSpeechParameters",
+					"->"
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioSpeechResult",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIAudioVoiceConsentDeleted": {
+		"id": {
+			"Syntax": "id : Text"
+		},
+		"deleted": {
+			"Syntax": "deleted : Boolean"
+		},
+		"object": {
+			"Syntax": "object : Text"
+		}
+	},
+	"OpenAIAudioVoiceConsentDeletedResult": {
+		"_inheritedFrom_": "OpenAIResult"
 	}
 }

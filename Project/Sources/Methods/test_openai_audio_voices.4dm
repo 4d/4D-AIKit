@@ -85,15 +85,23 @@ ASSERT($decoded.voices.length=0; "No voice on error")
 // MARK:- Arguments
 var $thrown:=False
 Try
-	$openAI.audio.voices.create("name"; {})
+	$openAI.audio.voices.create(""; {type: "prompt"; prompt: "A calm voice."})
 Catch
 	$thrown:=True
 End try
-ASSERT($thrown; "create must throw without audio_sample or prompt")
+ASSERT($thrown; "create must throw without name")
 
 $thrown:=False
 Try
-	$openAI.audio.voiceConsents.create("name"; "en-US"; Null)
+	$openAI.audio.voices.create("name"; {audio_sample: "not a file"})
+Catch
+	$thrown:=True
+End try
+ASSERT($thrown; "create must throw with an audio_sample which is not a file or a blob")
+
+$thrown:=False
+Try
+	$openAI.audio.voiceConsents.create(Null; "name"; "en-US")
 Catch
 	$thrown:=True
 End try
@@ -140,7 +148,7 @@ End if
 var $audio : Blob
 TEXT TO BLOB("RIFF____WAVEfmt mock audio"; $audio; UTF8 text without length)  // the file name comes from the signature
 
-var $consentResult:=$client.audio.voiceConsents.create("Test consent"; "en-US"; $audio)
+var $consentResult:=$client.audio.voiceConsents.create($audio; "Test consent"; "en-US")
 If ((Not($consentResult.success)) && ($consentResult.errors.length>0) && ([404; 405].includes(Num($consentResult.errors[0].status))))
 	return   // a server without custom voices
 End if 
@@ -161,7 +169,7 @@ ASSERT(String($consent.language)="en-US"; "Consent language must match")
 // MARK: Consent from a file
 var $audioFile:=Folder(Temporary folder; fk platform path).file("OpenAI_Test_consent.wav")
 $audioFile.setContent($audio)
-var $fileConsent:=$client.audio.voiceConsents.create("Test consent file"; "fr-FR"; $audioFile)
+var $fileConsent:=$client.audio.voiceConsents.create($audioFile; "Test consent file"; "fr-FR")
 ASSERT($fileConsent.success; "Cannot create consent from a file: "+JSON Stringify($fileConsent.errors))
 
 // MARK: List consents, with pagination
@@ -220,7 +228,7 @@ ASSERT(Not($voiceResult.success); "Creating a voice with an unknown consent must
 ASSERT($voiceResult.voice=Null; "No voice on error")
 
 // MARK: Create voice from a prompt
-$voiceResult:=$api.create("Prompt voice"; {prompt: "A warm and calm narrator"; model: "auto"})
+$voiceResult:=$api.create("Prompt voice"; {type: "prompt"; prompt: "A warm and calm narrator"; model: "auto"})
 var $promptVoiceId:=""
 If (Asserted($voiceResult.success; "Cannot create voice from a prompt: "+JSON Stringify($voiceResult.errors)))
 	$promptVoiceId:=String($voiceResult.voice.id)
@@ -241,7 +249,7 @@ End if
 
 // MARK: Speech with the custom voice
 If (Length($voiceId)>0)
-	var $speech:=$client.audio.speech("Hello"; "gpt-4o-mini-tts"; $api.custom.query("id = :1"; $voiceId).first().reference)
+	var $speech:=$client.audio.speech.create("Hello"; "gpt-4o-mini-tts"; $api.custom.query("id = :1"; $voiceId).first().reference)
 	ASSERT($speech.success; "Cannot generate speech with a custom voice: "+JSON Stringify($speech.errors))
 End if 
 
@@ -265,10 +273,12 @@ End for each
 // MARK: Delete consents
 For each ($id; [$consent.id; String($fileConsent.consent.id)])
 	If (Length($id)>0)
-		$deleted:=$client.audio.voiceConsents.delete($id)
-		If (Asserted($deleted.success; "Cannot delete consent: "+JSON Stringify($deleted.errors)))
-			ASSERT($deleted.deleted.id=$id; "Deleted consent id must match")
-			ASSERT($deleted.deleted.deleted; "Consent must be deleted")
+		var $consentDeleted:=$client.audio.voiceConsents.delete($id)
+		If (Asserted($consentDeleted.success; "Cannot delete consent: "+JSON Stringify($consentDeleted.errors)))
+			ASSERT($consentDeleted.deleted.id=$id; "Deleted consent id must match")
+			ASSERT($consentDeleted.deleted.deleted; "Consent must be deleted")
+			ASSERT(OB Instance of($consentDeleted; cs.OpenAIAudioVoiceConsentDeletedResult); "Wrong consent deleted result class")
+			ASSERT((Length(String($consentDeleted.deleted.object))=0) || ($consentDeleted.deleted.object="audio.voice_consent"); "Wrong consent deleted object type")
 		End if 
 		ASSERT(Not($client.audio.voiceConsents.retrieve($id).success); "Deleted consent must not be found")
 	End if 

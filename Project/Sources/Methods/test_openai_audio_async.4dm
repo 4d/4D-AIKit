@@ -7,7 +7,7 @@ End if
 // MARK:- Test Speech Generation (async)
 cs:C1710._TestSignal.me.init()
 
-CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.speech("Hello, this is an async test."; "tts-1"; "alloy"; {formula: Formula:C1597(cs:C1710._TestSignal.me.trigger($1))})))
+CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.speech.create("Hello, this is an async test."; "tts-1"; "alloy"; {formula: Formula:C1597(cs:C1710._TestSignal.me.trigger($1))})))
 
 cs:C1710._TestSignal.me.wait(15*1000)
 
@@ -36,7 +36,7 @@ $params.response_format:="opus"
 $params.speed:=1.5
 $params.formula:=Formula:C1597(cs:C1710._TestSignal.me.trigger($1))
 
-CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.speech("Faster async speech."; "tts-1"; "nova"; $params)))
+CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.speech.create("Faster async speech."; "tts-1"; "nova"; $params)))
 
 cs:C1710._TestSignal.me.wait(15*1000)
 
@@ -57,9 +57,9 @@ End if
 
 // Generate an audio file synchronously for testing transcription
 var $audioFile:=$testDataFolder.file("test_async_speech.mp3")
-var $syncResult:=$client.audio.speech("This audio will be transcribed asynchronously."; "tts-1"; "alloy")
+var $syncResult:=$client.audio.speech.create("This audio will be transcribed asynchronously."; "tts-1"; "alloy")
 If (Bool:C1537($syncResult.success))
-	$syncResult.saveAudioToDisk($audioFile)
+	$syncResult.saveToDisk($audioFile)
 End if 
 
 // MARK:- Test Transcription (async)
@@ -67,7 +67,7 @@ If ($audioFile.exists)
 	
 	cs:C1710._TestSignal.me.init()
 	
-	CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.transcription($audioFile; "whisper-1"; {formula: Formula:C1597(cs:C1710._TestSignal.me.trigger($1))})))
+	CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.transcriptions.create($audioFile; "whisper-1"; {formula: Formula:C1597(cs:C1710._TestSignal.me.trigger($1))})))
 	
 	cs:C1710._TestSignal.me.wait(30*1000)  // Transcription may take longer
 	
@@ -100,7 +100,7 @@ If ($audioFile.exists)
 	$transcriptParams.response_format:="json"
 	$transcriptParams.formula:=Formula:C1597(cs:C1710._TestSignal.me.trigger($1))
 	
-	CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.transcription($audioFile; "whisper-1"; $transcriptParams)))
+	CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.transcriptions.create($audioFile; "whisper-1"; $transcriptParams)))
 	
 	cs:C1710._TestSignal.me.wait(30*1000)
 	
@@ -118,7 +118,7 @@ If ($audioFile.exists)
 	
 	cs:C1710._TestSignal.me.init()
 	
-	CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.transcription($audioFile; "gpt-transcribe"; {stream: True:C214; onData: Formula:C1597(cs:C1710._TestSignal.me.pushChunk($1)); onTerminate: Formula:C1597(cs:C1710._TestSignal.me.trigger($1))})))
+	CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.transcriptions.create($audioFile; "gpt-transcribe"; {stream: True:C214; onData: Formula:C1597(cs:C1710._TestSignal.me.pushChunk($1)); onTerminate: Formula:C1597(cs:C1710._TestSignal.me.trigger($1))})))
 	
 	cs:C1710._TestSignal.me.wait(30*1000)
 	

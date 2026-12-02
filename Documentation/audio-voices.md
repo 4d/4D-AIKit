@@ -1,6 +1,6 @@
 # Listing voices
 
-`$client.audio.voices.list()` returns the voices to use with [speech()](Classes/OpenAIAudioAPI.md#speech), as [OpenAIAudioVoice](Classes/OpenAIAudioVoice.md) with `id` and `name` always filled. See [OpenAIAudioVoicesAPI](Classes/OpenAIAudioVoicesAPI.md).
+`$client.audio.voices.list()` returns the voices to use with [speech.create()](Classes/OpenAIAudioSpeechAPI.md#create), as [OpenAIAudioVoice](Classes/OpenAIAudioVoice.md) with `id` and `name` always filled. See [OpenAIAudioVoicesAPI](Classes/OpenAIAudioVoicesAPI.md).
 
 ```4d
 var $voices:=$client.audio.voices.list().voices
@@ -38,7 +38,7 @@ The [custom voices](Classes/OpenAIAudioVoicesAPI.md#custom-voices) of the client
 |https://deepinfra.com/|https://api.deepinfra.com/v1 (not `/v1/openai`)|`/voices`, after a 404 on `/audio/voices`||
 
 - By default `/audio/voices` is requested. If the server answers 404 or 405, `/voices` is tried. This second try is not done with an [asynchronous call](asynchronous-call.md): then give the `path`.
-- Only the listing is supported for these servers: most of them do not generate speech with `speech()`, they have their own endpoint.
+- Only the listing is supported for these servers: most of them do not generate speech with `speech.create()`, they have their own endpoint.
 
 ## Other servers
 
@@ -92,10 +92,10 @@ var $client:=cs.AIKit.OpenAI.new({apiKey: "none"; baseURL: "http://127.0.0.1:390
 var $profiles:=$client.audio.voices.list().voices.query("type = :1"; "profile")
 If ($profiles.length>0)
     var $params:=cs.AIKit.OpenAIAudioSpeechParameters.new({response_format: "wav"})
-    var $result:=$client.audio.speech("Hello from VoiceStudio."; "tts-1"; $profiles[0].reference; $params)
+    var $result:=$client.audio.speech.create("Hello from VoiceStudio."; "tts-1"; $profiles[0].reference; $params)
 
     If ($result.success)
-        $result.saveAudioToDisk(Folder(fk desktop folder).file("voicestudio.wav"))
+        $result.saveToDisk(Folder(fk desktop folder).file("voicestudio.wav"))
     End if
 End if
 ```

@@ -41,13 +41,17 @@
 	"Audio": {
 		"classes": [
 			"OpenAIAudioAPI",
+			"OpenAIAudioSpeechAPI",
 			"OpenAIAudioSpeechParameters",
 			"OpenAIAudioSpeechResult",
 			"OpenAIAudioTranscription",
 			"OpenAIAudioTranscriptionParameters",
 			"OpenAIAudioTranscriptionResult",
+			"OpenAIAudioTranscriptionsAPI",
 			"OpenAIAudioVoice",
 			"OpenAIAudioVoiceConsent",
+			"OpenAIAudioVoiceConsentDeleted",
+			"OpenAIAudioVoiceConsentDeletedResult",
 			"OpenAIAudioVoiceConsentListParameters",
 			"OpenAIAudioVoiceConsentListResult",
 			"OpenAIAudioVoiceConsentResult",
