@@ -23,6 +23,8 @@ Function onLoad()
 	Form:C1466.modelsByPage[7]:=Form:C1466.modelsByPage[3]
 	Form:C1466.modelsByPage[8]:=Form:C1466.modelsByPage[1]
 	Form:C1466.modelsByPage[9]:=["gpt-4o-mini-tts"; "tts-1"; "tts-1-hd"]  // speech models
+	Form:C1466.modelsByPage[10]:=[]  // voices: the server chooses the model of a voice created from a prompt
+	Form:C1466.modelsByPage[11]:=[]  // voice consents
 	
 	// audio
 	Form:C1466.audioVoices:={values: ["alloy"; "ash"; "ballad"; "cedar"; "coral"; "echo"; "fable"; "marin"; "nova"; "onyx"; "sage"; "shimmer"; "verse"]; index: 0}
@@ -30,6 +32,15 @@ Function onLoad()
 	Form:C1466.transcriptionModels:={values: ["gpt-transcribe"; "gpt-4o-transcribe"; "gpt-4o-mini-transcribe"; "whisper-1"]; index: 0}
 	Form:C1466.audioStatus:=""
 	Form:C1466.transcription:=""
+	
+	// voices and voice consents
+	Form:C1466.voicesList:=[]
+	Form:C1466.voiceStatus:=""
+	Form:C1466.consentsList:=[]
+	Form:C1466.consentStatus:=""
+	Form:C1466.consentDetail:=""
+	Form:C1466.consentName:=""
+	Form:C1466.consentLanguage:="en-US"
 	
 	Form:C1466.models:={values: Form:C1466.modelsByPage[1]; index: 0}
 	
@@ -79,12 +90,27 @@ Function onPageChange()
 			
 			OBJECT SET PLACEHOLDER:C1295(*; "userPrompt"; "Text to read aloud")
 			
+		: (FORM Get current page:C276=10)  // voices
+			
+			OBJECT SET PLACEHOLDER:C1295(*; "userPrompt"; "Describe a voice to create it from a prompt")
+			
+			This:C1470.refreshVoices()
+			
+		: (FORM Get current page:C276=11)  // voice consents
+			
+			OBJECT SET PLACEHOLDER:C1295(*; "userPrompt"; "Refresh the consent recordings")
+			OBJECT SET ENABLED:C1123(*; "userPrompt"; False:C215)
+			
+			If (Length:C16(String:C10(Form:C1466.openAI.apiKey))>0)
+				This:C1470.refreshConsents()
+			End if 
+			
 	End case 
 	
 	
 Function onClicked()
 	
-	If ((Length:C16(String:C10(Form:C1466.prompt))=0) && (FORM Get current page:C276#5))
+	If ((Length:C16(String:C10(Form:C1466.prompt))=0) && (FORM Get current page:C276#5) && (FORM Get current page:C276#11))
 		ALERT:C41("Please fill the prompt")
 		return 
 	End if 
@@ -141,6 +167,14 @@ Function onClicked()
 		: (FORM Get current page:C276=9)  // audio
 			
 			This:C1470.sendSpeech()
+			
+		: (FORM Get current page:C276=10)  // voices
+			
+			This:C1470.createVoiceFromPrompt()
+			
+		: (FORM Get current page:C276=11)  // voice consents
+			
+			This:C1470.refreshConsents()
 			
 	End case 
 	
@@ -739,7 +773,10 @@ Function sendSpeech()
 		response_format: Form:C1466.speechFormat; \
 		formula: Formula:C1597(cs:C1710._FormDemo.me.onSpeechReceive($1))})
 	
-	This:C1470.client.audio.speech.create(Form:C1466.prompt; This:C1470.model; String:C10(Form:C1466.audioVoices.currentValue) || "alloy"; $parameters)
+	// a custom voice is sent as {id: "voice_…"}, a built-in one by its name
+	var $voice:=cs:C1710.OpenAIAudioVoice.new(String:C10(Form:C1466.audioVoices.currentValue) || "alloy").reference
+	
+	This:C1470.client.audio.speech.create(Form:C1466.prompt; This:C1470.model; $voice; $parameters)
 	
 Function onSpeechReceive($result : cs:C1710.OpenAIAudioSpeechResult)
 	
@@ -833,3 +870,360 @@ Function onTranscriptionStreamEnd($result : Object)
 		Form:C1466.audioStatus:="Transcription failed"
 		ALERT:C41(JSON Stringify:C1217($result.errors))
 	End if 
+
+	// MARK:- Voices
+
+	// Click on a button of the voices or voice consents pages
+Function onVoiceAction($name : Text)
+	Case of
+		: ($name="VoicesRefreshButton")
+			This.refreshVoices()
+		: ($name="VoicesUseButton")
+			This.useVoiceForSpeech()
+		: ($name="VoicesDeleteButton")
+			This.deleteVoice()
+		: ($name="VoicesForgetButton")
+			This.forgetVoice()
+		: ($name="VoicesSampleButton")
+			This.createVoiceFromSample(String(Form.selectedConsent.id))
+		: ($name="VoicesAddButton")
+			This.addVoiceId()
+		: ($name="VoicesSaveButton")
+			This.saveVoices()
+		: ($name="VoicesLoadButton")
+			This.loadVoices()
+		: ($name="ConsentsRefreshButton")
+			This.refreshConsents()
+		: ($name="ConsentsRetrieveButton")
+			This.retrieveConsent()
+		: ($name="ConsentsRenameButton")
+			This.renameConsent()
+		: ($name="ConsentsDeleteButton")
+			This.deleteConsent()
+		: ($name="ConsentsVoiceButton")
+			If (Form.selectedConsent=Null)
+				ALERT("Select a consent recording first")
+			Else
+				This.createVoiceFromSample(String(Form.selectedConsent.id))
+			End if
+		: ($name="ConsentsFileInput")
+			This.selectConsentFile()
+		: ($name="ConsentsUploadButton")
+			This.uploadConsent()
+	End case
+
+	// The built-in voices of the server, then the custom voices of the client (no request for OpenAI)
+Function refreshVoices()
+	This.client.audio.voices.list({formula: Formula(cs._FormDemo.me.onVoicesReceive($1))})
+
+Function onVoicesReceive($result : cs.OpenAIAudioVoiceListResult)
+
+	If ($result.success)
+
+		Form.voicesList:=$result.voices
+		Form.voiceStatus:=String(Form.voicesList.length)+" voices, of which "+String(This.client.audio.voices.custom.length)+" custom"
+
+		// the voices to choose on the Audio page
+		var $ids : Collection:=Form.voicesList.extract("id")
+		If ($ids.length>0)
+			var $index : Integer:=$ids.indexOf(String(Form.audioVoices.currentValue))
+			Form.audioVoices:={values: $ids; index: ($index<0) ? 0 : $index}
+		End if
+
+	Else
+
+		Form.voiceStatus:="Voices could not be listed"
+		ALERT(JSON Stringify($result.errors))
+
+	End if
+
+	// Select the voice on the Audio page
+Function useVoiceForSpeech()
+	If (Form.selectedVoice=Null)
+		ALERT("Select a voice first")
+		return
+	End if
+
+	var $ids : Collection:=Form.audioVoices.values.copy()
+	var $index:=$ids.indexOf(Form.selectedVoice.id)
+	If ($index<0)
+		$ids.push(Form.selectedVoice.id)
+		$index:=$ids.length-1
+	End if
+	Form.audioVoices:={values: $ids; index: $index}
+
+	FORM GOTO PAGE(9)
+
+	// Create a voice from the prompt: the description of the voice
+Function createVoiceFromPrompt()
+	var $name:=Request("Name of the new voice"; "")
+	If ((OK=0) || (Length($name)=0))
+		This.enableSendButton(True)
+		return
+	End if
+
+	var $parameters:=cs.OpenAIAudioVoiceParameters.new({\
+		type: "prompt"; \
+		prompt: Form.prompt; \
+		formula: Formula(cs._FormDemo.me.onVoiceCreated($1))})
+	If (Length(String(This.model))>0)
+		$parameters.model:=This.model
+	End if
+
+	Form.voiceStatus:="Creating the voice "+$name+" from a prompt…"
+	This.client.audio.voices.create($name; $parameters)
+
+	// Create a voice from an audio sample, authorized by a consent recording
+Function createVoiceFromSample($consentId : Text)
+	If (Not(This.ensureApiKey()))
+		return
+	End if
+
+	If (Length($consentId)=0)
+		var $default : Text:=(Form.consentsList.length>0) ? String(Form.consentsList[0].id) : ""
+		$consentId:=Request("ID of the consent recording (see the Voice consents page)"; $default)
+		If ((OK=0) || (Length($consentId)=0))
+			return
+		End if
+	End if
+
+	var $document : Text:=Select document(Folder(fk home folder).platformPath; ".flac;.mp3;.mp4;.mpeg;.mpga;.m4a;.ogg;.wav;.webm"; "Select the audio sample of the voice (at most 60 seconds)"; 0)
+	If (OK=0)
+		return
+	End if
+	var $sample:=File(Document; fk platform path)
+
+	var $name:=Request("Name of the new voice"; $sample.name)
+	If ((OK=0) || (Length($name)=0))
+		return
+	End if
+
+	Form.voiceStatus:="Creating the voice "+$name+" from "+$sample.fullName+"…"
+	This.client.audio.voices.create($name; {\
+		audio_sample: $sample; \
+		consent: $consentId; \
+		formula: Formula(cs._FormDemo.me.onVoiceCreated($1))})
+
+Function onVoiceCreated($result : cs.OpenAIAudioVoiceResult)
+
+	This.enableSendButton(True)
+
+	If ($result.success)
+
+		// an asynchronous creation does not add the voice to the custom voices
+		This.client.audio.voices.add($result.voice)
+		Form.voiceStatus:="Voice created: "+String($result.voice.id)
+		This.refreshVoices()
+
+	Else
+
+		Form.voiceStatus:="Voice creation failed"
+		ALERT(JSON Stringify($result.errors))
+
+	End if
+
+	// Add a voice created elsewhere, by its ID
+Function addVoiceId()
+	var $id:=Request("ID of the voice (voice_…)"; "")
+	If ((OK=0) || (Length($id)=0))
+		return
+	End if
+
+	This.client.audio.voices.add($id)
+	This.refreshVoices()
+
+	// Delete the custom voice on the server
+Function deleteVoice()
+	If (Form.selectedVoice=Null)
+		ALERT("Select a voice first")
+		return
+	End if
+
+	If (Not(Bool(Form.selectedVoice.custom)))
+		ALERT("Only custom voices can be deleted")
+		return
+	End if
+
+	CONFIRM("Delete the voice "+String(Form.selectedVoice.name)+" on the server?")
+	If (OK=0)
+		return
+	End if
+
+	If (Not(This.ensureApiKey()))
+		return
+	End if
+
+	var $id : Text:=Form.selectedVoice.id
+	This.client.audio.voices.delete($id; {formula: Formula(cs._FormDemo.me.onVoiceDeleted($1; $id))})
+
+Function onVoiceDeleted($result : cs.OpenAIAudioVoiceDeletedResult; $id : Text)
+
+	If ($result.success)
+
+		// an asynchronous deletion does not remove the voice from the custom voices
+		This.client.audio.voices.remove($id)
+		Form.voiceStatus:="Voice deleted: "+$id
+		This.refreshVoices()
+
+	Else
+
+		ALERT(JSON Stringify($result.errors))
+
+	End if
+
+	// Remove the custom voice from the client only: it stays on the server
+Function forgetVoice()
+	If (Form.selectedVoice=Null)
+		ALERT("Select a voice first")
+		return
+	End if
+
+	If (This.client.audio.voices.remove(String(Form.selectedVoice.id)))
+		This.refreshVoices()
+	Else
+		ALERT("Only custom voices can be forgotten")
+	End if
+
+	// Save the custom voices into a JSON file, to load them in another session
+Function saveVoices()
+	var $default : Text:=Folder(fk desktop folder).platformPath+"voices.json"
+	var $document : Text:=Select document($default; ".json"; "Save the custom voices"; File name entry)
+	If (OK=0)
+		return
+	End if
+
+	var $file:=File(Document; fk platform path)
+	If (This.client.audio.voices.save($file))
+		Form.voiceStatus:=String(This.client.audio.voices.custom.length)+" custom voices saved into "+$file.path
+	Else
+		ALERT("The voices could not be saved into "+$file.path)
+	End if
+
+Function loadVoices()
+	var $document : Text:=Select document(Folder(fk desktop folder).platformPath; ".json"; "Load custom voices"; 0)
+	If (OK=0)
+		return
+	End if
+
+	var $file:=File(Document; fk platform path)
+	If (This.client.audio.voices.load($file))
+		This.refreshVoices()
+	Else
+		ALERT("No voices in "+$file.path)
+	End if
+
+	// MARK:- Voice consents
+
+Function refreshConsents()
+	This.client.audio.voiceConsents.list({limit: 100; formula: Formula(cs._FormDemo.me.onConsentsReceive($1))})
+
+Function onConsentsReceive($result : cs.OpenAIAudioVoiceConsentListResult)
+
+	This.enableSendButton(True)
+
+	If ($result.success)
+
+		Form.consentsList:=$result.consents || []
+		Form.consentStatus:=String(Form.consentsList.length)+" consent recordings"+($result.has_more ? " (more on the server)" : "")
+
+	Else
+
+		Form.consentStatus:="Consent recordings could not be listed"
+		ALERT(JSON Stringify($result.errors))
+
+	End if
+
+Function selectConsentFile()
+	var $document : Text:=Select document(Folder(fk home folder).platformPath; ".flac;.mp3;.mp4;.mpeg;.mpga;.m4a;.ogg;.wav;.webm"; "Select the consent recording"; 0)
+	If (OK=1)
+		Form.consentFile:=File(Document; fk platform path)
+		If (Length(String(Form.consentName))=0)
+			Form.consentName:=Form.consentFile.name
+		End if
+	End if
+
+	// Upload the consent recording: the voice owner reading the consent phrase
+Function uploadConsent()
+	Case of
+		: (Form.consentFile=Null)
+			ALERT("Select the consent recording")
+			return
+		: (Length(String(Form.consentName))=0)
+			ALERT("Fill the name of the consent recording")
+			return
+		: (Length(String(Form.consentLanguage))=0)
+			ALERT("Fill the language of the consent phrase, ie. en-US")
+			return
+	End case
+
+	If (Not(This.ensureApiKey()))
+		return
+	End if
+
+	Form.consentStatus:="Uploading "+Form.consentFile.fullName+"…"
+	This.client.audio.voiceConsents.create(Form.consentFile; Form.consentName; Form.consentLanguage; {formula: Formula(cs._FormDemo.me.onConsentReceive($1))})
+
+	// Get the consent recording from the server
+Function retrieveConsent()
+	If (Form.selectedConsent=Null)
+		ALERT("Select a consent recording first")
+		return
+	End if
+
+	This.client.audio.voiceConsents.retrieve(Form.selectedConsent.id; {formula: Formula(cs._FormDemo.me.onConsentReceive($1))})
+
+Function renameConsent()
+	If (Form.selectedConsent=Null)
+		ALERT("Select a consent recording first")
+		return
+	End if
+
+	var $name:=Request("New name of the consent recording"; String(Form.selectedConsent.name))
+	If ((OK=0) || (Length($name)=0))
+		return
+	End if
+
+	This.client.audio.voiceConsents.update(Form.selectedConsent.id; $name; {formula: Formula(cs._FormDemo.me.onConsentReceive($1))})
+
+	// Result of create, retrieve and update
+Function onConsentReceive($result : cs.OpenAIAudioVoiceConsentResult)
+
+	If ($result.success)
+
+		Form.consentDetail:=JSON Stringify($result.consent; *)
+		Form.consentStatus:="Consent recording "+String($result.consent.id)
+		This.refreshConsents()
+
+	Else
+
+		Form.consentStatus:="Request failed"
+		ALERT(JSON Stringify($result.errors))
+
+	End if
+
+Function deleteConsent()
+	If (Form.selectedConsent=Null)
+		ALERT("Select a consent recording first")
+		return
+	End if
+
+	CONFIRM("Delete the consent recording "+String(Form.selectedConsent.name)+"?")
+	If (OK=0)
+		return
+	End if
+
+	This.client.audio.voiceConsents.delete(Form.selectedConsent.id; {formula: Formula(cs._FormDemo.me.onConsentDeleted($1))})
+
+Function onConsentDeleted($result : cs.OpenAIAudioVoiceConsentDeletedResult)
+
+	If ($result.success)
+
+		Form.consentDetail:=JSON Stringify($result.deleted; *)
+		Form.consentStatus:="Consent recording deleted"
+		This.refreshConsents()
+
+	Else
+
+		ALERT(JSON Stringify($result.errors))
+
+	End if

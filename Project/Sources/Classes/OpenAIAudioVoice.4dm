@@ -26,37 +26,37 @@ property custom : Boolean
 
 Class constructor($voice : Variant)
 	Case of 
-		: (Value type($voice)=Is text)
+		: (Value type:C1509($voice)=Is text)
 			// a server could list its voices as plain names
-			This.id:=$voice
-			This.name:=$voice
+			This:C1470.id:=$voice
+			This:C1470.name:=$voice
 			return 
-		: (Value type($voice)#Is object)
+		: (Value type:C1509($voice)#Is object)
 			return 
 	End case 
 	
 	var $key : Text
 	For each ($key; $voice)
 		If ($key#"reference")  // computed
-			This[$key]:=$voice[$key]
+			This:C1470[$key]:=$voice[$key]
 		End if 
 	End for each 
 	
 	// servers do not agree on the name of the identifier
-	If (Length(String(This.id))=0)
+	If (Length:C16(String:C10(This:C1470.id))=0)
 		For each ($key; ["voice_id"; "voiceId"; "ShortName"; "_id"; "canonical_name"; "name"; "Name"])
-			If ((Value type($voice[$key])=Is text) && (Length($voice[$key])>0))
-				This.id:=$voice[$key]
+			If ((Value type:C1509($voice[$key])=Is text) && (Length:C16($voice[$key])>0))
+				This:C1470.id:=$voice[$key]
 				break
 			End if 
 		End for each 
 	End if 
 	
-	If (Length(String(This.name))=0)
-		This.name:=String(This.id)
+	If (Length:C16(String:C10(This:C1470.name))=0)
+		This:C1470.name:=String:C10(This:C1470.id)
 		For each ($key; ["display_name"; "displayName"; "DisplayName"; "title"])
-			If ((Value type($voice[$key])=Is text) && (Length($voice[$key])>0))
-				This.name:=$voice[$key]
+			If ((Value type:C1509($voice[$key])=Is text) && (Length:C16($voice[$key])>0))
+				This:C1470.name:=$voice[$key]
 				break
 			End if 
 		End for each 
@@ -67,7 +67,8 @@ Class constructor($voice : Variant)
 * @return {Variant} Text or Object
 */
 Function get reference : Variant
-	If (Position("voice_"; String(This.id); *)=1)
-		return {id: This.id}
+	If (Position:C15("voice_"; String:C10(This:C1470.id); *)=1)
+		return {id: This:C1470.id}
 	End if 
-	return String(This.id)
+	return String:C10(This:C1470.id)
+	

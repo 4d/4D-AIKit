@@ -1,7 +1,352 @@
 {
 	"_method_": {},
 	"cs.AIKit": {
+		"OpenAIModel": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioTranscription": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioSpeechAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIChatCompletionsAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioVoiceConsentDeleted": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"_FormDemo": {
+			"new()": {
+				"Syntax": "**.new**()",
+				"Params": [],
+				"Summary": ""
+			}
+		},
+		"_TestSignal": {
+			"new()": {
+				"Syntax": "**.new**()",
+				"Params": [],
+				"Summary": ""
+			}
+		},
+		"_MimeTypes": {
+			"new()": {
+				"Syntax": "**.new**()",
+				"Params": [],
+				"Summary": ""
+			}
+		},
+		"OpenAIChatCompletionsMessagesParameters": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIImage": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioTranscriptionParameters": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
 		"OpenAIModerationItem": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIChatCompletionsMessagesAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIChatHelper": {
+			"new()": {
+				"Syntax": "**.new**( *chat* : cs.AIKit.OpenAIChatAPI; *systemPrompt* : Text; *parameters* : cs.AIKit.OpenAIChatCompletionsParameters )",
+				"Params": [
+					[
+						"chat",
+						"cs.AIKit.OpenAIChatAPI",
+						"->",
+						""
+					],
+					[
+						"systemPrompt",
+						"Text",
+						"->",
+						""
+					],
+					[
+						"parameters",
+						"cs.AIKit.OpenAIChatCompletionsParameters",
+						"->",
+						""
+					]
+				],
+				"Summary": "Initialize the chat helper with a system prompt and some parameters",
+				"SummaryFormat": "text"
+			}
+		},
+		"OpenAIParameters": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->",
+						""
+					]
+				],
+				"Summary": "MARK:- constructor",
+				"SummaryFormat": "text"
+			}
+		},
+		"OpenAIAudioVoice": {
+			"new()": {
+				"Syntax": "**.new**( *voice* : Variant )",
+				"Params": [
+					[
+						"voice",
+						"Variant",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIImagesAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAI": {
+			"new()": {
+				"Syntax": "**.new**( *...* : Variant )",
+				"Params": [
+					[
+						"",
+						"Variant",
+						"->",
+						""
+					]
+				],
+				"Summary": "* Build an instance of OpenAI class.\r* You could pass the apiKey as first Text argument\r* and provide additional parameters as Object (as first or second argument)",
+				"SummaryFormat": "text"
+			}
+		},
+		"OpenAIEmbeddingsParameters": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioTranscriptionsAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"_ImageUtils": {
+			"new()": {
+				"Syntax": "**.new**()",
+				"Params": [],
+				"Summary": ""
+			}
+		},
+		"OpenAIFilesAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIModeration": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIFile": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIChatCompletionsParameters": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAITool": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioVoiceParameters": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioVoiceDeleted": {
 			"new()": {
 				"Syntax": "**.new**( *object* : Object )",
 				"Params": [
@@ -40,114 +385,6 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIImagesAPI": {
-			"new()": {
-				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
-				"Params": [
-					[
-						"client",
-						"cs.AIKit.OpenAI",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIModel": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAITool": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIChatCompletionsStreamResult": {
-			"new()": {
-				"Syntax": "**.new**( *request* : 4D.HTTPRequest; *body* : Variant; *terminated* : Boolean )",
-				"Params": [
-					[
-						"request",
-						"4D.HTTPRequest",
-						"->"
-					],
-					[
-						"body",
-						"Variant",
-						"->"
-					],
-					[
-						"terminated",
-						"Boolean",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"_Env": {
-			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
-				"Summary": ""
-			}
-		},
-		"OpenAIFileListParameters": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIChatCompletionsListParameters": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIFileParameters": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
 		"OpenAIVision": {
 			"new()": {
 				"Syntax": "**.new**( *chat* : cs.AIKit.OpenAIChatAPI )",
@@ -155,6 +392,19 @@
 					[
 						"chat",
 						"cs.AIKit.OpenAIChatAPI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioVoiceConsent": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
 						"->"
 					]
 				],
@@ -174,7 +424,20 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIChatCompletionsAPI": {
+		"OpenAIFileParameters": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIChatAPI": {
 			"new()": {
 				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
 				"Params": [
@@ -187,7 +450,14 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIFilesAPI": {
+		"_Env": {
+			"new()": {
+				"Syntax": "**.new**()",
+				"Params": [],
+				"Summary": ""
+			}
+		},
+		"OpenAIEmbeddingsAPI": {
 			"new()": {
 				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
 				"Params": [
@@ -200,7 +470,7 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIModeration": {
+		"OpenAIFileDeleted": {
 			"new()": {
 				"Syntax": "**.new**( *object* : Object )",
 				"Params": [
@@ -213,65 +483,34 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIChatCompletionsMessagesParameters": {
+		"OpenAIChatCompletionsStreamResult": {
 			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
+				"Syntax": "**.new**( *request* : 4D.HTTPRequest; *body* : Variant; *terminated* : Boolean )",
 				"Params": [
 					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"_MimeTypes": {
-			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
-				"Summary": ""
-			}
-		},
-		"_TestSignal": {
-			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
-				"Summary": ""
-			}
-		},
-		"OpenAIImage": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIVisionHelper": {
-			"new()": {
-				"Syntax": "**.new**( *chat* : cs.AIKit.OpenAIChatAPI; *imageData* : Variant )",
-				"Params": [
-					[
-						"chat",
-						"cs.AIKit.OpenAIChatAPI",
-						"->"
+						"request",
+						"4D.HTTPRequest",
+						"->",
+						""
 					],
 					[
-						"imageData",
+						"body",
 						"Variant",
-						"->"
+						"->",
+						""
+					],
+					[
+						"terminated",
+						"Boolean",
+						"->",
+						""
 					]
 				],
-				"Summary": ""
+				"Summary": "Build stream result with event blob data.",
+				"SummaryFormat": "text"
 			}
 		},
-		"_TestModels": {
+		"OpenAIAudioVoicesAPI": {
 			"new()": {
 				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
 				"Params": [
@@ -310,109 +549,10 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIError": {
+		"OpenAIProviders": {
 			"new()": {
-				"Syntax": "**.new**( *response* : Object; *body* : Object )",
-				"Params": [
-					[
-						"response",
-						"Object",
-						"->"
-					],
-					[
-						"body",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAI": {
-			"new()": {
-				"Syntax": "**.new**( *...* : Variant )",
-				"Params": [
-					[
-						"",
-						"Variant",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIEmbeddingsParameters": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIChatHelper": {
-			"new()": {
-				"Syntax": "**.new**( *chat* : cs.AIKit.OpenAIChatAPI; *systemPrompt* : Text; *parameters* : cs.AIKit.OpenAIChatCompletionsParameters )",
-				"Params": [
-					[
-						"chat",
-						"cs.AIKit.OpenAIChatAPI",
-						"->"
-					],
-					[
-						"systemPrompt",
-						"Text",
-						"->"
-					],
-					[
-						"parameters",
-						"cs.AIKit.OpenAIChatCompletionsParameters",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIParameters": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIEmbeddingsAPI": {
-			"new()": {
-				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
-				"Params": [
-					[
-						"client",
-						"cs.AIKit.OpenAI",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIFileDeleted": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
+				"Syntax": "**.new**()",
+				"Params": [],
 				"Summary": ""
 			}
 		},
@@ -423,48 +563,33 @@
 					[
 						"options",
 						"Object",
-						"->"
+						"->",
+						""
 					],
 					[
 						"client",
 						"cs.AIKit.OpenAI",
-						"->"
+						"->",
+						""
 					],
 					[
 						"parameters",
 						"cs.AIKit.OpenAIChatCompletionsParameters",
-						"->"
+						"->",
+						""
 					],
 					[
 						"result",
 						"cs.AIKit.OpenAIResult",
-						"->"
+						"->",
+						""
 					]
 				],
-				"Summary": ""
+				"Summary": "MARK:- constructor",
+				"SummaryFormat": "text"
 			}
 		},
-		"_FormDemo": {
-			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
-				"Summary": ""
-			}
-		},
-		"OpenAIModerationsAPI": {
-			"new()": {
-				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
-				"Params": [
-					[
-						"client",
-						"cs.AIKit.OpenAI",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIFile": {
+		"OpenAIAudioSpeechParameters": {
 			"new()": {
 				"Syntax": "**.new**( *object* : Object )",
 				"Params": [
@@ -477,20 +602,7 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIChatCompletionsParameters": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIChatAPI": {
+		"_TestModels": {
 			"new()": {
 				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
 				"Params": [
@@ -503,60 +615,25 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIChatCompletionsMessagesAPI": {
+		"OpenAIVisionHelper": {
 			"new()": {
-				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Syntax": "**.new**( *chat* : cs.AIKit.OpenAIChatAPI; *imageData* : Variant )",
 				"Params": [
 					[
-						"client",
-						"cs.AIKit.OpenAI",
+						"chat",
+						"cs.AIKit.OpenAIChatAPI",
+						"->"
+					],
+					[
+						"imageData",
+						"Variant",
 						"->"
 					]
 				],
 				"Summary": ""
 			}
 		},
-		"OpenAIModelsAPI": {
-			"new()": {
-				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
-				"Params": [
-					[
-						"client",
-						"cs.AIKit.OpenAI",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"_ImageUtils": {
-			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
-				"Summary": ""
-			}
-		},
-		"OpenAIProviders": {
-			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioTranscription": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioTranscriptionParameters": {
+		"OpenAIAudioVoiceListParameters": {
 			"new()": {
 				"Syntax": "**.new**( *object* : Object )",
 				"Params": [
@@ -582,45 +659,6 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIAudioSpeechParameters": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioVoice": {
-			"new()": {
-				"Syntax": "**.new**( *voice* : Variant )",
-				"Params": [
-					[
-						"voice",
-						"Variant",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioVoiceConsent": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
 		"OpenAIAudioVoiceConsentListParameters": {
 			"new()": {
 				"Syntax": "**.new**( *object* : Object )",
@@ -631,20 +669,6 @@
 						"->"
 					]
 				],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioVoiceConsentListResult": {
-			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioVoiceConsentResult": {
-			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
 				"Summary": ""
 			}
 		},
@@ -661,67 +685,7 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIAudioVoiceDeleted": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioVoiceDeletedResult": {
-			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioVoiceListParameters": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioVoiceListResult": {
-			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioVoiceParameters": {
-			"new()": {
-				"Syntax": "**.new**( *object* : Object )",
-				"Params": [
-					[
-						"object",
-						"Object",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioVoiceResult": {
-			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioVoicesAPI": {
+		"OpenAIModerationsAPI": {
 			"new()": {
 				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
 				"Params": [
@@ -734,33 +698,15 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIAudioTranscriptionsAPI": {
+		"_AudioUtils": {
 			"new()": {
-				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
-				"Params": [
-					[
-						"client",
-						"cs.AIKit.OpenAI",
-						"->"
-					]
-				],
-				"Summary": ""
+				"Syntax": "**.new**()",
+				"Params": [],
+				"Summary": "Singleton with utilities for audio files and blobs",
+				"SummaryFormat": "text"
 			}
 		},
-		"OpenAIAudioSpeechAPI": {
-			"new()": {
-				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
-				"Params": [
-					[
-						"client",
-						"cs.AIKit.OpenAI",
-						"->"
-					]
-				],
-				"Summary": ""
-			}
-		},
-		"OpenAIAudioVoiceConsentDeleted": {
+		"OpenAIFileListParameters": {
 			"new()": {
 				"Syntax": "**.new**( *object* : Object )",
 				"Params": [
@@ -773,157 +719,53 @@
 				"Summary": ""
 			}
 		},
-		"OpenAIAudioVoiceConsentDeletedResult": {
+		"OpenAIChatCompletionsListParameters": {
 			"new()": {
-				"Syntax": "**.new**()",
-				"Params": [],
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
 				"Summary": ""
 			}
-		}
-	},
-	"OpenAIModerationItem": {
-		"category_score": {
-			"Syntax": "category_score : Object"
 		},
-		"flagged": {
-			"Syntax": "flagged : Boolean"
-		},
-		"categories": {
-			"Syntax": "categories : Object"
-		}
-	},
-	"OpenAIImageParameters": {
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"style": {
-			"Syntax": "style : Text"
-		},
-		"size": {
-			"Syntax": "size : Text"
-		},
-		"n": {
-			"Syntax": "n : Integer"
-		},
-		"response_format": {
-			"Syntax": "response_format : Text"
-		},
-		"model": {
-			"Syntax": "model : Text"
-		},
-		"_inheritedFrom_": "OpenAIParameters"
-	},
-	"OpenAIMessage": {
-		"addImageURL()": {
-			"Syntax": "**.addImageURL**( *imageURL* : Text; *detail* : Text )",
-			"Params": [
-				[
-					"imageURL",
-					"Text",
-					"->"
+		"OpenAIModelsAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
 				],
-				[
-					"detail",
-					"Text",
-					"->"
-				]
-			],
-			"Summary": ""
+				"Summary": ""
+			}
 		},
-		"set text()": {
-			"Syntax": "**.set text**( *text* : Text )",
-			"Params": [
-				[
-					"text",
-					"Text",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"addFileId()": {
-			"Syntax": "**.addFileId**( *fileId* : Text )",
-			"Params": [
-				[
-					"fileId",
-					"Text",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"get text()": {
-			"Syntax": "**.get text**() : Text",
-			"Params": [
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"tool_calls": {
-			"Syntax": "tool_calls : Collection"
-		},
-		"tool_call_id": {
-			"Syntax": "tool_call_id : Text"
-		},
-		"user": {
-			"Syntax": "user : Text"
-		},
-		"content": {
-			"Syntax": "content : Variant"
-		},
-		"role": {
-			"Syntax": "role : Text"
+		"OpenAIError": {
+			"new()": {
+				"Syntax": "**.new**( *response* : Object; *body* : Object )",
+				"Params": [
+					[
+						"response",
+						"Object",
+						"->",
+						""
+					],
+					[
+						"body",
+						"Object",
+						"->",
+						""
+					]
+				],
+				"Summary": "https://developers.openai.com/api/docs/guides/error-codes",
+				"SummaryFormat": "text"
+			}
 		}
-	},
-	"OpenAIImagesAPI": {
-		"generate()": {
-			"Syntax": "**.generate**( *prompt* : Text; *parameters* : cs.AIKit.OpenAIImageParameters ) : cs.AIKit.OpenAIImagesResult",
-			"Params": [
-				[
-					"prompt",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIImageParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIImagesResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIAPIResource"
-	},
-	"OpenAIModelResult": {
-		"get model()": {
-			"Syntax": "**.get model**() : cs.AIKit.OpenAIModel",
-			"Params": [
-				[
-					"",
-					"cs.AIKit.OpenAIModel",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIResult"
 	},
 	"OpenAIModel": {
 		"owned_by": {
@@ -939,89 +781,102 @@
 			"Syntax": "id : Text"
 		}
 	},
-	"OpenAITool": {
-		"body()": {
-			"Syntax": "**.body**() : Object",
+	"OpenAIModelResult": {
+		"get model()": {
+			"Syntax": "**.get model**() : cs.AIKit.OpenAIModel",
 			"Params": [
 				[
 					"",
-					"Object",
+					"cs.AIKit.OpenAIModel",
 					"<-"
 				]
 			],
 			"Summary": ""
 		},
-		"parameters": {
-			"Syntax": "parameters : Object"
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIAudioTranscription": {
+		"usage": {
+			"Syntax": "usage : Object"
 		},
-		"description": {
-			"Syntax": "description : Text"
+		"words": {
+			"Syntax": "words : Collection"
 		},
-		"name": {
-			"Syntax": "name : Text"
+		"logprobs": {
+			"Syntax": "logprobs : Collection"
 		},
-		"strict": {
-			"Syntax": "strict : Boolean"
+		"languages": {
+			"Syntax": "languages : Collection"
 		},
-		"type": {
-			"Syntax": "type : Text"
+		"language": {
+			"Syntax": "language : Text"
+		},
+		"segments": {
+			"Syntax": "segments : Collection"
+		},
+		"duration": {
+			"Syntax": "duration : Real"
+		},
+		"task": {
+			"Syntax": "task : Text"
+		},
+		"text": {
+			"Syntax": "text : Text"
 		}
 	},
-	"OpenAIChatCompletionsStreamResult": {
-		"get usage()": {
-			"Syntax": "**.get usage**() : Object",
+	"OpenAIAudioSpeechAPI": {
+		"create()": {
+			"Syntax": "**.create**( *input* : Text; *model* : Text; *voice* : Variant; *parameters* : cs.AIKit.OpenAIAudioSpeechParameters ) : cs.AIKit.OpenAIAudioSpeechResult",
 			"Params": [
 				[
+					"input",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"model",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"voice",
+					"Variant",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIAudioSpeechParameters",
+					"->",
+					""
+				],
+				[
 					"",
-					"Object",
-					"<-"
+					"cs.AIKit.OpenAIAudioSpeechResult",
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "* Generate audio from input text (text-to-speech).\r*\r* @param $input {Text} The text to generate audio for (required)\r* @param $model {Text} The TTS model to use (required)\r* @param $voice {Text|Object} A voice name, or a custom voice reference as {id: \"voice_1234\"} (required)\r* @param $parameters {cs.OpenAIAudioSpeechParameters} Optional parameters including response_format, speed, instructions\r* @return {cs.OpenAIAudioSpeechResult} Result containing the generated audio\r* @throws Error if input, model or voice is empty",
+			"SummaryFormat": "text"
 		},
-		"get choices()": {
-			"Syntax": "**.get choices**() : Collection",
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIAudioVoiceListResult": {
+		"get voices()": {
+			"Syntax": "**.get voices**() : Collection",
 			"Params": [
 				[
 					"",
 					"Collection",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
-		},
-		"get terminated()": {
-			"Syntax": "**.get terminated**() : Boolean",
-			"Params": [
-				[
-					"",
-					"Boolean",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get choice()": {
-			"Syntax": "**.get choice**() : cs.AIKit.OpenAIChoice",
-			"Params": [
-				[
-					"",
-					"cs.AIKit.OpenAIChoice",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get errors()": {
-			"Syntax": "**.get errors**() : Collection",
-			"Params": [
-				[
-					"",
-					"Collection",
-					"<-"
-				]
-			],
-			"Summary": ""
+			"Summary": "* Returns the voices, with the id and the name filled whatever the format of the server\r* @return {Collection} Collection of cs.OpenAIAudioVoice objects, or empty collection if none found",
+			"SummaryFormat": "text"
 		},
 		"get success()": {
 			"Syntax": "**.get success**() : Boolean",
@@ -1029,160 +884,15 @@
 				[
 					"",
 					"Boolean",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
-		},
-		"data": {
-			"Syntax": "data : Object"
+			"Summary": "True if success. There is no request when the server has no endpoint to list voices.",
+			"SummaryFormat": "text"
 		},
 		"_inheritedFrom_": "OpenAIResult"
 	},
-	"OpenAIFileResult": {
-		"get file()": {
-			"Syntax": "**.get file**() : cs.AIKit.OpenAIFile",
-			"Params": [
-				[
-					"",
-					"cs.AIKit.OpenAIFile",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"_Env": {},
-	"OpenAIFileListParameters": {
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"order": {
-			"Syntax": "order : Text"
-		},
-		"purpose": {
-			"Syntax": "purpose : Text"
-		},
-		"limit": {
-			"Syntax": "limit : Integer"
-		},
-		"after": {
-			"Syntax": "after : Text"
-		},
-		"_inheritedFrom_": "OpenAIParameters"
-	},
-	"OpenAIChatCompletionsListParameters": {
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"model": {
-			"Syntax": "model : Text"
-		},
-		"order": {
-			"Syntax": "order : Text"
-		},
-		"limit": {
-			"Syntax": "limit : Integer"
-		},
-		"metadata": {
-			"Syntax": "metadata : Text"
-		},
-		"after": {
-			"Syntax": "after : Text"
-		},
-		"_inheritedFrom_": "OpenAIParameters"
-	},
-	"OpenAIFileParameters": {
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"filename": {
-			"Syntax": "filename : Text"
-		},
-		"expires_after": {
-			"Syntax": "expires_after : Object"
-		},
-		"_inheritedFrom_": "OpenAIParameters"
-	},
-	"OpenAIVision": {
-		"fromPicture()": {
-			"Syntax": "**.fromPicture**( *image* : Picture ) : cs.AIKit.OpenAIVisionHelper",
-			"Params": [
-				[
-					"image",
-					"Picture",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIVisionHelper",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"fromFile()": {
-			"Syntax": "**.fromFile**( *imageFile* : 4D.File ) : cs.AIKit.OpenAIVisionHelper",
-			"Params": [
-				[
-					"imageFile",
-					"4D.File",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIVisionHelper",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"create()": {
-			"Syntax": "**.create**( *imageURL* : Text ) : cs.AIKit.OpenAIVisionHelper",
-			"Params": [
-				[
-					"imageURL",
-					"Text",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIVisionHelper",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"chat": {
-			"Syntax": "chat : cs.AIKit.OpenAIChatAPI"
-		}
-	},
-	"OpenAIAPIResource": {},
 	"OpenAIChatCompletionsAPI": {
 		"list()": {
 			"Syntax": "**.list**( *parameters* : cs.AIKit.OpenAIChatCompletionsListParameters ) : cs.AIKit.OpenAIResult",
@@ -1190,15 +900,18 @@
 				[
 					"parameters",
 					"cs.AIKit.OpenAIChatCompletionsListParameters",
-					"->"
+					"->",
+					""
 				],
 				[
 					"",
 					"cs.AIKit.OpenAIResult",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "* List stored chat completions.",
+			"SummaryFormat": "text"
 		},
 		"delete()": {
 			"Syntax": "**.delete**( *completionID* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIResult",
@@ -1206,20 +919,24 @@
 				[
 					"completionID",
 					"Text",
-					"->"
+					"->",
+					""
 				],
 				[
 					"parameters",
 					"cs.AIKit.OpenAIParameters",
-					"->"
+					"->",
+					""
 				],
 				[
 					"",
 					"cs.AIKit.OpenAIResult",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "* Delete a stored chat completion.",
+			"SummaryFormat": "text"
 		},
 		"update()": {
 			"Syntax": "**.update**( *completionID* : Text; *metadata* : Object; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIResult",
@@ -1227,25 +944,30 @@
 				[
 					"completionID",
 					"Text",
-					"->"
+					"->",
+					""
 				],
 				[
 					"metadata",
 					"Object",
-					"->"
+					"->",
+					""
 				],
 				[
 					"parameters",
 					"cs.AIKit.OpenAIParameters",
-					"->"
+					"->",
+					""
 				],
 				[
 					"",
 					"cs.AIKit.OpenAIResult",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "* Modify a stored chat completion.",
+			"SummaryFormat": "text"
 		},
 		"retrieve()": {
 			"Syntax": "**.retrieve**( *completionID* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIResult",
@@ -1253,20 +975,24 @@
 				[
 					"completionID",
 					"Text",
-					"->"
+					"->",
+					""
 				],
 				[
 					"parameters",
 					"cs.AIKit.OpenAIParameters",
-					"->"
+					"->",
+					""
 				],
 				[
 					"",
 					"cs.AIKit.OpenAIResult",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "* Get a stored chat completion.",
+			"SummaryFormat": "text"
 		},
 		"create()": {
 			"Syntax": "**.create**( *messages* : Collection; *parameters* : cs.AIKit.OpenAIChatCompletionsParameters ) : cs.AIKit.OpenAIChatCompletionsResult",
@@ -1274,234 +1000,608 @@
 				[
 					"messages",
 					"Collection",
-					"->"
+					"->",
+					""
 				],
 				[
 					"parameters",
 					"cs.AIKit.OpenAIChatCompletionsParameters",
-					"->"
+					"->",
+					""
 				],
 				[
 					"",
 					"cs.AIKit.OpenAIChatCompletionsResult",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "* Creates a model response for the given chat conversation.",
+			"SummaryFormat": "text"
 		},
 		"messages": {
 			"Syntax": "messages : cs.AIKit.OpenAIChatCompletionsMessagesAPI"
 		},
 		"_inheritedFrom_": "OpenAIAPIResource"
 	},
-	"OpenAIFilesAPI": {
-		"list()": {
-			"Syntax": "**.list**( *parameters* : cs.AIKit.OpenAIFileListParameters ) : cs.AIKit.OpenAIFileListResult",
-			"Params": [
-				[
-					"parameters",
-					"cs.AIKit.OpenAIFileListParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIFileListResult",
-					"<-"
-				]
-			],
-			"Summary": ""
+	"OpenAIAudioVoiceConsentDeleted": {
+		"object": {
+			"Syntax": "object : Text"
 		},
-		"delete()": {
-			"Syntax": "**.delete**( *fileId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIFileDeletedResult",
-			"Params": [
-				[
-					"fileId",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIFileDeletedResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"retrieve()": {
-			"Syntax": "**.retrieve**( *fileId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIFileResult",
-			"Params": [
-				[
-					"fileId",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIFileResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"create()": {
-			"Syntax": "**.create**( *file* : Variant; *purpose* : Text; *parameters* : cs.AIKit.OpenAIFileParameters ) : cs.AIKit.OpenAIFileResult",
-			"Params": [
-				[
-					"file",
-					"Variant",
-					"->"
-				],
-				[
-					"purpose",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIFileParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIFileResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIAPIResource"
-	},
-	"OpenAIModeration": {
-		"get item()": {
-			"Syntax": "**.get item**() : cs.AIKit.OpenAIModerationItem",
-			"Params": [
-				[
-					"",
-					"cs.AIKit.OpenAIModerationItem",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"results": {
-			"Syntax": "results : Collection"
-		},
-		"model": {
-			"Syntax": "model : Text"
+		"deleted": {
+			"Syntax": "deleted : Boolean"
 		},
 		"id": {
 			"Syntax": "id : Text"
 		}
 	},
-	"OpenAIChatCompletionsResult": {
-		"get choice()": {
-			"Syntax": "**.get choice**() : cs.AIKit.OpenAIChoice",
+	"_FormDemo": {
+		"deleteConsent()": {
+			"Syntax": "**.deleteConsent**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"renameConsent()": {
+			"Syntax": "**.renameConsent**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"selectConsentFile()": {
+			"Syntax": "**.selectConsentFile**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onConsentsReceive()": {
+			"Syntax": "**.onConsentsReceive**( *result* : cs.AIKit.OpenAIAudioVoiceConsentListResult )",
 			"Params": [
 				[
-					"",
-					"cs.AIKit.OpenAIChoice",
-					"<-"
+					"result",
+					"cs.AIKit.OpenAIAudioVoiceConsentListResult",
+					"->"
 				]
 			],
 			"Summary": ""
 		},
-		"get choices()": {
-			"Syntax": "**.get choices**() : Collection",
+		"refreshConsents()": {
+			"Syntax": "**.refreshConsents**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"uploadConsent()": {
+			"Syntax": "**.uploadConsent**()",
+			"Params": [],
+			"Summary": "Upload the consent recording: the voice owner reading the consent phrase",
+			"SummaryFormat": "text"
+		},
+		"saveVoices()": {
+			"Syntax": "**.saveVoices**()",
+			"Params": [],
+			"Summary": "Save the custom voices into a JSON file, to load them in another session",
+			"SummaryFormat": "text"
+		},
+		"forgetVoice()": {
+			"Syntax": "**.forgetVoice**()",
+			"Params": [],
+			"Summary": "Remove the custom voice from the client only: it stays on the server",
+			"SummaryFormat": "text"
+		},
+		"loadVoices()": {
+			"Syntax": "**.loadVoices**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onVoiceCreated()": {
+			"Syntax": "**.onVoiceCreated**( *result* : cs.AIKit.OpenAIAudioVoiceResult )",
 			"Params": [
 				[
-					"",
-					"Collection",
-					"<-"
+					"result",
+					"cs.AIKit.OpenAIAudioVoiceResult",
+					"->"
 				]
 			],
 			"Summary": ""
 		},
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"OpenAIChatCompletionsMessagesParameters": {
-		"body()": {
-			"Syntax": "**.body**() : Object",
+		"useVoiceForSpeech()": {
+			"Syntax": "**.useVoiceForSpeech**()",
+			"Params": [],
+			"Summary": "Select the voice on the Audio page",
+			"SummaryFormat": "text"
+		},
+		"onVoicesReceive()": {
+			"Syntax": "**.onVoicesReceive**( *result* : cs.AIKit.OpenAIAudioVoiceListResult )",
 			"Params": [
 				[
-					"",
+					"result",
+					"cs.AIKit.OpenAIAudioVoiceListResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onVoiceDeleted()": {
+			"Syntax": "**.onVoiceDeleted**( *result* : cs.AIKit.OpenAIAudioVoiceDeletedResult; *id* : Text )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIAudioVoiceDeletedResult",
+					"->"
+				],
+				[
+					"id",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"refreshVoices()": {
+			"Syntax": "**.refreshVoices**()",
+			"Params": [],
+			"Summary": "The built-in voices of the server, then the custom voices of the client (no request for OpenAI)",
+			"SummaryFormat": "text"
+		},
+		"onConsentDeleted()": {
+			"Syntax": "**.onConsentDeleted**( *result* : cs.AIKit.OpenAIAudioVoiceConsentDeletedResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIAudioVoiceConsentDeletedResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onVoiceAction()": {
+			"Syntax": "**.onVoiceAction**( *name* : Text )",
+			"Params": [
+				[
+					"name",
+					"Text",
+					"->",
+					""
+				]
+			],
+			"Summary": "Click on a button of the voices or voice consents pages",
+			"SummaryFormat": "text"
+		},
+		"sendSpeech()": {
+			"Syntax": "**.sendSpeech**()",
+			"Params": [],
+			"Summary": "Text to speech: the prompt is the text to read, with the model, the voice and the format of the page",
+			"SummaryFormat": "text"
+		},
+		"onSpeechReceive()": {
+			"Syntax": "**.onSpeechReceive**( *result* : cs.AIKit.OpenAIAudioSpeechResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIAudioSpeechResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onFilesReceive()": {
+			"Syntax": "**.onFilesReceive**( *result* : cs.AIKit.OpenAIFileListResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIFileListResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onTranscriptionReceive()": {
+			"Syntax": "**.onTranscriptionReceive**( *result* : cs.AIKit.OpenAIAudioTranscriptionResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIAudioTranscriptionResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onFileChatReceive()": {
+			"Syntax": "**.onFileChatReceive**( *result* : cs.AIKit.OpenAIChatCompletionsResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIChatCompletionsResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onTranscriptionDelta()": {
+			"Syntax": "**.onTranscriptionDelta**( *result* : Object )",
+			"Params": [
+				[
+					"result",
 					"Object",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"askFileQuestion()": {
+			"Syntax": "**.askFileQuestion**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"downloadFile()": {
+			"Syntax": "**.downloadFile**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onFileDeleteReceive()": {
+			"Syntax": "**.onFileDeleteReceive**( *result* : cs.AIKit.OpenAIFileDeletedResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIFileDeletedResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"createVoiceFromSample()": {
+			"Syntax": "**.createVoiceFromSample**( *consentId* : Text )",
+			"Params": [
+				[
+					"consentId",
+					"Text",
+					"->",
+					""
+				]
+			],
+			"Summary": "Create a voice from an audio sample, authorized by a consent recording",
+			"SummaryFormat": "text"
+		},
+		"deleteFile()": {
+			"Syntax": "**.deleteFile**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onLoad()": {
+			"Syntax": "**.onLoad**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onEmbeddingsReceive()": {
+			"Syntax": "**.onEmbeddingsReceive**( *result* : cs.AIKit.OpenAIEmbeddingsResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIEmbeddingsResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onFileUploadReceive()": {
+			"Syntax": "**.onFileUploadReceive**( *result* : cs.AIKit.OpenAIFileResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIFileResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"selectAudioFile()": {
+			"Syntax": "**.selectAudioFile**()",
+			"Params": [],
+			"Summary": "Speech to text",
+			"SummaryFormat": "text"
+		},
+		"uploadFile()": {
+			"Syntax": "**.uploadFile**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"showSpeechOnDisk()": {
+			"Syntax": "**.showSpeechOnDisk**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"sendChat()": {
+			"Syntax": "**.sendChat**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onChatHelperReceiveStream()": {
+			"Syntax": "**.onChatHelperReceiveStream**( *result* : cs.AIKit.OpenAIChatCompletionsStreamResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIChatCompletionsStreamResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onChatHelperReceive()": {
+			"Syntax": "**.onChatHelperReceive**( *result* : cs.AIKit.OpenAIChatCompletionsResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIChatCompletionsResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"createVoiceFromPrompt()": {
+			"Syntax": "**.createVoiceFromPrompt**()",
+			"Params": [],
+			"Summary": "Create a voice from the prompt: the description of the voice",
+			"SummaryFormat": "text"
+		},
+		"sendChatHelper()": {
+			"Syntax": "**.sendChatHelper**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"createChatHelper()": {
+			"Syntax": "**.createChatHelper**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onModerationReceive()": {
+			"Syntax": "**.onModerationReceive**( *result* : cs.AIKit.OpenAIModerationResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIModerationResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onVisionDroped()": {
+			"Syntax": "**.onVisionDroped**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"get model()": {
+			"Syntax": "**.get model**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
 					"<-"
 				]
 			],
 			"Summary": ""
 		},
-		"order": {
-			"Syntax": "order : Text"
+		"sendEmbeddings()": {
+			"Syntax": "**.sendEmbeddings**()",
+			"Params": [],
+			"Summary": ""
 		},
-		"limit": {
-			"Syntax": "limit : Integer"
+		"sendModeration()": {
+			"Syntax": "**.sendModeration**()",
+			"Params": [],
+			"Summary": "MARK:- Moderation",
+			"SummaryFormat": "text"
 		},
-		"after": {
-			"Syntax": "after : Text"
+		"onVisionCliked()": {
+			"Syntax": "**.onVisionCliked**()",
+			"Params": [],
+			"Summary": ""
 		},
-		"_inheritedFrom_": "OpenAIParameters"
-	},
-	"_MimeTypes": {
-		"hasMimeType()": {
-			"Syntax": "**.hasMimeType**( *extension* : Text ) : Boolean",
+		"sendImage()": {
+			"Syntax": "**.sendImage**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onImageReceive()": {
+			"Syntax": "**.onImageReceive**( *result* : cs.AIKit.OpenAIImagesResult )",
 			"Params": [
 				[
-					"extension",
+					"result",
+					"cs.AIKit.OpenAIImagesResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"playSpeech()": {
+			"Syntax": "**.playSpeech**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"sendVision()": {
+			"Syntax": "**.sendVision**()",
+			"Params": [],
+			"Summary": "MARK:- Vision",
+			"SummaryFormat": "text"
+		},
+		"onFileDownloadReceive()": {
+			"Syntax": "**.onFileDownloadReceive**( *result* : cs.AIKit.OpenAIResult; *saveFile* : 4D.File )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIResult",
+					"->"
+				],
+				[
+					"saveFile",
+					"4D.File",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onConsentReceive()": {
+			"Syntax": "**.onConsentReceive**( *result* : cs.AIKit.OpenAIAudioVoiceConsentResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIAudioVoiceConsentResult",
+					"->",
+					""
+				]
+			],
+			"Summary": "Result of create, retrieve and update",
+			"SummaryFormat": "text"
+		},
+		"deleteVoice()": {
+			"Syntax": "**.deleteVoice**()",
+			"Params": [],
+			"Summary": "Delete the custom voice on the server",
+			"SummaryFormat": "text"
+		},
+		"onVisionReceive()": {
+			"Syntax": "**.onVisionReceive**( *result* : cs.AIKit.OpenAIChatCompletionsResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIChatCompletionsResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"roleEmoticon()": {
+			"Syntax": "**.roleEmoticon**( *role* : Text ) : Text",
+			"Params": [
+				[
+					"role",
 					"Text",
 					"->"
 				],
+				[
+					"",
+					"Text",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"getFiles()": {
+			"Syntax": "**.getFiles**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onModelReceive()": {
+			"Syntax": "**.onModelReceive**( *result* : cs.AIKit.OpenAIModelListResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIModelListResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"retrieveConsent()": {
+			"Syntax": "**.retrieveConsent**()",
+			"Params": [],
+			"Summary": "Get the consent recording from the server",
+			"SummaryFormat": "text"
+		},
+		"getModels()": {
+			"Syntax": "**.getModels**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onTranscriptionStreamEnd()": {
+			"Syntax": "**.onTranscriptionStreamEnd**( *result* : Object )",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onClicked()": {
+			"Syntax": "**.onClicked**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onChatReceive()": {
+			"Syntax": "**.onChatReceive**( *result* : cs.AIKit.OpenAIChatCompletionsResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIChatCompletionsResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"addVoiceId()": {
+			"Syntax": "**.addVoiceId**()",
+			"Params": [],
+			"Summary": "Add a voice created elsewhere, by its ID",
+			"SummaryFormat": "text"
+		},
+		"removeChatHelper()": {
+			"Syntax": "**.removeChatHelper**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onPageChange()": {
+			"Syntax": "**.onPageChange**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onStreamChatReceive()": {
+			"Syntax": "**.onStreamChatReceive**( *result* : cs.AIKit.OpenAIChatCompletionsStreamResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIChatCompletionsStreamResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"get client()": {
+			"Syntax": "**.get client**() : cs.AIKit.OpenAI",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAI",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"transcribeAudio()": {
+			"Syntax": "**.transcribeAudio**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"enableSendButton()": {
+			"Syntax": "**.enableSendButton**( *enable* : Boolean )",
+			"Params": [
+				[
+					"enable",
+					"Boolean",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"ensureApiKey()": {
+			"Syntax": "**.ensureApiKey**() : Boolean",
+			"Params": [
 				[
 					"",
 					"Boolean",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
-		},
-		"setMimeType()": {
-			"Syntax": "**.setMimeType**( *extension* : Text; *mimeType* : Text )",
-			"Params": [
-				[
-					"extension",
-					"Text",
-					"->"
-				],
-				[
-					"mimeType",
-					"Text",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"getMimeType()": {
-			"Syntax": "**.getMimeType**( *extension* : Text ) : Text",
-			"Params": [
-				[
-					"extension",
-					"Text",
-					"->"
-				],
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"types": {
-			"Syntax": "types : Object"
+			"Summary": "True if the client has an API key, after asking it if needed",
+			"SummaryFormat": "text"
 		}
 	},
 	"_TestSignal": {
@@ -1558,6 +1658,91 @@
 			"Syntax": "result : cs.AIKit.OpenAIResult"
 		}
 	},
+	"_MimeTypes": {
+		"hasMimeType()": {
+			"Syntax": "**.hasMimeType**( *extension* : Text ) : Boolean",
+			"Params": [
+				[
+					"extension",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Check if extension has a registered MIME type",
+			"SummaryFormat": "text"
+		},
+		"setMimeType()": {
+			"Syntax": "**.setMimeType**( *extension* : Text; *mimeType* : Text )",
+			"Params": [
+				[
+					"extension",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"mimeType",
+					"Text",
+					"->",
+					""
+				]
+			],
+			"Summary": "Add or update a MIME type mapping",
+			"SummaryFormat": "text"
+		},
+		"getMimeType()": {
+			"Syntax": "**.getMimeType**( *extension* : Text ) : Text",
+			"Params": [
+				[
+					"extension",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Get MIME type for a given extension (without dot)",
+			"SummaryFormat": "text"
+		},
+		"types": {
+			"Syntax": "types : Object"
+		}
+	},
+	"OpenAIChatCompletionsMessagesParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"order": {
+			"Syntax": "order : Text"
+		},
+		"limit": {
+			"Syntax": "limit : Integer"
+		},
+		"after": {
+			"Syntax": "after : Text"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
 	"OpenAIImage": {
 		"saveToDisk()": {
 			"Syntax": "**.saveToDisk**( *file* : 4D.File ) : Boolean",
@@ -1565,15 +1750,18 @@
 				[
 					"file",
 					"4D.File",
-					"->"
+					"->",
+					""
 				],
 				[
 					"",
 					"Boolean",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "Save the image to disk. If an url it will download it before that.\rReturn false, it could not get image data.",
+			"SummaryFormat": "text"
 		},
 		"asPicture()": {
 			"Syntax": "**.asPicture**() : Picture",
@@ -1581,10 +1769,12 @@
 				[
 					"",
 					"Picture",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "Create a picture from \"asBlob\" function",
+			"SummaryFormat": "text"
 		},
 		"asBlob()": {
 			"Syntax": "**.asBlob**() : 4D.Blob",
@@ -1592,10 +1782,12 @@
 				[
 					"",
 					"4D.Blob",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "Convert image to blob, if url image, it will download it",
+			"SummaryFormat": "text"
 		},
 		"revised_prompt": {
 			"Syntax": "revised_prompt : Variant"
@@ -1607,6 +1799,1487 @@
 			"Syntax": "url : Text"
 		}
 	},
+	"OpenAIAudioTranscriptionParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"filename": {
+			"Syntax": "filename : Text"
+		},
+		"timestamp_granularities": {
+			"Syntax": "timestamp_granularities : Collection"
+		},
+		"known_speaker_names": {
+			"Syntax": "known_speaker_names : Collection"
+		},
+		"temperature": {
+			"Syntax": "temperature : Real"
+		},
+		"response_format": {
+			"Syntax": "response_format : Text"
+		},
+		"prompt": {
+			"Syntax": "prompt : Text"
+		},
+		"stream": {
+			"Syntax": "stream : Boolean"
+		},
+		"languages": {
+			"Syntax": "languages : Collection"
+		},
+		"chunking_strategy": {
+			"Syntax": "chunking_strategy : Variant"
+		},
+		"language": {
+			"Syntax": "language : Text"
+		},
+		"known_speaker_references": {
+			"Syntax": "known_speaker_references : Collection"
+		},
+		"include": {
+			"Syntax": "include : Collection"
+		},
+		"keywords": {
+			"Syntax": "keywords : Collection"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAIModerationItem": {
+		"category_score": {
+			"Syntax": "category_score : Object"
+		},
+		"flagged": {
+			"Syntax": "flagged : Boolean"
+		},
+		"categories": {
+			"Syntax": "categories : Object"
+		}
+	},
+	"OpenAIResult": {
+		"get usage()": {
+			"Syntax": "**.get usage**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get headers()": {
+			"Syntax": "**.get headers**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The response headers",
+			"SummaryFormat": "text"
+		},
+		"throw()": {
+			"Syntax": "**.throw**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"get rateLimit()": {
+			"Syntax": "**.get rateLimit**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-",
+					""
+				]
+			],
+			"Summary": "RateLimit information\rhttps://developers.openai.com/api/docs/guides/rate-limits",
+			"SummaryFormat": "text"
+		},
+		"get terminated()": {
+			"Syntax": "**.get terminated**() : Boolean",
+			"Params": [
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "True if the requested is terminated",
+			"SummaryFormat": "text"
+		},
+		"get errors()": {
+			"Syntax": "**.get errors**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-",
+					""
+				]
+			],
+			"Summary": "List of errors if any",
+			"SummaryFormat": "text"
+		},
+		"get success()": {
+			"Syntax": "**.get success**() : Boolean",
+			"Params": [
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "True if success ie. response receive and no API errors.",
+			"SummaryFormat": "text"
+		},
+		"request": {
+			"Syntax": "request : 4D.HTTPRequest"
+		}
+	},
+	"OpenAIChatCompletionsMessagesAPI": {
+		"list()": {
+			"Syntax": "**.list**( *completionID* : Text; *parameters* : cs.AIKit.OpenAIChatCompletionsMessagesParameters ) : cs.AIKit.OpenAIResult",
+			"Params": [
+				[
+					"completionID",
+					"Text",
+					"->"
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIChatCompletionsMessagesParameters",
+					"->"
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIResult",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIChatHelper": {
+		"unregisterTool()": {
+			"Syntax": "**.unregisterTool**( *functionName* : Text )",
+			"Params": [
+				[
+					"functionName",
+					"Text",
+					"->",
+					""
+				]
+			],
+			"Summary": "Unregister a specific tool by function name",
+			"SummaryFormat": "text"
+		},
+		"registerTools()": {
+			"Syntax": "**.registerTools**( *toolsWithHandlers* : Variant )",
+			"Params": [
+				[
+					"toolsWithHandlers",
+					"Variant",
+					"->",
+					""
+				]
+			],
+			"Summary": "Register multiple tools at once.\rTools to be registered need an handler function.",
+			"SummaryFormat": "text"
+		},
+		"reset()": {
+			"Syntax": "**.reset**()",
+			"Params": [],
+			"Summary": "Reset chat context, ie. remove messages and tools",
+			"SummaryFormat": "text"
+		},
+		"prompt()": {
+			"Syntax": "**.prompt**( *prompt* : Variant ) : cs.AIKit.OpenAIChatCompletionsResult",
+			"Params": [
+				[
+					"prompt",
+					"Variant",
+					"->"
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIChatCompletionsResult",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"unregisterTools()": {
+			"Syntax": "**.unregisterTools**()",
+			"Params": [],
+			"Summary": "Unregister all tools",
+			"SummaryFormat": "text"
+		},
+		"registerTool()": {
+			"Syntax": "**.registerTool**( *tool* : Object; *handler* : Object )",
+			"Params": [
+				[
+					"tool",
+					"Object",
+					"->",
+					""
+				],
+				[
+					"handler",
+					"Object",
+					"->",
+					""
+				]
+			],
+			"Summary": "Register a tool with its handler function or a handler object where we call the function with the tool name\rIf the handler function is not defined, we try to get one from $tool.handler property.\rTool could be defined in a \"tool\" attribute too to be separated from handler code",
+			"SummaryFormat": "text"
+		},
+		"autoHandleToolCalls": {
+			"Syntax": "autoHandleToolCalls : Boolean"
+		},
+		"lastErrors": {
+			"Syntax": "lastErrors : Collection"
+		},
+		"tools": {
+			"Syntax": "tools : Collection"
+		},
+		"numberOfMessages": {
+			"Syntax": "numberOfMessages : Integer"
+		},
+		"chat": {
+			"Syntax": "chat : cs.AIKit.OpenAIChatAPI"
+		},
+		"parameters": {
+			"Syntax": "parameters : cs.AIKit.OpenAIChatCompletionsParameters"
+		},
+		"messages": {
+			"Syntax": "messages : Collection"
+		},
+		"systemPrompt": {
+			"Syntax": "systemPrompt : cs.AIKit.OpenAIMessage"
+		}
+	},
+	"OpenAIParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"user": {
+			"Syntax": "user : Text"
+		},
+		"extraHeaders": {
+			"Syntax": "extraHeaders : Object"
+		},
+		"maxRetries": {
+			"Syntax": "maxRetries : Real"
+		},
+		"onError": {
+			"Syntax": "onError : 4D.Function"
+		},
+		"timeout": {
+			"Syntax": "timeout : Real"
+		},
+		"throw": {
+			"Syntax": "throw : Boolean"
+		},
+		"formula": {
+			"Syntax": "formula : 4D.Function"
+		},
+		"onResponse": {
+			"Syntax": "onResponse : 4D.Function"
+		},
+		"httpAgent": {
+			"Syntax": "httpAgent : 4D.HTTPAgent"
+		},
+		"onTerminate": {
+			"Syntax": "onTerminate : 4D.Function"
+		}
+	},
+	"OpenAIAudioVoiceConsentDeletedResult": {
+		"get deleted()": {
+			"Syntax": "**.get deleted**() : cs.AIKit.OpenAIAudioVoiceConsentDeleted",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoiceConsentDeleted",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the deletion status from the API response\r* @return {cs.OpenAIAudioVoiceConsentDeleted} The deletion status, or Null if invalid response",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIAudioVoice": {
+		"get reference()": {
+			"Syntax": "**.get reference**() : Variant",
+			"Params": [
+				[
+					"",
+					"Variant",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* The value to pass as voice of speech.create(): an object with the id for an OpenAI custom voice, otherwise the id.\r* @return {Variant} Text or Object",
+			"SummaryFormat": "text"
+		},
+		"model": {
+			"Syntax": "model : Text"
+		},
+		"prompt": {
+			"Syntax": "prompt : Text"
+		},
+		"type": {
+			"Syntax": "type : Text"
+		},
+		"object": {
+			"Syntax": "object : Text"
+		},
+		"created_at": {
+			"Syntax": "created_at : Integer"
+		},
+		"custom": {
+			"Syntax": "custom : Boolean"
+		},
+		"name": {
+			"Syntax": "name : Text"
+		},
+		"id": {
+			"Syntax": "id : Text"
+		}
+	},
+	"OpenAIImagesAPI": {
+		"generate()": {
+			"Syntax": "**.generate**( *prompt* : Text; *parameters* : cs.AIKit.OpenAIImageParameters ) : cs.AIKit.OpenAIImagesResult",
+			"Params": [
+				[
+					"prompt",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIImageParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIImagesResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Creates an image given a prompt.",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAI": {
+		"customHeaders": {
+			"Syntax": "customHeaders : Object"
+		},
+		"maxRetries": {
+			"Syntax": "maxRetries : Integer"
+		},
+		"organization": {
+			"Syntax": "organization : Text"
+		},
+		"httpAgent": {
+			"Syntax": "httpAgent : 4D.HTTPAgent"
+		},
+		"apiKey": {
+			"Syntax": "apiKey : Text"
+		},
+		"models": {
+			"Syntax": "models : cs.AIKit.OpenAIModelsAPI"
+		},
+		"moderations": {
+			"Syntax": "moderations : cs.AIKit.OpenAIModerationsAPI"
+		},
+		"audio": {
+			"Syntax": "audio : cs.AIKit.OpenAIAudioAPI"
+		},
+		"timeout": {
+			"Syntax": "timeout : Real"
+		},
+		"embeddings": {
+			"Syntax": "embeddings : cs.AIKit.OpenAIEmbeddingsAPI"
+		},
+		"baseURL": {
+			"Syntax": "baseURL : Text"
+		},
+		"project": {
+			"Syntax": "project : Text"
+		},
+		"chat": {
+			"Syntax": "chat : cs.AIKit.OpenAIChatAPI"
+		},
+		"images": {
+			"Syntax": "images : cs.AIKit.OpenAIImagesAPI"
+		},
+		"files": {
+			"Syntax": "files : cs.AIKit.OpenAIFilesAPI"
+		}
+	},
+	"OpenAIEmbeddingsParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"dimensions": {
+			"Syntax": "dimensions : Integer"
+		},
+		"encoding_format": {
+			"Syntax": "encoding_format : Text"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAIAudioTranscriptionsAPI": {
+		"create()": {
+			"Syntax": "**.create**( *file* : Variant; *model* : Text; *parameters* : cs.AIKit.OpenAIAudioTranscriptionParameters ) : cs.AIKit.OpenAIAudioTranscriptionResult",
+			"Params": [
+				[
+					"file",
+					"Variant",
+					"->",
+					""
+				],
+				[
+					"model",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIAudioTranscriptionParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioTranscriptionResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Transcribe audio into the input language (speech-to-text).\r*\r* @param $file {4D.File|4D.Blob} The audio file to transcribe (required)\r* @param $model {Text} The transcription model (required)\r* @param $parameters {cs.OpenAIAudioTranscriptionParameters} Optional parameters including language, response_format, temperature\r* @return {cs.OpenAIAudioTranscriptionResult} Result containing the transcription text\r* @throws Error if file is not 4D.File or 4D.Blob, or if model is empty",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"_ImageUtils": {
+		"toFormData()": {
+			"Syntax": "**.toFormData**( *imageInfo* : Variant ) : Text",
+			"Params": [
+				[
+					"imageInfo",
+					"Variant",
+					"->"
+				],
+				[
+					"",
+					"Text",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"base64ToBlob()": {
+			"Syntax": "**.base64ToBlob**( *base64* : Text ) : 4D.Blob",
+			"Params": [
+				[
+					"base64",
+					"Text",
+					"->"
+				],
+				[
+					"",
+					"4D.Blob",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"toInlinedPng()": {
+			"Syntax": "**.toInlinedPng**( *imageInfo* : Variant ) : Text",
+			"Params": [
+				[
+					"imageInfo",
+					"Variant",
+					"->"
+				],
+				[
+					"",
+					"Text",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"toBase64()": {
+			"Syntax": "**.toBase64**( *imageInfo* : Variant ) : Text",
+			"Params": [
+				[
+					"imageInfo",
+					"Variant",
+					"->"
+				],
+				[
+					"",
+					"Text",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"toBlob()": {
+			"Syntax": "**.toBlob**( *imageInfo* : Variant ) : 4D.Blob",
+			"Params": [
+				[
+					"imageInfo",
+					"Variant",
+					"->"
+				],
+				[
+					"",
+					"4D.Blob",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"httpURLToBlob()": {
+			"Syntax": "**.httpURLToBlob**( *url* : Text ) : 4D.Blob",
+			"Params": [
+				[
+					"url",
+					"Text",
+					"->"
+				],
+				[
+					"",
+					"4D.Blob",
+					"<-"
+				]
+			],
+			"Summary": ""
+		}
+	},
+	"OpenAIAudioTranscriptionResult": {
+		"get textContent()": {
+			"Syntax": "**.get textContent**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Get raw text content for non-JSON response formats (text, srt, vtt)",
+			"SummaryFormat": "text"
+		},
+		"get text()": {
+			"Syntax": "**.get text**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The transcribed text, whatever the response format. Empty on API error.",
+			"SummaryFormat": "text"
+		},
+		"get transcription()": {
+			"Syntax": "**.get transcription**() : cs.AIKit.OpenAIAudioTranscription",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIAudioTranscription",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Get the transcription object from the response. Null on API error, or with the non-JSON response formats (text, srt, vtt).",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIFilesAPI": {
+		"list()": {
+			"Syntax": "**.list**( *parameters* : cs.AIKit.OpenAIFileListParameters ) : cs.AIKit.OpenAIFileListResult",
+			"Params": [
+				[
+					"parameters",
+					"cs.AIKit.OpenAIFileListParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIFileListResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns a list of files that belong to the user's organization.\r*\r* @param $parameters {cs.OpenAIFileListParameters} Optional parameters for filtering and pagination\r* @return {cs.OpenAIFileListResult} Result containing a collection of file objects",
+			"SummaryFormat": "text"
+		},
+		"delete()": {
+			"Syntax": "**.delete**( *fileId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIFileDeletedResult",
+			"Params": [
+				[
+					"fileId",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIFileDeletedResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Delete a file.\r*\r* @param $fileId {Text} The ID of the file to delete (required)\r* @param $parameters {cs.OpenAIParameters} Optional parameters for the request\r* @return {cs.OpenAIFileDeletedResult} Result containing the deletion status\r* @throws Error if fileId is empty",
+			"SummaryFormat": "text"
+		},
+		"retrieve()": {
+			"Syntax": "**.retrieve**( *fileId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIFileResult",
+			"Params": [
+				[
+					"fileId",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIFileResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns information about a specific file.\r*\r* @param $fileId {Text} The ID of the file to retrieve (required)\r* @param $parameters {cs.OpenAIParameters} Optional parameters for the request\r* @return {cs.OpenAIFileResult} Result containing the file information\r* @throws Error if fileId is empty",
+			"SummaryFormat": "text"
+		},
+		"create()": {
+			"Syntax": "**.create**( *file* : Variant; *purpose* : Text; *parameters* : cs.AIKit.OpenAIFileParameters ) : cs.AIKit.OpenAIFileResult",
+			"Params": [
+				[
+					"file",
+					"Variant",
+					"->",
+					""
+				],
+				[
+					"purpose",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIFileParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIFileResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Upload a file that can be used across various endpoints.\r*\r* Individual files can be up to 512 MB, and the size of all files uploaded by one organization can be up to 1 TB.\r* The Assistants API supports files up to 2 million tokens.\r* The Batch API only supports .jsonl files up to 200 MB.\r*\r* Supported purposes:\r* - assistants: Used in the Assistants API\r* - batch: Used in the Batch API (expires after 30 days by default)\r* - fine-tune: Used for fine-tuning\r* - vision: Images used for vision fine-tuning\r* - user_data: Flexible file type for any purpose\r* - evals: Used for eval data sets\r*\r* @param $file {4D.File|4D.Blob} The File or Blob object to upload (not the filename)\r* @param $purpose {Text} The intended purpose of the uploaded file (required)\r* @param $parameters {cs.OpenAIFileParameters} Optional parameters including expiration policy\r* @return {cs.OpenAIFileResult} Result containing the uploaded file information\r* @throws Error if file is not 4D.File or 4D.Blob, or if purpose is empty",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIModeration": {
+		"get item()": {
+			"Syntax": "**.get item**() : cs.AIKit.OpenAIModerationItem",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIModerationItem",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"results": {
+			"Syntax": "results : Collection"
+		},
+		"model": {
+			"Syntax": "model : Text"
+		},
+		"id": {
+			"Syntax": "id : Text"
+		}
+	},
+	"OpenAIFile": {
+		"status_details": {
+			"Syntax": "status_details : Text"
+		},
+		"expires_at": {
+			"Syntax": "expires_at : Integer"
+		},
+		"object": {
+			"Syntax": "object : Text"
+		},
+		"purpose": {
+			"Syntax": "purpose : Text"
+		},
+		"bytes": {
+			"Syntax": "bytes : Integer"
+		},
+		"filename": {
+			"Syntax": "filename : Text"
+		},
+		"status": {
+			"Syntax": "status : Text"
+		},
+		"created_at": {
+			"Syntax": "created_at : Integer"
+		},
+		"id": {
+			"Syntax": "id : Text"
+		}
+	},
+	"OpenAIChatCompletionsParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"service_tier": {
+			"Syntax": "service_tier : Text"
+		},
+		"onData": {
+			"Syntax": "onData : 4D.Function"
+		},
+		"prediction": {
+			"Syntax": "prediction : Object"
+		},
+		"tools": {
+			"Syntax": "tools : Collection"
+		},
+		"reasoning_effort": {
+			"Syntax": "reasoning_effort : Text"
+		},
+		"response_format": {
+			"Syntax": "response_format : Object"
+		},
+		"top_p": {
+			"Syntax": "top_p : Real"
+		},
+		"store": {
+			"Syntax": "store : Boolean"
+		},
+		"tool_choice": {
+			"Syntax": "tool_choice : Variant"
+		},
+		"temperature": {
+			"Syntax": "temperature : Real"
+		},
+		"max_completion_tokens": {
+			"Syntax": "max_completion_tokens : Integer"
+		},
+		"n": {
+			"Syntax": "n : Integer"
+		},
+		"stream": {
+			"Syntax": "stream : Boolean"
+		},
+		"stream_options": {
+			"Syntax": "stream_options : Object"
+		},
+		"model": {
+			"Syntax": "model : Text"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAITool": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"parameters": {
+			"Syntax": "parameters : Object"
+		},
+		"description": {
+			"Syntax": "description : Text"
+		},
+		"name": {
+			"Syntax": "name : Text"
+		},
+		"strict": {
+			"Syntax": "strict : Boolean"
+		},
+		"type": {
+			"Syntax": "type : Text"
+		}
+	},
+	"OpenAIAudioVoiceParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"model": {
+			"Syntax": "model : Text"
+		},
+		"type": {
+			"Syntax": "type : Text"
+		},
+		"prompt": {
+			"Syntax": "prompt : Text"
+		},
+		"consent": {
+			"Syntax": "consent : Text"
+		},
+		"script_hint": {
+			"Syntax": "script_hint : Text"
+		},
+		"filename": {
+			"Syntax": "filename : Text"
+		},
+		"audio_sample": {
+			"Syntax": "audio_sample : Variant"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAIAudioVoiceDeleted": {
+		"object": {
+			"Syntax": "object : Text"
+		},
+		"deleted": {
+			"Syntax": "deleted : Boolean"
+		},
+		"id": {
+			"Syntax": "id : Text"
+		}
+	},
+	"OpenAIAudioVoiceDeletedResult": {
+		"get deleted()": {
+			"Syntax": "**.get deleted**() : cs.AIKit.OpenAIAudioVoiceDeleted",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoiceDeleted",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the deletion status from the API response\r* @return {cs.OpenAIAudioVoiceDeleted} The deletion status, or Null if invalid response",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIImageParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"style": {
+			"Syntax": "style : Text"
+		},
+		"size": {
+			"Syntax": "size : Text"
+		},
+		"n": {
+			"Syntax": "n : Integer"
+		},
+		"response_format": {
+			"Syntax": "response_format : Text"
+		},
+		"model": {
+			"Syntax": "model : Text"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAIMessage": {
+		"addImageURL()": {
+			"Syntax": "**.addImageURL**( *imageURL* : Text; *detail* : Text )",
+			"Params": [
+				[
+					"imageURL",
+					"Text",
+					"->"
+				],
+				[
+					"detail",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"set text()": {
+			"Syntax": "**.set text**( *text* : Text )",
+			"Params": [
+				[
+					"text",
+					"Text",
+					"->",
+					""
+				]
+			],
+			"Summary": "allow to set text data to this message",
+			"SummaryFormat": "text"
+		},
+		"addFileId()": {
+			"Syntax": "**.addFileId**( *fileId* : Text )",
+			"Params": [
+				[
+					"fileId",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"get text()": {
+			"Syntax": "**.get text**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "shortcut to get text data",
+			"SummaryFormat": "text"
+		},
+		"tool_calls": {
+			"Syntax": "tool_calls : Collection"
+		},
+		"tool_call_id": {
+			"Syntax": "tool_call_id : Text"
+		},
+		"user": {
+			"Syntax": "user : Text"
+		},
+		"content": {
+			"Syntax": "content : Variant"
+		},
+		"role": {
+			"Syntax": "role : Text"
+		}
+	},
+	"OpenAIVision": {
+		"fromPicture()": {
+			"Syntax": "**.fromPicture**( *image* : Picture ) : cs.AIKit.OpenAIVisionHelper",
+			"Params": [
+				[
+					"image",
+					"Picture",
+					"->"
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIVisionHelper",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"fromFile()": {
+			"Syntax": "**.fromFile**( *imageFile* : 4D.File ) : cs.AIKit.OpenAIVisionHelper",
+			"Params": [
+				[
+					"imageFile",
+					"4D.File",
+					"->"
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIVisionHelper",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"create()": {
+			"Syntax": "**.create**( *imageURL* : Text ) : cs.AIKit.OpenAIVisionHelper",
+			"Params": [
+				[
+					"imageURL",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIVisionHelper",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Not api related: just an helper to analyse an image",
+			"SummaryFormat": "text"
+		},
+		"chat": {
+			"Syntax": "chat : cs.AIKit.OpenAIChatAPI"
+		}
+	},
+	"OpenAIAudioVoiceConsent": {
+		"created_at": {
+			"Syntax": "created_at : Integer"
+		},
+		"name": {
+			"Syntax": "name : Text"
+		},
+		"language": {
+			"Syntax": "language : Text"
+		},
+		"object": {
+			"Syntax": "object : Text"
+		},
+		"id": {
+			"Syntax": "id : Text"
+		}
+	},
+	"OpenAIAPIResource": {},
+	"OpenAIChatCompletionsResult": {
+		"get choice()": {
+			"Syntax": "**.get choice**() : cs.AIKit.OpenAIChoice",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIChoice",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get choices()": {
+			"Syntax": "**.get choices**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIFileParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"filename": {
+			"Syntax": "filename : Text"
+		},
+		"expires_after": {
+			"Syntax": "expires_after : Object"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAIChatAPI": {
+		"create()": {
+			"Syntax": "**.create**( *systemPrompt* : Text; *parameters* : cs.AIKit.OpenAIChatCompletionsParameters ) : cs.AIKit.OpenAIChatHelper",
+			"Params": [
+				[
+					"systemPrompt",
+					"Text",
+					"->"
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIChatCompletionsParameters",
+					"->"
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIChatHelper",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"vision": {
+			"Syntax": "vision : cs.AIKit.OpenAIVision"
+		},
+		"completions": {
+			"Syntax": "completions : cs.AIKit.OpenAIChatCompletionsAPI"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIFileResult": {
+		"get file()": {
+			"Syntax": "**.get file**() : cs.AIKit.OpenAIFile",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIFile",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the file object from the API response\r* @return {cs.OpenAIFile} The file object, or Null if invalid response",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"_Env": {},
+	"OpenAIEmbeddingsAPI": {
+		"create()": {
+			"Syntax": "**.create**( *input* : Variant; *model* : Text; *parameters* : cs.AIKit.OpenAIEmbeddingsParameters ) : cs.AIKit.OpenAIEmbeddingsResult",
+			"Params": [
+				[
+					"input",
+					"Variant",
+					"->"
+				],
+				[
+					"model",
+					"Text",
+					"->"
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIEmbeddingsParameters",
+					"->"
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIEmbeddingsResult",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIFileDeleted": {
+		"object": {
+			"Syntax": "object : Text"
+		},
+		"deleted": {
+			"Syntax": "deleted : Boolean"
+		},
+		"id": {
+			"Syntax": "id : Text"
+		}
+	},
+	"OpenAIChatCompletionsStreamResult": {
+		"get usage()": {
+			"Syntax": "**.get usage**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Return the usage data for the second-to-last Stream result. For other it will be null.",
+			"SummaryFormat": "text"
+		},
+		"get choices()": {
+			"Syntax": "**.get choices**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Return choices data, with delta messages.",
+			"SummaryFormat": "text"
+		},
+		"get terminated()": {
+			"Syntax": "**.get terminated**() : Boolean",
+			"Params": [
+				[
+					"",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get choice()": {
+			"Syntax": "**.get choice**() : cs.AIKit.OpenAIChoice",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIChoice",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Return a choice data, with a delta message.",
+			"SummaryFormat": "text"
+		},
+		"get errors()": {
+			"Syntax": "**.get errors**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Return errors if we manage to find some.",
+			"SummaryFormat": "text"
+		},
+		"get success()": {
+			"Syntax": "**.get success**() : Boolean",
+			"Params": [
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Return True if we success to decode the streaming data as object.",
+			"SummaryFormat": "text"
+		},
+		"data": {
+			"Syntax": "data : Object"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIAudioVoicesAPI": {
+		"load()": {
+			"Syntax": "**.load**( *file* : 4D.File ) : Boolean",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->",
+					""
+				],
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Add the custom voices saved into a JSON file with save().\r*\r* @param $file {4D.File} The file to read\r* @return {Boolean} True if loaded",
+			"SummaryFormat": "text"
+		},
+		"save()": {
+			"Syntax": "**.save**( *file* : 4D.File ) : Boolean",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->",
+					""
+				],
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Save the custom voices of the client into a JSON file, to load them later with load().\r*\r* @param $file {4D.File} The file to write\r* @return {Boolean} True if saved",
+			"SummaryFormat": "text"
+		},
+		"remove()": {
+			"Syntax": "**.remove**( *voiceId* : Text ) : Boolean",
+			"Params": [
+				[
+					"voiceId",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Remove a voice from the custom voices of the client. The voice is not deleted on the server, see delete().\r*\r* @param $voiceId {Text} The ID of the voice\r* @return {Boolean} True if the voice was found",
+			"SummaryFormat": "text"
+		},
+		"list()": {
+			"Syntax": "**.list**( *parameters* : cs.AIKit.OpenAIAudioVoiceListParameters ) : cs.AIKit.OpenAIAudioVoiceListResult",
+			"Params": [
+				[
+					"parameters",
+					"cs.AIKit.OpenAIAudioVoiceListParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoiceListResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* List the voices to use with speech.create().\r*\r* A server like OpenAI has no endpoint for that: the result is then its well-known voices,\r* followed by the custom voices of the client, without any request.\r* Otherwise the server is requested, and its response decoded whatever its format.\r*\r* @param $parameters {cs.OpenAIAudioVoiceListParameters} Optional parameters: path, model, query, custom\r* @return {cs.OpenAIAudioVoiceListResult} Result containing a collection of voices",
+			"SummaryFormat": "text"
+		},
+		"delete()": {
+			"Syntax": "**.delete**( *voiceId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceDeletedResult",
+			"Params": [
+				[
+					"voiceId",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoiceDeletedResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Delete a custom voice.\r* If success, and not asynchronous, the voice is removed from the custom voices of the client.\r*\r* @param $voiceId {Text} The ID of the voice to delete (required)\r* @param $parameters {cs.OpenAIParameters} Optional parameters for the request\r* @return {cs.OpenAIAudioVoiceDeletedResult} Result containing the deletion status\r* @throws Error if voiceId is empty",
+			"SummaryFormat": "text"
+		},
+		"add()": {
+			"Syntax": "**.add**( *voice* : Variant ) : cs.AIKit.OpenAIAudioVoice",
+			"Params": [
+				[
+					"voice",
+					"Variant",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoice",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Add a voice to the custom voices of the client, to get it with list().\r* A voice with the same id is replaced.\r*\r* @param $voice {Text|Object} The ID of the voice, or the voice ie. the one returned by create()\r* @return {cs.OpenAIAudioVoice} The voice added, or Null without id",
+			"SummaryFormat": "text"
+		},
+		"create()": {
+			"Syntax": "**.create**( *name* : Text; *parameters* : cs.AIKit.OpenAIAudioVoiceParameters ) : cs.AIKit.OpenAIAudioVoiceResult",
+			"Params": [
+				[
+					"name",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIAudioVoiceParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoiceResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Create a custom voice, from an audio sample with its consent recording, or from a prompt.\r* If success, and not asynchronous, the voice is added to the custom voices of the client.\r*\r* @param $name {Text} The name of the voice (required)\r* @param $parameters {cs.OpenAIAudioVoiceParameters} `audio_sample` and `consent`, or `prompt` (required)\r* @return {cs.OpenAIAudioVoiceResult} Result containing the voice\r* @throws Error if name is empty, or if audio_sample is set but is not 4D.File or 4D.Blob",
+			"SummaryFormat": "text"
+		},
+		"custom": {
+			"Syntax": "custom : Collection"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
 	"OpenAIFileDeletedResult": {
 		"get deleted()": {
 			"Syntax": "**.get deleted**() : cs.AIKit.OpenAIFileDeleted",
@@ -1614,12 +3287,285 @@
 				[
 					"",
 					"cs.AIKit.OpenAIFileDeleted",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the file deletion status from the API response\r* @return {cs.OpenAIFileDeleted} The deletion status object, or Null if invalid response",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIChoice": {
+		"delta": {
+			"Syntax": "delta : cs.AIKit.OpenAIMessage"
+		},
+		"message": {
+			"Syntax": "message : cs.AIKit.OpenAIMessage"
+		},
+		"index": {
+			"Syntax": "index : Integer"
+		},
+		"finish_reason": {
+			"Syntax": "finish_reason : Text"
+		}
+	},
+	"OpenAIAudioVoiceResult": {
+		"get voice()": {
+			"Syntax": "**.get voice**() : cs.AIKit.OpenAIAudioVoice",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoice",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the voice from the API response\r* @return {cs.OpenAIAudioVoice} The voice, or Null if invalid response",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIAudioVoiceConsentResult": {
+		"get consent()": {
+			"Syntax": "**.get consent**() : cs.AIKit.OpenAIAudioVoiceConsent",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoiceConsent",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the consent recording from the API response\r* @return {cs.OpenAIAudioVoiceConsent} The consent recording, or Null if invalid response",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIModerationResult": {
+		"get moderation()": {
+			"Syntax": "**.get moderation**() : cs.AIKit.OpenAIModeration",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIModeration",
 					"<-"
 				]
 			],
 			"Summary": ""
 		},
 		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIEmbedding": {
+		"object": {
+			"Syntax": "object : Text"
+		},
+		"embedding": {
+			"Syntax": "embedding : 4D.Vector"
+		},
+		"index": {
+			"Syntax": "index : Integer"
+		}
+	},
+	"OpenAIFileListResult": {
+		"get has_more()": {
+			"Syntax": "**.get has_more**() : Boolean",
+			"Params": [
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Indicates if there are more files beyond this page\r* @return {Boolean} True if there are more files to fetch",
+			"SummaryFormat": "text"
+		},
+		"get last_id()": {
+			"Syntax": "**.get last_id**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the ID of the last file in the list\r* @return {Text} The last file ID, or empty string if not available",
+			"SummaryFormat": "text"
+		},
+		"get first_id()": {
+			"Syntax": "**.get first_id**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the ID of the first file in the list\r* @return {Text} The first file ID, or empty string if not available",
+			"SummaryFormat": "text"
+		},
+		"get files()": {
+			"Syntax": "**.get files**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns a collection of file objects from the API response\r* @return {Collection} Collection of cs.OpenAIFile objects, or empty collection if none found",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIProviders": {
+		"modelAliases()": {
+			"Syntax": "**.modelAliases**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Get all model aliases",
+			"SummaryFormat": "text"
+		},
+		"list()": {
+			"Syntax": "**.list**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Get all provider names",
+			"SummaryFormat": "text"
+		},
+		"get()": {
+			"Syntax": "**.get**( *name* : Text ) : Object",
+			"Params": [
+				[
+					"name",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"",
+					"Object",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Get a provider by name\rUse it with OpenAI client constructor.",
+			"SummaryFormat": "text"
+		},
+		"errors": {
+			"Syntax": "errors : Collection"
+		}
+	},
+	"_OpenAIAsyncOptions": {
+		"onData()": {
+			"Syntax": "**.onData**( *request* : 4D.HTTPRequest; *event* : Object )",
+			"Params": [
+				[
+					"request",
+					"4D.HTTPRequest",
+					"->"
+				],
+				[
+					"event",
+					"Object",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onTerminate()": {
+			"Syntax": "**.onTerminate**( *request* : 4D.HTTPRequest; *event* : Object )",
+			"Params": [
+				[
+					"request",
+					"4D.HTTPRequest",
+					"->",
+					""
+				],
+				[
+					"event",
+					"Object",
+					"->",
+					""
+				]
+			],
+			"Summary": "MARK:- HTTP callback",
+			"SummaryFormat": "text"
+		},
+		"decodeData": {
+			"Syntax": "decodeData : Boolean"
+		},
+		"body": {
+			"Syntax": "body : Variant"
+		},
+		"headers": {
+			"Syntax": "headers : Object"
+		},
+		"timeout": {
+			"Syntax": "timeout : Integer"
+		},
+		"dataType": {
+			"Syntax": "dataType : Text"
+		},
+		"method": {
+			"Syntax": "method : Text"
+		}
+	},
+	"OpenAIAudioSpeechParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"stream_format": {
+			"Syntax": "stream_format : Text"
+		},
+		"response_format": {
+			"Syntax": "response_format : Text"
+		},
+		"speed": {
+			"Syntax": "speed : Real"
+		},
+		"instructions": {
+			"Syntax": "instructions : Text"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"_TestModels": {
+		"moderation": {
+			"Syntax": "moderation : Text"
+		},
+		"images": {
+			"Syntax": "images : Text"
+		},
+		"chats": {
+			"Syntax": "chats : Text"
+		},
+		"embeddings": {
+			"Syntax": "embeddings : Text"
+		}
 	},
 	"OpenAIVisionHelper": {
 		"prompt()": {
@@ -1650,52 +3596,625 @@
 			"Syntax": "chat : cs.AIKit.OpenAIChatAPI"
 		}
 	},
-	"_TestModels": {
-		"moderation": {
-			"Syntax": "moderation : Text"
-		},
-		"images": {
-			"Syntax": "images : Text"
-		},
-		"chats": {
-			"Syntax": "chats : Text"
-		},
-		"embeddings": {
-			"Syntax": "embeddings : Text"
-		}
-	},
-	"OpenAIChoice": {
-		"delta": {
-			"Syntax": "delta : cs.AIKit.OpenAIMessage"
-		},
-		"message": {
-			"Syntax": "message : cs.AIKit.OpenAIMessage"
-		},
-		"index": {
-			"Syntax": "index : Integer"
-		},
-		"finish_reason": {
-			"Syntax": "finish_reason : Text"
-		}
-	},
-	"OpenAIEmbedding": {
-		"object": {
-			"Syntax": "object : Text"
-		},
-		"embedding": {
-			"Syntax": "embedding : 4D.Vector"
-		},
-		"index": {
-			"Syntax": "index : Integer"
-		}
-	},
-	"OpenAIModerationResult": {
-		"get moderation()": {
-			"Syntax": "**.get moderation**() : cs.AIKit.OpenAIModeration",
+	"OpenAIAudioVoiceListParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
 			"Params": [
 				[
 					"",
-					"cs.AIKit.OpenAIModeration",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"custom": {
+			"Syntax": "custom : Boolean"
+		},
+		"query": {
+			"Syntax": "query : Object"
+		},
+		"model": {
+			"Syntax": "model : Text"
+		},
+		"path": {
+			"Syntax": "path : Text"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAIAudioAPI": {
+		"voiceConsents": {
+			"Syntax": "voiceConsents : cs.AIKit.OpenAIAudioVoiceConsentsAPI"
+		},
+		"voices": {
+			"Syntax": "voices : cs.AIKit.OpenAIAudioVoicesAPI"
+		},
+		"speech": {
+			"Syntax": "speech : cs.AIKit.OpenAIAudioSpeechAPI"
+		},
+		"transcriptions": {
+			"Syntax": "transcriptions : cs.AIKit.OpenAIAudioTranscriptionsAPI"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIAudioVoiceConsentListParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"limit": {
+			"Syntax": "limit : Integer"
+		},
+		"after": {
+			"Syntax": "after : Text"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAIEmbeddingsResult": {
+		"get vector()": {
+			"Syntax": "**.get vector**() : 4D.Vector",
+			"Params": [
+				[
+					"",
+					"4D.Vector",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get vectors()": {
+			"Syntax": "**.get vectors**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get model()": {
+			"Syntax": "**.get model**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get embedding()": {
+			"Syntax": "**.get embedding**() : cs.AIKit.OpenAIEmbedding",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIEmbedding",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get embeddings()": {
+			"Syntax": "**.get embeddings**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"model": {
+			"Syntax": "model : Text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIModelListResult": {
+		"get models()": {
+			"Syntax": "**.get models**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIAudioVoiceConsentsAPI": {
+		"delete()": {
+			"Syntax": "**.delete**( *consentId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceConsentDeletedResult",
+			"Params": [
+				[
+					"consentId",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoiceConsentDeletedResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Delete a consent recording.\r*\r* @param $consentId {Text} The ID of the consent recording (required)\r* @param $parameters {cs.OpenAIParameters} Optional parameters for the request\r* @return {cs.OpenAIAudioVoiceConsentDeletedResult} Result containing the deletion status\r* @throws Error if consentId is empty",
+			"SummaryFormat": "text"
+		},
+		"update()": {
+			"Syntax": "**.update**( *consentId* : Text; *name* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceConsentResult",
+			"Params": [
+				[
+					"consentId",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"name",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoiceConsentResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Rename a consent recording. The recording itself could not be changed.\r*\r* @param $consentId {Text} The ID of the consent recording (required)\r* @param $name {Text} The new label (required)\r* @param $parameters {cs.OpenAIParameters} Optional parameters for the request\r* @return {cs.OpenAIAudioVoiceConsentResult} Result containing the updated consent recording\r* @throws Error if consentId or name is empty",
+			"SummaryFormat": "text"
+		},
+		"retrieve()": {
+			"Syntax": "**.retrieve**( *consentId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceConsentResult",
+			"Params": [
+				[
+					"consentId",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoiceConsentResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns a consent recording.\r*\r* @param $consentId {Text} The ID of the consent recording (required)\r* @param $parameters {cs.OpenAIParameters} Optional parameters for the request\r* @return {cs.OpenAIAudioVoiceConsentResult} Result containing the consent recording\r* @throws Error if consentId is empty",
+			"SummaryFormat": "text"
+		},
+		"list()": {
+			"Syntax": "**.list**( *parameters* : cs.AIKit.OpenAIAudioVoiceConsentListParameters ) : cs.AIKit.OpenAIAudioVoiceConsentListResult",
+			"Params": [
+				[
+					"parameters",
+					"cs.AIKit.OpenAIAudioVoiceConsentListParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoiceConsentListResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the consent recordings of the organization.\r*\r* @param $parameters {cs.OpenAIAudioVoiceConsentListParameters} Optional parameters for pagination\r* @return {cs.OpenAIAudioVoiceConsentListResult} Result containing a collection of consent recordings",
+			"SummaryFormat": "text"
+		},
+		"create()": {
+			"Syntax": "**.create**( *recording* : Variant; *name* : Text; *language* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceConsentResult",
+			"Params": [
+				[
+					"recording",
+					"Variant",
+					"->",
+					""
+				],
+				[
+					"name",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"language",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioVoiceConsentResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Upload a consent recording.\r*\r* @param $recording {4D.File|4D.Blob} The audio of the consent phrase (required)\r* @param $name {Text} The label of the consent recording (required)\r* @param $language {Text} The BCP 47 language tag of the consent phrase, ie. en-US (required)\r* @param $parameters {cs.OpenAIParameters} Optional parameters. `filename` gives the file name sent to the server, whose extension tells the audio format.\r* @return {cs.OpenAIAudioVoiceConsentResult} Result containing the consent recording\r* @throws Error if recording is not 4D.File or 4D.Blob, or if name or language is empty",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIModerationsAPI": {
+		"create()": {
+			"Syntax": "**.create**( *input* : Variant; *model* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIModerationResult",
+			"Params": [
+				[
+					"input",
+					"Variant",
+					"->",
+					""
+				],
+				[
+					"model",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIModerationResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Classifies if text and/or image inputs are potentially harmful.\r* - $input: Input (or inputs) to classify. Could be a single Text or a collection of OpenAIMessage\r* - $model: he content moderation model you would like to use",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"_AudioUtils": {
+		"filename()": {
+			"Syntax": "**.filename**( *blob* : 4D.Blob ) : Text",
+			"Params": [
+				[
+					"blob",
+					"4D.Blob",
+					"->",
+					""
+				],
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The file name to send an audio blob with: the server identifies the audio format with its extension.",
+			"SummaryFormat": "text"
+		},
+		"filePart()": {
+			"Syntax": "**.filePart**( *file* : Variant; *filename* : Text ) : Object",
+			"Params": [
+				[
+					"file",
+					"Variant",
+					"->",
+					""
+				],
+				[
+					"filename",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"",
+					"Object",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The part to send an audio file or blob in a multipart request, Null if it is not one of them.\r$filename, if any, is the file name sent to the server: its extension tells the audio format.",
+			"SummaryFormat": "text"
+		},
+		"format()": {
+			"Syntax": "**.format**( *blob* : 4D.Blob ) : Text",
+			"Params": [
+				[
+					"blob",
+					"4D.Blob",
+					"->",
+					""
+				],
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The audio format of a blob, read from its first bytes: wav, ogg, flac, m4a, webm or mp3.\rmp3 is the default: ID3 tag and MPEG frame sync are not reliable signatures, and it is the most common.",
+			"SummaryFormat": "text"
+		}
+	},
+	"OpenAIFileListParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"order": {
+			"Syntax": "order : Text"
+		},
+		"purpose": {
+			"Syntax": "purpose : Text"
+		},
+		"limit": {
+			"Syntax": "limit : Integer"
+		},
+		"after": {
+			"Syntax": "after : Text"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAIChatCompletionsListParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"model": {
+			"Syntax": "model : Text"
+		},
+		"order": {
+			"Syntax": "order : Text"
+		},
+		"limit": {
+			"Syntax": "limit : Integer"
+		},
+		"metadata": {
+			"Syntax": "metadata : Text"
+		},
+		"after": {
+			"Syntax": "after : Text"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAIAudioSpeechResult": {
+		"saveToDisk()": {
+			"Syntax": "**.saveToDisk**( *file* : 4D.File ) : Boolean",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->",
+					""
+				],
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Save the audio to disk, whatever the extension of the file. An existing file is replaced.\rReturns false if audio data could not be retrieved",
+			"SummaryFormat": "text"
+		},
+		"get mimeType()": {
+			"Syntax": "**.get mimeType**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Get the MIME type of the audio content from response headers",
+			"SummaryFormat": "text"
+		},
+		"asBlob()": {
+			"Syntax": "**.asBlob**() : 4D.Blob",
+			"Params": [
+				[
+					"",
+					"4D.Blob",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Convert the audio response to a blob. Null if there is no audio, ie. on API error.",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIModelsAPI": {
+		"list()": {
+			"Syntax": "**.list**( *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIModelListResult",
+			"Params": [
+				[
+					"parameters",
+					"cs.AIKit.OpenAIParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIModelListResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Lists the currently available models",
+			"SummaryFormat": "text"
+		},
+		"retrieve()": {
+			"Syntax": "**.retrieve**( *model* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIModelResult",
+			"Params": [
+				[
+					"model",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIModelResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Retrieves a model instance to provide basic information.",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIAudioVoiceConsentListResult": {
+		"get last_id()": {
+			"Syntax": "**.get last_id**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the ID of the last consent recording in the list, to use as `after`\r* @return {Text} The last ID, or empty string if not available",
+			"SummaryFormat": "text"
+		},
+		"get first_id()": {
+			"Syntax": "**.get first_id**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the ID of the first consent recording in the list\r* @return {Text} The first ID, or empty string if not available",
+			"SummaryFormat": "text"
+		},
+		"get has_more()": {
+			"Syntax": "**.get has_more**() : Boolean",
+			"Params": [
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Indicates if there are more consent recordings beyond this page\r* @return {Boolean} True if there are more to fetch",
+			"SummaryFormat": "text"
+		},
+		"get consents()": {
+			"Syntax": "**.get consents**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Returns the consent recordings from the API response\r* @return {Collection} Collection of cs.OpenAIAudioVoiceConsent objects, or empty collection if none found",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIImagesResult": {
+		"saveImagesToDisk()": {
+			"Syntax": "**.saveImagesToDisk**( *folder* : 4D.Folder; *prefix* : Text ) : Boolean",
+			"Params": [
+				[
+					"folder",
+					"4D.Folder",
+					"->"
+				],
+				[
+					"prefix",
+					"Text",
+					"->"
+				],
+				[
+					"",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get image()": {
+			"Syntax": "**.get image**() : cs.AIKit.OpenAIImage",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIImage",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get images()": {
+			"Syntax": "**.get images**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
 					"<-"
 				]
 			],
@@ -1870,1871 +4389,5 @@
 		"errCode": {
 			"Syntax": "errCode : Integer"
 		}
-	},
-	"OpenAI": {
-		"customHeaders": {
-			"Syntax": "customHeaders : Object"
-		},
-		"organization": {
-			"Syntax": "organization : Text"
-		},
-		"httpAgent": {
-			"Syntax": "httpAgent : 4D.HTTPAgent"
-		},
-		"apiKey": {
-			"Syntax": "apiKey : Text"
-		},
-		"models": {
-			"Syntax": "models : cs.AIKit.OpenAIModelsAPI"
-		},
-		"timeout": {
-			"Syntax": "timeout : Real"
-		},
-		"embeddings": {
-			"Syntax": "embeddings : cs.AIKit.OpenAIEmbeddingsAPI"
-		},
-		"maxRetries": {
-			"Syntax": "maxRetries : Integer"
-		},
-		"moderations": {
-			"Syntax": "moderations : cs.AIKit.OpenAIModerationsAPI"
-		},
-		"baseURL": {
-			"Syntax": "baseURL : Text"
-		},
-		"project": {
-			"Syntax": "project : Text"
-		},
-		"chat": {
-			"Syntax": "chat : cs.AIKit.OpenAIChatAPI"
-		},
-		"images": {
-			"Syntax": "images : cs.AIKit.OpenAIImagesAPI"
-		},
-		"files": {
-			"Syntax": "files : cs.AIKit.OpenAIFilesAPI"
-		},
-		"audio": {
-			"Syntax": "audio : cs.AIKit.OpenAIAudioAPI"
-		}
-	},
-	"OpenAIEmbeddingsParameters": {
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"dimensions": {
-			"Syntax": "dimensions : Integer"
-		},
-		"encoding_format": {
-			"Syntax": "encoding_format : Text"
-		},
-		"_inheritedFrom_": "OpenAIParameters"
-	},
-	"OpenAIChatHelper": {
-		"unregisterTool()": {
-			"Syntax": "**.unregisterTool**( *functionName* : Text )",
-			"Params": [
-				[
-					"functionName",
-					"Text",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"registerTools()": {
-			"Syntax": "**.registerTools**( *toolsWithHandlers* : Variant )",
-			"Params": [
-				[
-					"toolsWithHandlers",
-					"Variant",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"reset()": {
-			"Syntax": "**.reset**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"prompt()": {
-			"Syntax": "**.prompt**( *prompt* : Variant ) : cs.AIKit.OpenAIChatCompletionsResult",
-			"Params": [
-				[
-					"prompt",
-					"Variant",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIChatCompletionsResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"unregisterTools()": {
-			"Syntax": "**.unregisterTools**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"registerTool()": {
-			"Syntax": "**.registerTool**( *tool* : Object; *handler* : Object )",
-			"Params": [
-				[
-					"tool",
-					"Object",
-					"->"
-				],
-				[
-					"handler",
-					"Object",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"autoHandleToolCalls": {
-			"Syntax": "autoHandleToolCalls : Boolean"
-		},
-		"lastErrors": {
-			"Syntax": "lastErrors : Collection"
-		},
-		"tools": {
-			"Syntax": "tools : Collection"
-		},
-		"numberOfMessages": {
-			"Syntax": "numberOfMessages : Integer"
-		},
-		"chat": {
-			"Syntax": "chat : cs.AIKit.OpenAIChatAPI"
-		},
-		"parameters": {
-			"Syntax": "parameters : cs.AIKit.OpenAIChatCompletionsParameters"
-		},
-		"messages": {
-			"Syntax": "messages : Collection"
-		},
-		"systemPrompt": {
-			"Syntax": "systemPrompt : cs.AIKit.OpenAIMessage"
-		}
-	},
-	"OpenAIParameters": {
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"user": {
-			"Syntax": "user : Text"
-		},
-		"extraHeaders": {
-			"Syntax": "extraHeaders : Object"
-		},
-		"maxRetries": {
-			"Syntax": "maxRetries : Real"
-		},
-		"onError": {
-			"Syntax": "onError : 4D.Function"
-		},
-		"timeout": {
-			"Syntax": "timeout : Real"
-		},
-		"throw": {
-			"Syntax": "throw : Boolean"
-		},
-		"formula": {
-			"Syntax": "formula : 4D.Function"
-		},
-		"onResponse": {
-			"Syntax": "onResponse : 4D.Function"
-		},
-		"httpAgent": {
-			"Syntax": "httpAgent : 4D.HTTPAgent"
-		},
-		"onTerminate": {
-			"Syntax": "onTerminate : 4D.Function"
-		}
-	},
-	"OpenAIEmbeddingsAPI": {
-		"create()": {
-			"Syntax": "**.create**( *input* : Variant; *model* : Text; *parameters* : cs.AIKit.OpenAIEmbeddingsParameters ) : cs.AIKit.OpenAIEmbeddingsResult",
-			"Params": [
-				[
-					"input",
-					"Variant",
-					"->"
-				],
-				[
-					"model",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIEmbeddingsParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIEmbeddingsResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIAPIResource"
-	},
-	"OpenAIFileDeleted": {
-		"object": {
-			"Syntax": "object : Text"
-		},
-		"deleted": {
-			"Syntax": "deleted : Boolean"
-		},
-		"id": {
-			"Syntax": "id : Text"
-		}
-	},
-	"OpenAIFileListResult": {
-		"get has_more()": {
-			"Syntax": "**.get has_more**() : Boolean",
-			"Params": [
-				[
-					"",
-					"Boolean",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get last_id()": {
-			"Syntax": "**.get last_id**() : Text",
-			"Params": [
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get first_id()": {
-			"Syntax": "**.get first_id**() : Text",
-			"Params": [
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get files()": {
-			"Syntax": "**.get files**() : Collection",
-			"Params": [
-				[
-					"",
-					"Collection",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"_OpenAIAsyncOptions": {
-		"onData()": {
-			"Syntax": "**.onData**( *request* : 4D.HTTPRequest; *event* : Object )",
-			"Params": [
-				[
-					"request",
-					"4D.HTTPRequest",
-					"->"
-				],
-				[
-					"event",
-					"Object",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"onTerminate()": {
-			"Syntax": "**.onTerminate**( *request* : 4D.HTTPRequest; *event* : Object )",
-			"Params": [
-				[
-					"request",
-					"4D.HTTPRequest",
-					"->"
-				],
-				[
-					"event",
-					"Object",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"body": {
-			"Syntax": "body : Variant"
-		},
-		"headers": {
-			"Syntax": "headers : Object"
-		},
-		"timeout": {
-			"Syntax": "timeout : Integer"
-		},
-		"dataType": {
-			"Syntax": "dataType : Text"
-		},
-		"method": {
-			"Syntax": "method : Text"
-		},
-		"decodeData": {
-			"Syntax": "decodeData : Boolean"
-		}
-	},
-	"_FormDemo": {
-		"onFileChatReceive()": {
-			"Syntax": "**.onFileChatReceive**( *result* : cs.AIKit.OpenAIChatCompletionsResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIChatCompletionsResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"askFileQuestion()": {
-			"Syntax": "**.askFileQuestion**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"downloadFile()": {
-			"Syntax": "**.downloadFile**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"onFileDeleteReceive()": {
-			"Syntax": "**.onFileDeleteReceive**( *result* : cs.AIKit.OpenAIFileDeletedResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIFileDeletedResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"deleteFile()": {
-			"Syntax": "**.deleteFile**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"onFileUploadReceive()": {
-			"Syntax": "**.onFileUploadReceive**( *result* : cs.AIKit.OpenAIFileResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIFileResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"uploadFile()": {
-			"Syntax": "**.uploadFile**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"onFilesReceive()": {
-			"Syntax": "**.onFilesReceive**( *result* : cs.AIKit.OpenAIFileListResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIFileListResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"onChatHelperReceiveStream()": {
-			"Syntax": "**.onChatHelperReceiveStream**( *result* : cs.AIKit.OpenAIChatCompletionsStreamResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIChatCompletionsStreamResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"onChatHelperReceive()": {
-			"Syntax": "**.onChatHelperReceive**( *result* : cs.AIKit.OpenAIChatCompletionsResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIChatCompletionsResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"sendChatHelper()": {
-			"Syntax": "**.sendChatHelper**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"createChatHelper()": {
-			"Syntax": "**.createChatHelper**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"onModerationReceive()": {
-			"Syntax": "**.onModerationReceive**( *result* : cs.AIKit.OpenAIModerationResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIModerationResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"onFileDownloadReceive()": {
-			"Syntax": "**.onFileDownloadReceive**( *result* : cs.AIKit.OpenAIResult; *saveFile* : 4D.File )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIResult",
-					"->"
-				],
-				[
-					"saveFile",
-					"4D.File",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"onModelReceive()": {
-			"Syntax": "**.onModelReceive**( *result* : cs.AIKit.OpenAIModelListResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIModelListResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"roleEmoticon()": {
-			"Syntax": "**.roleEmoticon**( *role* : Text ) : Text",
-			"Params": [
-				[
-					"role",
-					"Text",
-					"->"
-				],
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"onVisionDroped()": {
-			"Syntax": "**.onVisionDroped**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"sendEmbeddings()": {
-			"Syntax": "**.sendEmbeddings**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"sendModeration()": {
-			"Syntax": "**.sendModeration**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"onVisionCliked()": {
-			"Syntax": "**.onVisionCliked**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"onEmbeddingsReceive()": {
-			"Syntax": "**.onEmbeddingsReceive**( *result* : cs.AIKit.OpenAIEmbeddingsResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIEmbeddingsResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"onImageReceive()": {
-			"Syntax": "**.onImageReceive**( *result* : cs.AIKit.OpenAIImagesResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIImagesResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"onClicked()": {
-			"Syntax": "**.onClicked**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"onChatReceive()": {
-			"Syntax": "**.onChatReceive**( *result* : cs.AIKit.OpenAIChatCompletionsResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIChatCompletionsResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"sendImage()": {
-			"Syntax": "**.sendImage**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"sendVision()": {
-			"Syntax": "**.sendVision**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"removeChatHelper()": {
-			"Syntax": "**.removeChatHelper**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"sendChat()": {
-			"Syntax": "**.sendChat**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"getFiles()": {
-			"Syntax": "**.getFiles**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"onLoad()": {
-			"Syntax": "**.onLoad**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"onVisionReceive()": {
-			"Syntax": "**.onVisionReceive**( *result* : cs.AIKit.OpenAIChatCompletionsResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIChatCompletionsResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"onPageChange()": {
-			"Syntax": "**.onPageChange**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"onStreamChatReceive()": {
-			"Syntax": "**.onStreamChatReceive**( *result* : cs.AIKit.OpenAIChatCompletionsStreamResult )",
-			"Params": [
-				[
-					"result",
-					"cs.AIKit.OpenAIChatCompletionsStreamResult",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"get client()": {
-			"Syntax": "**.get client**() : cs.AIKit.OpenAI",
-			"Params": [
-				[
-					"",
-					"cs.AIKit.OpenAI",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"enableSendButton()": {
-			"Syntax": "**.enableSendButton**( *enable* : Boolean )",
-			"Params": [
-				[
-					"enable",
-					"Boolean",
-					"->"
-				]
-			],
-			"Summary": ""
-		},
-		"get model()": {
-			"Syntax": "**.get model**() : Text",
-			"Params": [
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"getModels()": {
-			"Syntax": "**.getModels**()",
-			"Params": [],
-			"Summary": ""
-		}
-	},
-	"OpenAIModerationsAPI": {
-		"create()": {
-			"Syntax": "**.create**( *input* : Variant; *model* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIModerationResult",
-			"Params": [
-				[
-					"input",
-					"Variant",
-					"->"
-				],
-				[
-					"model",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIModerationResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIAPIResource"
-	},
-	"OpenAIEmbeddingsResult": {
-		"get vector()": {
-			"Syntax": "**.get vector**() : 4D.Vector",
-			"Params": [
-				[
-					"",
-					"4D.Vector",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get vectors()": {
-			"Syntax": "**.get vectors**() : Collection",
-			"Params": [
-				[
-					"",
-					"Collection",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get model()": {
-			"Syntax": "**.get model**() : Text",
-			"Params": [
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get embedding()": {
-			"Syntax": "**.get embedding**() : cs.AIKit.OpenAIEmbedding",
-			"Params": [
-				[
-					"",
-					"cs.AIKit.OpenAIEmbedding",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get embeddings()": {
-			"Syntax": "**.get embeddings**() : Collection",
-			"Params": [
-				[
-					"",
-					"Collection",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"model": {
-			"Syntax": "model : Text"
-		},
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"OpenAIModelListResult": {
-		"get models()": {
-			"Syntax": "**.get models**() : Collection",
-			"Params": [
-				[
-					"",
-					"Collection",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"OpenAIFile": {
-		"status_details": {
-			"Syntax": "status_details : Text"
-		},
-		"expires_at": {
-			"Syntax": "expires_at : Integer"
-		},
-		"object": {
-			"Syntax": "object : Text"
-		},
-		"purpose": {
-			"Syntax": "purpose : Text"
-		},
-		"bytes": {
-			"Syntax": "bytes : Integer"
-		},
-		"filename": {
-			"Syntax": "filename : Text"
-		},
-		"status": {
-			"Syntax": "status : Text"
-		},
-		"created_at": {
-			"Syntax": "created_at : Integer"
-		},
-		"id": {
-			"Syntax": "id : Text"
-		}
-	},
-	"OpenAIChatCompletionsParameters": {
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"service_tier": {
-			"Syntax": "service_tier : Text"
-		},
-		"onData": {
-			"Syntax": "onData : 4D.Function"
-		},
-		"prediction": {
-			"Syntax": "prediction : Object"
-		},
-		"tools": {
-			"Syntax": "tools : Collection"
-		},
-		"response_format": {
-			"Syntax": "response_format : Object"
-		},
-		"reasoning_effort": {
-			"Syntax": "reasoning_effort : Text"
-		},
-		"store": {
-			"Syntax": "store : Boolean"
-		},
-		"tool_choice": {
-			"Syntax": "tool_choice : Variant"
-		},
-		"temperature": {
-			"Syntax": "temperature : Real"
-		},
-		"max_completion_tokens": {
-			"Syntax": "max_completion_tokens : Integer"
-		},
-		"n": {
-			"Syntax": "n : Integer"
-		},
-		"stream": {
-			"Syntax": "stream : Boolean"
-		},
-		"stream_options": {
-			"Syntax": "stream_options : Object"
-		},
-		"model": {
-			"Syntax": "model : Text"
-		},
-		"_inheritedFrom_": "OpenAIParameters",
-		"top_p": {
-			"Syntax": "top_p : Real"
-		}
-	},
-	"OpenAIChatAPI": {
-		"create()": {
-			"Syntax": "**.create**( *systemPrompt* : Text; *parameters* : cs.AIKit.OpenAIChatCompletionsParameters ) : cs.AIKit.OpenAIChatHelper",
-			"Params": [
-				[
-					"systemPrompt",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIChatCompletionsParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIChatHelper",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"vision": {
-			"Syntax": "vision : cs.AIKit.OpenAIVision"
-		},
-		"completions": {
-			"Syntax": "completions : cs.AIKit.OpenAIChatCompletionsAPI"
-		},
-		"_inheritedFrom_": "OpenAIAPIResource"
-	},
-	"OpenAIChatCompletionsMessagesAPI": {
-		"list()": {
-			"Syntax": "**.list**( *completionID* : Text; *parameters* : cs.AIKit.OpenAIChatCompletionsMessagesParameters ) : cs.AIKit.OpenAIResult",
-			"Params": [
-				[
-					"completionID",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIChatCompletionsMessagesParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIAPIResource"
-	},
-	"OpenAIResult": {
-		"get usage()": {
-			"Syntax": "**.get usage**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get headers()": {
-			"Syntax": "**.get headers**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"throw()": {
-			"Syntax": "**.throw**()",
-			"Params": [],
-			"Summary": ""
-		},
-		"get rateLimit()": {
-			"Syntax": "**.get rateLimit**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get terminated()": {
-			"Syntax": "**.get terminated**() : Boolean",
-			"Params": [
-				[
-					"",
-					"Boolean",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get errors()": {
-			"Syntax": "**.get errors**() : Collection",
-			"Params": [
-				[
-					"",
-					"Collection",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get success()": {
-			"Syntax": "**.get success**() : Boolean",
-			"Params": [
-				[
-					"",
-					"Boolean",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"request": {
-			"Syntax": "request : 4D.HTTPRequest"
-		}
-	},
-	"OpenAIModelsAPI": {
-		"list()": {
-			"Syntax": "**.list**( *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIModelListResult",
-			"Params": [
-				[
-					"parameters",
-					"cs.AIKit.OpenAIParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIModelListResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"retrieve()": {
-			"Syntax": "**.retrieve**( *model* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIModelResult",
-			"Params": [
-				[
-					"model",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIModelResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIAPIResource"
-	},
-	"OpenAIImagesResult": {
-		"saveImagesToDisk()": {
-			"Syntax": "**.saveImagesToDisk**( *folder* : 4D.Folder; *prefix* : Text ) : Boolean",
-			"Params": [
-				[
-					"folder",
-					"4D.Folder",
-					"->"
-				],
-				[
-					"prefix",
-					"Text",
-					"->"
-				],
-				[
-					"",
-					"Boolean",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get image()": {
-			"Syntax": "**.get image**() : cs.AIKit.OpenAIImage",
-			"Params": [
-				[
-					"",
-					"cs.AIKit.OpenAIImage",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get images()": {
-			"Syntax": "**.get images**() : Collection",
-			"Params": [
-				[
-					"",
-					"Collection",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"_ImageUtils": {
-		"toFormData()": {
-			"Syntax": "**.toFormData**( *imageInfo* : Variant ) : Text",
-			"Params": [
-				[
-					"imageInfo",
-					"Variant",
-					"->"
-				],
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"base64ToBlob()": {
-			"Syntax": "**.base64ToBlob**( *base64* : Text ) : 4D.Blob",
-			"Params": [
-				[
-					"base64",
-					"Text",
-					"->"
-				],
-				[
-					"",
-					"4D.Blob",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"toInlinedPng()": {
-			"Syntax": "**.toInlinedPng**( *imageInfo* : Variant ) : Text",
-			"Params": [
-				[
-					"imageInfo",
-					"Variant",
-					"->"
-				],
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"toBase64()": {
-			"Syntax": "**.toBase64**( *imageInfo* : Variant ) : Text",
-			"Params": [
-				[
-					"imageInfo",
-					"Variant",
-					"->"
-				],
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"toBlob()": {
-			"Syntax": "**.toBlob**( *imageInfo* : Variant ) : 4D.Blob",
-			"Params": [
-				[
-					"imageInfo",
-					"Variant",
-					"->"
-				],
-				[
-					"",
-					"4D.Blob",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"httpURLToBlob()": {
-			"Syntax": "**.httpURLToBlob**( *url* : Text ) : 4D.Blob",
-			"Params": [
-				[
-					"url",
-					"Text",
-					"->"
-				],
-				[
-					"",
-					"4D.Blob",
-					"<-"
-				]
-			],
-			"Summary": ""
-		}
-	},
-	"OpenAIProviders": {
-		"list()": {
-			"Syntax": "**.list**() : Collection",
-			"Params": [
-				[
-					"",
-					"Collection",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get()": {
-			"Syntax": "**.get**( *name* : Text ) : Object",
-			"Params": [
-				[
-					"name",
-					"Text",
-					"->"
-				],
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"errors": {
-			"Syntax": "errors : Collection"
-		},
-		"modelAliases()": {
-			"Syntax": "**.modelAliases**() : Collection",
-			"Params": [
-				[
-					"",
-					"Collection",
-					"<-"
-				]
-			],
-			"Summary": ""
-		}
-	},
-	"OpenAIAudioTranscription": {
-		"usage": {
-			"Syntax": "usage : Object"
-		},
-		"words": {
-			"Syntax": "words : Collection"
-		},
-		"logprobs": {
-			"Syntax": "logprobs : Collection"
-		},
-		"languages": {
-			"Syntax": "languages : Collection"
-		},
-		"language": {
-			"Syntax": "language : Text"
-		},
-		"segments": {
-			"Syntax": "segments : Collection"
-		},
-		"duration": {
-			"Syntax": "duration : Real"
-		},
-		"task": {
-			"Syntax": "task : Text"
-		},
-		"text": {
-			"Syntax": "text : Text"
-		}
-	},
-	"OpenAIAudioTranscriptionParameters": {
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"filename": {
-			"Syntax": "filename : Text"
-		},
-		"timestamp_granularities": {
-			"Syntax": "timestamp_granularities : Collection"
-		},
-		"known_speaker_names": {
-			"Syntax": "known_speaker_names : Collection"
-		},
-		"temperature": {
-			"Syntax": "temperature : Real"
-		},
-		"response_format": {
-			"Syntax": "response_format : Text"
-		},
-		"prompt": {
-			"Syntax": "prompt : Text"
-		},
-		"stream": {
-			"Syntax": "stream : Boolean"
-		},
-		"languages": {
-			"Syntax": "languages : Collection"
-		},
-		"chunking_strategy": {
-			"Syntax": "chunking_strategy : Variant"
-		},
-		"language": {
-			"Syntax": "language : Text"
-		},
-		"known_speaker_references": {
-			"Syntax": "known_speaker_references : Collection"
-		},
-		"include": {
-			"Syntax": "include : Collection"
-		},
-		"keywords": {
-			"Syntax": "keywords : Collection"
-		},
-		"_inheritedFrom_": "OpenAIParameters"
-	},
-	"OpenAIAudioTranscriptionResult": {
-		"get textContent()": {
-			"Syntax": "**.get textContent**() : Text",
-			"Params": [
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get text()": {
-			"Syntax": "**.get text**() : Text",
-			"Params": [
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get transcription()": {
-			"Syntax": "**.get transcription**() : cs.AIKit.OpenAIAudioTranscription",
-			"Params": [
-				[
-					"",
-					"cs.AIKit.OpenAIAudioTranscription",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"OpenAIAudioAPI": {
-		"transcriptions": {
-			"Syntax": "transcriptions : cs.AIKit.OpenAIAudioTranscriptionsAPI"
-		},
-		"speech": {
-			"Syntax": "speech : cs.AIKit.OpenAIAudioSpeechAPI"
-		},
-		"_inheritedFrom_": "OpenAIAPIResource",
-		"voices": {
-			"Syntax": "voices : cs.AIKit.OpenAIAudioVoicesAPI"
-		},
-		"voiceConsents": {
-			"Syntax": "voiceConsents : cs.AIKit.OpenAIAudioVoiceConsentsAPI"
-		}
-	},
-	"OpenAIAudioSpeechResult": {
-		"saveToDisk()": {
-			"Syntax": "**.saveToDisk**( *file* : 4D.File ) : Boolean",
-			"Params": [
-				[
-					"file",
-					"4D.File",
-					"->"
-				],
-				[
-					"",
-					"Boolean",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"get mimeType()": {
-			"Syntax": "**.get mimeType**() : Text",
-			"Params": [
-				[
-					"",
-					"Text",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"asBlob()": {
-			"Syntax": "**.asBlob**() : 4D.Blob",
-			"Params": [
-				[
-					"",
-					"4D.Blob",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"OpenAIAudioSpeechParameters": {
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"stream_format": {
-			"Syntax": "stream_format : Text"
-		},
-		"response_format": {
-			"Syntax": "response_format : Text"
-		},
-		"speed": {
-			"Syntax": "speed : Real"
-		},
-		"instructions": {
-			"Syntax": "instructions : Text"
-		},
-		"_inheritedFrom_": "OpenAIParameters"
-	},
-	"OpenAIAudioVoice": {
-		"id": {
-			"Syntax": "id : Text"
-		},
-		"name": {
-			"Syntax": "name : Text"
-		},
-		"object": {
-			"Syntax": "object : Text"
-		},
-		"created_at": {
-			"Syntax": "created_at : Integer"
-		},
-		"type": {
-			"Syntax": "type : Text"
-		},
-		"prompt": {
-			"Syntax": "prompt : Text"
-		},
-		"model": {
-			"Syntax": "model : Text"
-		},
-		"custom": {
-			"Syntax": "custom : Boolean"
-		}
-	},
-	"OpenAIAudioVoiceConsent": {
-		"id": {
-			"Syntax": "id : Text"
-		},
-		"object": {
-			"Syntax": "object : Text"
-		},
-		"name": {
-			"Syntax": "name : Text"
-		},
-		"language": {
-			"Syntax": "language : Text"
-		},
-		"created_at": {
-			"Syntax": "created_at : Integer"
-		}
-	},
-	"OpenAIAudioVoiceConsentListParameters": {
-		"after": {
-			"Syntax": "after : Text"
-		},
-		"limit": {
-			"Syntax": "limit : Integer"
-		},
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIParameters"
-	},
-	"OpenAIAudioVoiceConsentListResult": {
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"OpenAIAudioVoiceConsentResult": {
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"OpenAIAudioVoiceConsentsAPI": {
-		"create()": {
-			"Syntax": "**.create**( *recording* : Variant; *name* : Text; *language* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceConsentResult",
-			"Params": [
-				[
-					"recording",
-					"Variant",
-					"->"
-				],
-				[
-					"name",
-					"Text",
-					"->"
-				],
-				[
-					"language",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioVoiceConsentResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"list()": {
-			"Syntax": "**.list**( *parameters* : cs.AIKit.OpenAIAudioVoiceConsentListParameters ) : cs.AIKit.OpenAIAudioVoiceConsentListResult",
-			"Params": [
-				[
-					"parameters",
-					"cs.AIKit.OpenAIAudioVoiceConsentListParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioVoiceConsentListResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"retrieve()": {
-			"Syntax": "**.retrieve**( *consentId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceConsentResult",
-			"Params": [
-				[
-					"consentId",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioVoiceConsentResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"update()": {
-			"Syntax": "**.update**( *consentId* : Text; *name* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceConsentResult",
-			"Params": [
-				[
-					"consentId",
-					"Text",
-					"->"
-				],
-				[
-					"name",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioVoiceConsentResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"delete()": {
-			"Syntax": "**.delete**( *consentId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceConsentDeletedResult",
-			"Params": [
-				[
-					"consentId",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioVoiceConsentDeletedResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIAPIResource"
-	},
-	"OpenAIAudioVoiceDeleted": {
-		"id": {
-			"Syntax": "id : Text"
-		},
-		"deleted": {
-			"Syntax": "deleted : Boolean"
-		},
-		"object": {
-			"Syntax": "object : Text"
-		}
-	},
-	"OpenAIAudioVoiceDeletedResult": {
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"OpenAIAudioVoiceListParameters": {
-		"path": {
-			"Syntax": "path : Text"
-		},
-		"model": {
-			"Syntax": "model : Text"
-		},
-		"query": {
-			"Syntax": "query : Object"
-		},
-		"custom": {
-			"Syntax": "custom : Boolean"
-		},
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIParameters"
-	},
-	"OpenAIAudioVoiceListResult": {
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"OpenAIAudioVoiceParameters": {
-		"audio_sample": {
-			"Syntax": "audio_sample : Variant"
-		},
-		"consent": {
-			"Syntax": "consent : Text"
-		},
-		"filename": {
-			"Syntax": "filename : Text"
-		},
-		"prompt": {
-			"Syntax": "prompt : Text"
-		},
-		"type": {
-			"Syntax": "type : Text"
-		},
-		"model": {
-			"Syntax": "model : Text"
-		},
-		"script_hint": {
-			"Syntax": "script_hint : Text"
-		},
-		"body()": {
-			"Syntax": "**.body**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIParameters"
-	},
-	"OpenAIAudioVoiceResult": {
-		"_inheritedFrom_": "OpenAIResult"
-	},
-	"OpenAIAudioVoicesAPI": {
-		"custom": {
-			"Syntax": "custom : Collection"
-		},
-		"create()": {
-			"Syntax": "**.create**( *name* : Text; *parameters* : cs.AIKit.OpenAIAudioVoiceParameters ) : cs.AIKit.OpenAIAudioVoiceResult",
-			"Params": [
-				[
-					"name",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIAudioVoiceParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioVoiceResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"delete()": {
-			"Syntax": "**.delete**( *voiceId* : Text; *parameters* : cs.AIKit.OpenAIParameters ) : cs.AIKit.OpenAIAudioVoiceDeletedResult",
-			"Params": [
-				[
-					"voiceId",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioVoiceDeletedResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"list()": {
-			"Syntax": "**.list**( *parameters* : cs.AIKit.OpenAIAudioVoiceListParameters ) : cs.AIKit.OpenAIAudioVoiceListResult",
-			"Params": [
-				[
-					"parameters",
-					"cs.AIKit.OpenAIAudioVoiceListParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioVoiceListResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"add()": {
-			"Syntax": "**.add**( *voice* : Variant ) : cs.AIKit.OpenAIAudioVoice",
-			"Params": [
-				[
-					"voice",
-					"Variant",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioVoice",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"remove()": {
-			"Syntax": "**.remove**( *voiceId* : Text ) : Boolean",
-			"Params": [
-				[
-					"voiceId",
-					"Text",
-					"->"
-				],
-				[
-					"",
-					"Boolean",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"save()": {
-			"Syntax": "**.save**( *file* : 4D.File ) : Boolean",
-			"Params": [
-				[
-					"file",
-					"4D.File",
-					"->"
-				],
-				[
-					"",
-					"Boolean",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"load()": {
-			"Syntax": "**.load**( *file* : 4D.File ) : Boolean",
-			"Params": [
-				[
-					"file",
-					"4D.File",
-					"->"
-				],
-				[
-					"",
-					"Boolean",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIAPIResource"
-	},
-	"OpenAIAudioTranscriptionsAPI": {
-		"create()": {
-			"Syntax": "**.create**( *file* : Variant; *model* : Text; *parameters* : cs.AIKit.OpenAIAudioTranscriptionParameters ) : cs.AIKit.OpenAIAudioTranscriptionResult",
-			"Params": [
-				[
-					"file",
-					"Variant",
-					"->"
-				],
-				[
-					"model",
-					"Text",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIAudioTranscriptionParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioTranscriptionResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIAPIResource"
-	},
-	"OpenAIAudioSpeechAPI": {
-		"create()": {
-			"Syntax": "**.create**( *input* : Text; *model* : Text; *voice* : Variant; *parameters* : cs.AIKit.OpenAIAudioSpeechParameters ) : cs.AIKit.OpenAIAudioSpeechResult",
-			"Params": [
-				[
-					"input",
-					"Text",
-					"->"
-				],
-				[
-					"model",
-					"Text",
-					"->"
-				],
-				[
-					"voice",
-					"Variant",
-					"->"
-				],
-				[
-					"parameters",
-					"cs.AIKit.OpenAIAudioSpeechParameters",
-					"->"
-				],
-				[
-					"",
-					"cs.AIKit.OpenAIAudioSpeechResult",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
-		"_inheritedFrom_": "OpenAIAPIResource"
-	},
-	"OpenAIAudioVoiceConsentDeleted": {
-		"id": {
-			"Syntax": "id : Text"
-		},
-		"deleted": {
-			"Syntax": "deleted : Boolean"
-		},
-		"object": {
-			"Syntax": "object : Text"
-		}
-	},
-	"OpenAIAudioVoiceConsentDeletedResult": {
-		"_inheritedFrom_": "OpenAIResult"
 	}
 }
