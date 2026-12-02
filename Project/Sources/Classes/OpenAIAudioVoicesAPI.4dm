@@ -35,7 +35,7 @@ Function create($name : Text; $parameters : cs.OpenAIAudioVoiceParameters) : cs.
 	var $result : cs.OpenAIAudioVoiceResult
 	If ($parameters.audio_sample#Null)
 		
-		var $part:=This._client.audio._filePart($parameters.audio_sample; String($parameters.filename))
+		var $part:=cs._AudioUtils.me.filePart($parameters.audio_sample; String($parameters.filename))
 		If ($part=Null)
 			throw(1; "Expected a 4D.File or a 4D.Blob/Blob for `audio_sample`")
 		End if 

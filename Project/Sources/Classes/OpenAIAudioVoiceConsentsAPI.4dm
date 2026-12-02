@@ -30,7 +30,7 @@ Function create($name : Text; $language : Text; $recording : Variant; $parameter
 		$parameters:=cs.OpenAIParameters.new($parameters)
 	End if 
 	
-	var $part:=This._client.audio._filePart($recording; String($parameters["filename"]))
+	var $part:=cs._AudioUtils.me.filePart($recording; String($parameters["filename"]))
 	If ($part=Null)
 		throw(1; "Expected a non-empty value for `recording` (must be 4D.File or 4D.Blob/Blob)")
 	End if 

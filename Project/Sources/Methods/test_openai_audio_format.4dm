@@ -52,7 +52,7 @@ ASSERT:C1129(Position:C15("--BOUNDARY--"; $form)>0; "Closing boundary: "+$form)
 
 // MARK:- file name of a blob: from its signature
 var $bytes : Blob
-var $name:=Formula:C1597($client.audio._audioFilename($1))
+var $name:=Formula:C1597(cs:C1710._AudioUtils.me.filename($1))
 
 TEXT TO BLOB:C554("RIFF....WAVEfmt "; $bytes; UTF8 text without length:K22:17)
 ASSERT:C1129($name.call(Null:C1517; 4D:C1709.Blob.new($bytes))="audio.wav"; "wav signature")
@@ -70,6 +70,37 @@ $bytes{1}:=0x0045
 $bytes{2}:=0x00DF
 $bytes{3}:=0x00A3
 ASSERT:C1129($name.call(Null:C1517; 4D:C1709.Blob.new($bytes))="audio.webm"; "webm signature")
+
+// MARK:- file name of a blob: mp3 when no signature is found
+SET BLOB SIZE:C606($bytes; 0)
+ASSERT:C1129($name.call(Null:C1517; 4D:C1709.Blob.new($bytes))="audio.mp3"; "empty blob")
+SET BLOB SIZE:C606($bytes; 1)
+$bytes{0}:=0x001A
+ASSERT:C1129($name.call(Null:C1517; 4D:C1709.Blob.new($bytes))="audio.mp3"; "blob under 2 bytes")
+TEXT TO BLOB:C554("RIF"; $bytes; UTF8 text without length:K22:17)
+ASSERT:C1129($name.call(Null:C1517; 4D:C1709.Blob.new($bytes))="audio.mp3"; "truncated wav signature")
+TEXT TO BLOB:C554("riff...."; $bytes; UTF8 text without length:K22:17)
+ASSERT:C1129($name.call(Null:C1517; 4D:C1709.Blob.new($bytes))="audio.mp3"; "signature is case sensitive")
+TEXT TO BLOB:C554(".RIFF..."; $bytes; UTF8 text without length:K22:17)
+ASSERT:C1129($name.call(Null:C1517; 4D:C1709.Blob.new($bytes))="audio.mp3"; "wav signature only at offset 0")
+TEXT TO BLOB:C554("ftyp...."; $bytes; UTF8 text without length:K22:17)
+ASSERT:C1129($name.call(Null:C1517; 4D:C1709.Blob.new($bytes))="audio.mp3"; "m4a signature only at offset 4")
+SET BLOB SIZE:C606($bytes; 2)
+$bytes{0}:=0x00FF
+$bytes{1}:=0x00FB
+ASSERT:C1129($name.call(Null:C1517; 4D:C1709.Blob.new($bytes))="audio.mp3"; "MPEG frame sync")
+
+// MARK:- file part: blob, Blob, File, or Null
+TEXT TO BLOB:C554("OggS...."; $bytes; UTF8 text without length:K22:17)
+var $part:=cs:C1710._AudioUtils.me.filePart($bytes; "")
+ASSERT:C1129(OB Instance of:C1731($part.file; 4D:C1709.Blob); "Blob is converted to 4D.Blob")
+ASSERT:C1129($part.filename="audio.ogg"; "Blob filename from signature: "+$part.filename)
+$part:=cs:C1710._AudioUtils.me.filePart(4D:C1709.Blob.new($bytes); "voice.opus")
+ASSERT:C1129($part.filename="voice.opus"; "Given filename wins over signature: "+$part.filename)
+$part:=cs:C1710._AudioUtils.me.filePart(File:C1566("/PACKAGE/sample.wav"); "")
+ASSERT:C1129($part.filename="sample.wav"; "File keeps its name: "+$part.filename)
+ASSERT:C1129(cs:C1710._AudioUtils.me.filePart("not a file"; "")=Null:C1517; "Text is not a file")
+ASSERT:C1129(cs:C1710._AudioUtils.me.filePart({}; "")=Null:C1517; "Object is not a file")
 
 // MARK:- required arguments
 var $thrown:=False:C215
