@@ -49,7 +49,8 @@
 						"Models",
 						"Embeddings",
 						"ChatHelper",
-						"Files"
+						"Files",
+						"Audio"
 					],
 					"action": "gotoPage"
 				},
@@ -83,13 +84,26 @@
 					"type": "dropdown",
 					"left": 25,
 					"top": 613,
-					"width": 756,
+					"width": 606,
 					"height": 28,
 					"events": [
 						"onDataChange"
 					],
 					"dataSource": "Form:C1466.models",
 					"dataSourceTypeHint": "object"
+				},
+				"ProviderDropdown": {
+					"type": "dropdown",
+					"left": 641,
+					"top": 613,
+					"width": 140,
+					"height": 28,
+					"events": [
+						"onDataChange"
+					],
+					"dataSource": "Form:C1466.providers",
+					"dataSourceTypeHint": "object",
+					"method": "ObjectMethods/ProviderDropdown.4dm"
 				}
 			}
 		},
@@ -521,6 +535,151 @@
 					"height": 17,
 					"fontWeight": "bold",
 					"fontSize": 13
+				}
+			}
+		},
+		{
+			"objects": {
+				"AudioSpeechLabel": {
+					"type": "text",
+					"text": "🔊 Text to speech: type the text below, choose the speech model below, then ➤✨",
+					"top": 48,
+					"left": 28,
+					"width": 751,
+					"height": 17,
+					"fontWeight": "bold",
+					"fontSize": 13
+				},
+				"AudioVoiceDropdown": {
+					"type": "dropdown",
+					"left": 28,
+					"top": 74,
+					"width": 200,
+					"height": 28,
+					"events": [
+						"onDataChange"
+					],
+					"dataSource": "Form:C1466.audioVoices",
+					"dataSourceTypeHint": "object"
+				},
+				"AudioFormatDropdown": {
+					"type": "dropdown",
+					"left": 238,
+					"top": 74,
+					"width": 110,
+					"height": 28,
+					"events": [
+						"onDataChange"
+					],
+					"dataSource": "Form:C1466.audioFormats",
+					"dataSourceTypeHint": "object"
+				},
+				"AudioPlayButton": {
+					"type": "button",
+					"text": "▶︎ Play",
+					"top": 74,
+					"left": 360,
+					"width": 100,
+					"height": 28,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/AudioPlayButton.4dm"
+				},
+				"AudioShowButton": {
+					"type": "button",
+					"text": "📂 Show on disk",
+					"top": 74,
+					"left": 470,
+					"width": 140,
+					"height": 28,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/AudioShowButton.4dm"
+				},
+				"AudioStatus": {
+					"type": "input",
+					"left": 28,
+					"top": 112,
+					"width": 751,
+					"height": 22,
+					"dataSource": "Form:C1466.audioStatus",
+					"enterable": false,
+					"focusable": false
+				},
+				"AudioTranscriptionLabel": {
+					"type": "text",
+					"text": "📝 Speech to text",
+					"top": 150,
+					"left": 28,
+					"width": 751,
+					"height": 17,
+					"fontWeight": "bold",
+					"fontSize": 13
+				},
+				"AudioFileInput": {
+					"type": "input",
+					"left": 28,
+					"top": 176,
+					"width": 480,
+					"height": 28,
+					"dataSource": "Form:C1466.audioFile.path",
+					"enterable": false,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/AudioFileInput.4dm",
+					"placeholder": "Click to select an audio file, or generate a speech above"
+				},
+				"AudioTranscriptionModelDropdown": {
+					"type": "dropdown",
+					"left": 518,
+					"top": 176,
+					"width": 170,
+					"height": 28,
+					"events": [
+						"onDataChange"
+					],
+					"dataSource": "Form:C1466.transcriptionModels",
+					"dataSourceTypeHint": "object"
+				},
+				"AudioStreamCheckbox": {
+					"type": "checkbox",
+					"text": "Stream",
+					"top": 176,
+					"left": 698,
+					"width": 80,
+					"height": 28,
+					"events": [
+						"onClick"
+					],
+					"dataSource": "Form:C1466.audioStream"
+				},
+				"AudioTranscribeButton": {
+					"type": "button",
+					"text": "📝 Transcribe",
+					"top": 212,
+					"left": 28,
+					"width": 140,
+					"height": 28,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/AudioTranscribeButton.4dm"
+				},
+				"AudioTranscription": {
+					"type": "input",
+					"left": 28,
+					"top": 250,
+					"width": 751,
+					"height": 343,
+					"dataSource": "Form:C1466.transcription",
+					"enterable": false,
+					"focusable": false,
+					"scrollbarVertical": "automatic",
+					"scrollbarHorizontal": "automatic",
+					"multiline": "yes"
 				}
 			}
 		}
