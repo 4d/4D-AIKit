@@ -7,6 +7,46 @@ Function get model : Text
 	return Form:C1466.models.currentValue
 	
 Function onLoad()
+	Form:C1466.providers:={values: ["OpenAI"; "Ollama"]; index: 0}
+	This:C1470.onProviderChange()
+
+	Form:C1466.chats:=[]
+	Form:C1466.roleEmoticon:=This:C1470.roleEmoticon
+
+	// The client and the models of the selected provider: OpenAI, or a local Ollama server
+Function onProviderChange()
+	If (This:C1470.isOllama)
+		This:C1470.useOllama()
+	Else
+		This:C1470.useOpenAI()
+	End if
+
+	Form:C1466.models:={values: Form:C1466.modelsByPage[FORM Get current page:C276]; index: 0}
+
+Function get isOllama : Boolean
+	return String:C10(Form:C1466.providers.currentValue)="Ollama"
+
+Function useOllama()
+	Form:C1466.openAI:=cs:C1710.OpenAI.new({baseURL: "http://127.0.0.1:11434/v1"; apiKey: "ollama"})  // the key is not checked
+
+	// the chat models are the local ones, see onModelReceive; no image generation nor moderation
+	Form:C1466.modelsByPage:=[]
+	var $page : Integer
+	For ($page; 1; 8)
+		Form:C1466.modelsByPage[$page]:=[]
+	End for
+	Form:C1466.modelsByPage[9]:=["phonon"]  // ollama pull phonon
+
+	// audio: phonon makes wav or pcm only, `ollama show phonon` lists all its voices
+	Form:C1466.audioVoices:={values: ["default"; "Freya"; "Zoey"; "Easton"; "Harper"; "Hugh"; "Imogen"; "Miles"; "Teddy"]; index: 0}
+	Form:C1466.audioFormats:={values: ["wav"; "pcm"]; index: 0}
+	Form:C1466.transcriptionModels:={values: ["lfm3-audio"]; index: 0}  // a model with audio input: ollama pull lfm3-audio
+	Form:C1466.audioStatus:=""
+	Form:C1466.transcription:=""
+
+	This:C1470.getModels()
+
+Function useOpenAI()
 	Form:C1466.openAI:=cs:C1710.OpenAI.new()
 	
 	If ((Length:C16(Form:C1466.openAI.apiKey)=0) && (Folder:C1567(fk home folder:K87:24).file(".openai").exists))
@@ -22,11 +62,14 @@ Function onLoad()
 	Form:C1466.modelsByPage[6]:=["text-embedding-3-small"; "text-embedding-3-large"; "text-embedding-ada-002"]
 	Form:C1466.modelsByPage[7]:=Form:C1466.modelsByPage[3]
 	Form:C1466.modelsByPage[8]:=Form:C1466.modelsByPage[1]
+	Form:C1466.modelsByPage[9]:=["gpt-4o-mini-tts"]  // speech models: OpenAI shuts them all down on 2027-01-06, use another server after
 	
-	Form:C1466.models:={values: Form:C1466.modelsByPage[1]; index: 0}
-	
-	Form:C1466.chats:=[]
-	Form:C1466.roleEmoticon:=This:C1470.roleEmoticon
+	// audio
+	Form:C1466.audioVoices:={values: ["alloy"; "ash"; "ballad"; "cedar"; "coral"; "echo"; "fable"; "marin"; "nova"; "onyx"; "sage"; "shimmer"; "verse"]; index: 0}
+	Form:C1466.audioFormats:={values: ["mp3"; "wav"; "opus"; "aac"; "flac"]; index: 0}
+	Form:C1466.transcriptionModels:={values: ["gpt-transcribe"]; index: 0}  // the other OpenAI models shut down on 2027-02-26
+	Form:C1466.audioStatus:=""
+	Form:C1466.transcription:=""
 	
 Function onPageChange()
 	Form:C1466.models:={values: Form:C1466.modelsByPage[FORM Get current page:C276]; index: 0}
@@ -67,6 +110,10 @@ Function onPageChange()
 			// Load files when entering the page
 			This:C1470.getFiles()
 			
+		: (FORM Get current page:C276=9)  // audio
+			
+			OBJECT SET PLACEHOLDER:C1295(*; "userPrompt"; "Text to read aloud")
+			
 	End case 
 	
 	
@@ -77,7 +124,7 @@ Function onClicked()
 		return 
 	End if 
 	
-	If (Shift down:C543)
+	If (Shift down:C543 && Not:C34(This:C1470.isOllama))
 		Form:C1466.openAI.apiKey:=""
 		
 		If ((Folder:C1567(fk home folder:K87:24).file(".openai").exists))
@@ -87,17 +134,8 @@ Function onClicked()
 		
 	End if 
 	
-	If (Length:C16(String:C10(Form:C1466.openAI.apiKey))=0)
-		ALERT:C41("Your must configure")
-		var $key:=Request:C163("Open API key"; "")
-		If ((OK=1) && (Length:C16($key)>0))
-			Form:C1466.openAI.apiKey:=$key
-			
-			This:C1470.getModels()
-			
-		Else 
-			return 
-		End if 
+	If (Not:C34(This:C1470.ensureApiKey()))
+		return 
 	End if 
 	
 	This:C1470.enableSendButton(False:C215)
@@ -135,10 +173,29 @@ Function onClicked()
 			
 			This:C1470.askFileQuestion()
 			
+		: (FORM Get current page:C276=9)  // audio
+			
+			This:C1470.sendSpeech()
+			
 	End case 
 	
 	Form:C1466.prompt:=""
 	
+	
+	// True if the client has an API key, after asking it if needed
+Function ensureApiKey() : Boolean
+	If (Length:C16(String:C10(Form:C1466.openAI.apiKey))>0)
+		return True:C214
+	End if 
+	
+	ALERT:C41("Your must configure")
+	var $key:=Request:C163("Open API key"; "")
+	If ((OK=1) && (Length:C16($key)>0))
+		Form:C1466.openAI.apiKey:=$key
+		This:C1470.getModels()
+		return True:C214
+	End if 
+	return False:C215
 	
 Function enableSendButton($enable : Boolean)
 	OBJECT SET ENABLED:C1123(*; "SendButton"; $enable)
@@ -290,7 +347,15 @@ Function onModelReceive($result : cs:C1710.OpenAIModelListResult)
 		Form:C1466.modelsRemote:=$result.models
 		
 		Form:C1466.modelsByPage[5]:=Form:C1466.modelsRemote.extract("id").sort()
-		If (FORM Get current page:C276=5)
+		If (This:C1470.isOllama)  // the local models for the chat, vision, embeddings and files pages, except the audio ones
+			var $audioModels : Collection:=Form:C1466.modelsByPage[9].combine(Form:C1466.transcriptionModels.values)
+			var $chatModels : Collection:=Form:C1466.modelsByPage[5].filter(Formula:C1597($audioModels.indexOf(Split string:C1554($1.value; ":")[0])<0))
+			var $page : Integer
+			For each ($page; [1; 3; 6; 7; 8])
+				Form:C1466.modelsByPage[$page]:=$chatModels
+			End for each
+		End if
+		If ((FORM Get current page:C276=5) || This:C1470.isOllama)
 			Form:C1466.models:={values: Form:C1466.modelsByPage[FORM Get current page:C276]; index: 0}
 		End if 
 		
@@ -706,3 +771,108 @@ Function _formatFileChat()
 	
 	Form:C1466.fileChat:=$chat
 	
+	// MARK:- Audio
+	
+	// Text to speech: the prompt is the text to read, with the model, the voice and the format of the page
+Function sendSpeech()
+	Form:C1466.audioStatus:="Generating speech…"
+	Form:C1466.speechFormat:=String:C10(Form:C1466.audioFormats.currentValue) || "mp3"
+	
+	var $parameters:=cs:C1710.OpenAIAudioSpeechParameters.new({\
+		response_format: Form:C1466.speechFormat; \
+		formula: Formula:C1597(cs:C1710._FormDemo.me.onSpeechReceive($1))})
+	
+	This:C1470.client.audio.speech.create(Form:C1466.prompt; This:C1470.model; String:C10(Form:C1466.audioVoices.currentValue) || "alloy"; $parameters)
+	
+Function onSpeechReceive($result : cs:C1710.OpenAIAudioSpeechResult)
+	
+	This:C1470.enableSendButton(True:C214)
+	
+	If ($result.success)
+		
+		var $file:=Folder:C1567(Temporary folder:C486; fk platform path:K87:2).file("AIKitDemo_speech."+String:C10(Form:C1466.speechFormat))
+		If ($result.saveToDisk($file))
+			Form:C1466.speechFile:=$file
+			Form:C1466.audioFile:=$file  // ready to be transcribed
+			Form:C1466.audioStatus:="Speech generated: "+String:C10($file.size)+" bytes, "+$result.mimeType
+		Else 
+			Form:C1466.audioStatus:="No audio in the response"
+		End if 
+		
+	Else 
+		
+		Form:C1466.audioStatus:="Speech failed"
+		ALERT:C41(JSON Stringify:C1217($result.errors))
+		
+	End if 
+	
+Function playSpeech()
+	If (Form:C1466.speechFile=Null:C1517)
+		ALERT:C41("Generate a speech first")
+		return 
+	End if 
+	PLAY:C290(Form:C1466.speechFile.platformPath; 0)  // asynchronous
+	
+Function showSpeechOnDisk()
+	If (Form:C1466.speechFile=Null:C1517)
+		ALERT:C41("Generate a speech first")
+		return 
+	End if 
+	SHOW ON DISK:C922(Form:C1466.speechFile.platformPath)
+	
+	// Speech to text
+Function selectAudioFile()
+	var $document : Text:=Select document:C905(Folder:C1567(fk home folder:K87:24).platformPath; ".flac;.mp3;.mp4;.mpeg;.mpga;.m4a;.ogg;.wav;.webm"; "Select an audio file to transcribe"; 0)
+	If (OK=1)
+		Form:C1466.audioFile:=File:C1566(Document; fk platform path:K87:2)
+	End if 
+	
+Function transcribeAudio()
+	If (Form:C1466.audioFile=Null:C1517)
+		ALERT:C41("Select an audio file, or generate a speech first")
+		return 
+	End if 
+	
+	If (Not:C34(This:C1470.ensureApiKey()))
+		return 
+	End if 
+	
+	Form:C1466.transcription:=""
+	Form:C1466.audioStatus:="Transcribing "+Form:C1466.audioFile.fullName+"…"
+	
+	var $parameters : Object
+	If (Bool:C1537(Form:C1466.audioStream))
+		$parameters:={stream: True:C214; \
+			onData: Formula:C1597(cs:C1710._FormDemo.me.onTranscriptionDelta($1)); \
+			onTerminate: Formula:C1597(cs:C1710._FormDemo.me.onTranscriptionStreamEnd($1))}
+	Else 
+		$parameters:={formula: Formula:C1597(cs:C1710._FormDemo.me.onTranscriptionReceive($1))}
+	End if 
+	
+	This:C1470.client.audio.transcriptions.create(Form:C1466.audioFile; String:C10(Form:C1466.transcriptionModels.currentValue) || "gpt-transcribe"; $parameters)
+	
+Function onTranscriptionReceive($result : cs:C1710.OpenAIAudioTranscriptionResult)
+	
+	If ($result.success)
+		Form:C1466.transcription:=$result.text
+		Form:C1466.audioStatus:="Transcribed"
+	Else 
+		Form:C1466.audioStatus:="Transcription failed"
+		ALERT:C41(JSON Stringify:C1217($result.errors))
+	End if 
+	
+Function onTranscriptionDelta($result : Object)
+	If (String:C10($result.data.type)="transcript.text.delta")
+		Form:C1466.transcription+=String:C10($result.data.delta)
+	End if 
+	
+Function onTranscriptionStreamEnd($result : Object)
+	
+	If ($result.success)
+		// the last event has the full text, also when the server ignores `stream`
+		Form:C1466.transcription:=String:C10($result.data.text)
+		Form:C1466.audioStatus:="Transcribed (stream)"
+	Else 
+		Form:C1466.audioStatus:="Transcription failed"
+		ALERT:C41(JSON Stringify:C1217($result.errors))
+	End if 

@@ -335,10 +335,12 @@
 					[
 						"",
 						"Variant",
-						"->"
+						"->",
+						""
 					]
 				],
-				"Summary": ""
+				"Summary": "* Build an instance of OpenAI class.\r* You could pass the apiKey as first Text argument\r* and provide additional parameters as Object (as first or second argument)",
+				"SummaryFormat": "text"
 			}
 		},
 		"OpenAIEmbeddingsParameters": {
@@ -541,6 +543,92 @@
 				"Syntax": "**.new**()",
 				"Params": [],
 				"Summary": ""
+			}
+		},
+		"OpenAIAudioTranscription": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioSpeechAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioTranscriptionParameters": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioTranscriptionsAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioSpeechParameters": {
+			"new()": {
+				"Syntax": "**.new**( *object* : Object )",
+				"Params": [
+					[
+						"object",
+						"Object",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioAPI": {
+			"new()": {
+				"Syntax": "**.new**( *client* : cs.AIKit.OpenAI )",
+				"Params": [
+					[
+						"client",
+						"cs.AIKit.OpenAI",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"_AudioUtils": {
+			"new()": {
+				"Syntax": "**.new**()",
+				"Params": [],
+				"Summary": "Singleton with utilities for audio files and blobs",
+				"SummaryFormat": "text"
 			}
 		}
 	},
@@ -1221,15 +1309,18 @@
 				[
 					"extension",
 					"Text",
-					"->"
+					"->",
+					""
 				],
 				[
 					"",
 					"Boolean",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "Check if extension has a registered MIME type",
+			"SummaryFormat": "text"
 		},
 		"setMimeType()": {
 			"Syntax": "**.setMimeType**( *extension* : Text; *mimeType* : Text )",
@@ -1237,15 +1328,18 @@
 				[
 					"extension",
 					"Text",
-					"->"
+					"->",
+					""
 				],
 				[
 					"mimeType",
 					"Text",
-					"->"
+					"->",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "Add or update a MIME type mapping",
+			"SummaryFormat": "text"
 		},
 		"getMimeType()": {
 			"Syntax": "**.getMimeType**( *extension* : Text ) : Text",
@@ -1253,15 +1347,18 @@
 				[
 					"extension",
 					"Text",
-					"->"
+					"->",
+					""
 				],
 				[
 					"",
 					"Text",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "Get MIME type for a given extension (without dot)",
+			"SummaryFormat": "text"
 		},
 		"types": {
 			"Syntax": "types : Object"
@@ -1425,6 +1522,24 @@
 		},
 		"embeddings": {
 			"Syntax": "embeddings : Text"
+		},
+		"speech": {
+			"Syntax": "speech : Text"
+		},
+		"voices": {
+			"Syntax": "voices : Collection"
+		},
+		"speechFormat": {
+			"Syntax": "speechFormat : Text"
+		},
+		"speechSpeed": {
+			"Syntax": "speechSpeed : Real"
+		},
+		"transcriptions": {
+			"Syntax": "transcriptions : Text"
+		},
+		"transcriptionFormats": {
+			"Syntax": "transcriptionFormats : Collection"
 		}
 	},
 	"OpenAIChoice": {
@@ -1676,6 +1791,9 @@
 		},
 		"files": {
 			"Syntax": "files : cs.AIKit.OpenAIFilesAPI"
+		},
+		"audio": {
+			"Syntax": "audio : cs.AIKit.OpenAIAudioAPI"
 		}
 	},
 	"OpenAIEmbeddingsParameters": {
@@ -2273,6 +2391,112 @@
 			"Syntax": "**.getModels**()",
 			"Params": [],
 			"Summary": ""
+		},
+		"sendSpeech()": {
+			"Syntax": "**.sendSpeech**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onSpeechReceive()": {
+			"Syntax": "**.onSpeechReceive**( *result* : cs.AIKit.OpenAIAudioSpeechResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIAudioSpeechResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onTranscriptionReceive()": {
+			"Syntax": "**.onTranscriptionReceive**( *result* : cs.AIKit.OpenAIAudioTranscriptionResult )",
+			"Params": [
+				[
+					"result",
+					"cs.AIKit.OpenAIAudioTranscriptionResult",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"onTranscriptionDelta()": {
+			"Syntax": "**.onTranscriptionDelta**( *result* : Object )",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"selectAudioFile()": {
+			"Syntax": "**.selectAudioFile**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"showSpeechOnDisk()": {
+			"Syntax": "**.showSpeechOnDisk**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"playSpeech()": {
+			"Syntax": "**.playSpeech**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"onTranscriptionStreamEnd()": {
+			"Syntax": "**.onTranscriptionStreamEnd**( *result* : Object )",
+			"Params": [
+				[
+					"result",
+					"Object",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"transcribeAudio()": {
+			"Syntax": "**.transcribeAudio**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"ensureApiKey()": {
+			"Syntax": "**.ensureApiKey**() : Boolean",
+			"Params": [
+				[
+					"",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get isOllama()": {
+			"Syntax": "**.get isOllama**() : Boolean",
+			"Params": [
+				[
+					"",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"onProviderChange()": {
+			"Syntax": "**.onProviderChange**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"useOpenAI()": {
+			"Syntax": "**.useOpenAI**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"useOllama()": {
+			"Syntax": "**.useOllama**()",
+			"Params": [],
+			"Summary": ""
 		}
 	},
 	"OpenAIModerationsAPI": {
@@ -2539,10 +2763,12 @@
 				[
 					"",
 					"Object",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "The response headers",
+			"SummaryFormat": "text"
 		},
 		"throw()": {
 			"Syntax": "**.throw**()",
@@ -2555,10 +2781,12 @@
 				[
 					"",
 					"Object",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "RateLimit information\rhttps://developers.openai.com/api/docs/guides/rate-limits",
+			"SummaryFormat": "text"
 		},
 		"get terminated()": {
 			"Syntax": "**.get terminated**() : Boolean",
@@ -2566,10 +2794,12 @@
 				[
 					"",
 					"Boolean",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "True if the requested is terminated",
+			"SummaryFormat": "text"
 		},
 		"get errors()": {
 			"Syntax": "**.get errors**() : Collection",
@@ -2577,10 +2807,12 @@
 				[
 					"",
 					"Collection",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "List of errors if any",
+			"SummaryFormat": "text"
 		},
 		"get success()": {
 			"Syntax": "**.get success**() : Boolean",
@@ -2588,10 +2820,12 @@
 				[
 					"",
 					"Boolean",
-					"<-"
+					"<-",
+					""
 				]
 			],
-			"Summary": ""
+			"Summary": "True if success ie. response receive and no API errors.",
+			"SummaryFormat": "text"
 		},
 		"request": {
 			"Syntax": "request : 4D.HTTPRequest"
@@ -2812,5 +3046,351 @@
 		"errors": {
 			"Syntax": "errors : Collection"
 		}
+	},
+	"OpenAIAudioTranscription": {
+		"usage": {
+			"Syntax": "usage : Object"
+		},
+		"words": {
+			"Syntax": "words : Collection"
+		},
+		"logprobs": {
+			"Syntax": "logprobs : Collection"
+		},
+		"languages": {
+			"Syntax": "languages : Collection"
+		},
+		"language": {
+			"Syntax": "language : Text"
+		},
+		"segments": {
+			"Syntax": "segments : Collection"
+		},
+		"duration": {
+			"Syntax": "duration : Real"
+		},
+		"task": {
+			"Syntax": "task : Text"
+		},
+		"text": {
+			"Syntax": "text : Text"
+		}
+	},
+	"OpenAIAudioSpeechAPI": {
+		"create()": {
+			"Syntax": "**.create**( *input* : Text; *model* : Text; *voice* : Variant; *parameters* : cs.AIKit.OpenAIAudioSpeechParameters ) : cs.AIKit.OpenAIAudioSpeechResult",
+			"Params": [
+				[
+					"input",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"model",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"voice",
+					"Variant",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIAudioSpeechParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioSpeechResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Generate audio from input text (text-to-speech).\r*\r* @param $input {Text} The text to generate audio for (required)\r* @param $model {Text} The TTS model to use (required)\r* @param $voice {Text|Object} A voice name, or a custom voice reference as {id: \"voice_1234\"} (required)\r* @param $parameters {cs.OpenAIAudioSpeechParameters} Optional parameters including response_format, speed, instructions\r* @return {cs.OpenAIAudioSpeechResult} Result containing the generated audio\r* @throws Error if input, model or voice is empty",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIAudioTranscriptionParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"filename": {
+			"Syntax": "filename : Text"
+		},
+		"timestamp_granularities": {
+			"Syntax": "timestamp_granularities : Collection"
+		},
+		"known_speaker_names": {
+			"Syntax": "known_speaker_names : Collection"
+		},
+		"temperature": {
+			"Syntax": "temperature : Real"
+		},
+		"response_format": {
+			"Syntax": "response_format : Text"
+		},
+		"prompt": {
+			"Syntax": "prompt : Text"
+		},
+		"stream": {
+			"Syntax": "stream : Boolean"
+		},
+		"languages": {
+			"Syntax": "languages : Collection"
+		},
+		"chunking_strategy": {
+			"Syntax": "chunking_strategy : Variant"
+		},
+		"language": {
+			"Syntax": "language : Text"
+		},
+		"known_speaker_references": {
+			"Syntax": "known_speaker_references : Collection"
+		},
+		"include": {
+			"Syntax": "include : Collection"
+		},
+		"keywords": {
+			"Syntax": "keywords : Collection"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAIAudioTranscriptionsAPI": {
+		"create()": {
+			"Syntax": "**.create**( *file* : Variant; *model* : Text; *parameters* : cs.AIKit.OpenAIAudioTranscriptionParameters ) : cs.AIKit.OpenAIAudioTranscriptionResult",
+			"Params": [
+				[
+					"file",
+					"Variant",
+					"->",
+					""
+				],
+				[
+					"model",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"parameters",
+					"cs.AIKit.OpenAIAudioTranscriptionParameters",
+					"->",
+					""
+				],
+				[
+					"",
+					"cs.AIKit.OpenAIAudioTranscriptionResult",
+					"<-",
+					""
+				]
+			],
+			"Summary": "* Transcribe audio into the input language (speech-to-text).\r*\r* @param $file {4D.File|4D.Blob} The audio file to transcribe (required)\r* @param $model {Text} The transcription model (required)\r* @param $parameters {cs.OpenAIAudioTranscriptionParameters} Optional parameters including language, response_format, temperature\r* @return {cs.OpenAIAudioTranscriptionResult} Result containing the transcription text\r* @throws Error if file is not 4D.File or 4D.Blob, or if model is empty",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"OpenAIAudioTranscriptionResult": {
+		"get textContent()": {
+			"Syntax": "**.get textContent**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Get raw text content for non-JSON response formats (text, srt, vtt)",
+			"SummaryFormat": "text"
+		},
+		"get text()": {
+			"Syntax": "**.get text**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The transcribed text, whatever the response format. Empty on API error.",
+			"SummaryFormat": "text"
+		},
+		"get transcription()": {
+			"Syntax": "**.get transcription**() : cs.AIKit.OpenAIAudioTranscription",
+			"Params": [
+				[
+					"",
+					"cs.AIKit.OpenAIAudioTranscription",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Get the transcription object from the response. Null on API error, or with the non-JSON response formats (text, srt, vtt).",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIAudioSpeechParameters": {
+		"body()": {
+			"Syntax": "**.body**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"stream_format": {
+			"Syntax": "stream_format : Text"
+		},
+		"response_format": {
+			"Syntax": "response_format : Text"
+		},
+		"speed": {
+			"Syntax": "speed : Real"
+		},
+		"instructions": {
+			"Syntax": "instructions : Text"
+		},
+		"_inheritedFrom_": "OpenAIParameters"
+	},
+	"OpenAIAudioAPI": {
+		"speech": {
+			"Syntax": "speech : cs.AIKit.OpenAIAudioSpeechAPI"
+		},
+		"transcriptions": {
+			"Syntax": "transcriptions : cs.AIKit.OpenAIAudioTranscriptionsAPI"
+		},
+		"_inheritedFrom_": "OpenAIAPIResource"
+	},
+	"_AudioUtils": {
+		"filename()": {
+			"Syntax": "**.filename**( *blob* : 4D.Blob ) : Text",
+			"Params": [
+				[
+					"blob",
+					"4D.Blob",
+					"->",
+					""
+				],
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The file name to send an audio blob with: the server identifies the audio format with its extension.",
+			"SummaryFormat": "text"
+		},
+		"filePart()": {
+			"Syntax": "**.filePart**( *file* : Variant; *filename* : Text ) : Object",
+			"Params": [
+				[
+					"file",
+					"Variant",
+					"->",
+					""
+				],
+				[
+					"filename",
+					"Text",
+					"->",
+					""
+				],
+				[
+					"",
+					"Object",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The part to send an audio file or blob in a multipart request, Null if it is not one of them.\r$filename, if any, is the file name sent to the server: its extension tells the audio format.",
+			"SummaryFormat": "text"
+		},
+		"format()": {
+			"Syntax": "**.format**( *blob* : 4D.Blob ) : Text",
+			"Params": [
+				[
+					"blob",
+					"4D.Blob",
+					"->",
+					""
+				],
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The audio format of a blob, read from its first bytes: wav, ogg, flac, m4a, webm or mp3.\rmp3 is the default: ID3 tag and MPEG frame sync are not reliable signatures, and it is the most common.",
+			"SummaryFormat": "text"
+		}
+	},
+	"OpenAIAudioSpeechResult": {
+		"saveToDisk()": {
+			"Syntax": "**.saveToDisk**( *file* : 4D.File ) : Boolean",
+			"Params": [
+				[
+					"file",
+					"4D.File",
+					"->",
+					""
+				],
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Save the audio to disk, whatever the extension of the file. An existing file is replaced.\rReturns false if audio data could not be retrieved",
+			"SummaryFormat": "text"
+		},
+		"get mimeType()": {
+			"Syntax": "**.get mimeType**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Get the MIME type of the audio content from response headers",
+			"SummaryFormat": "text"
+		},
+		"asBlob()": {
+			"Syntax": "**.asBlob**() : 4D.Blob",
+			"Params": [
+				[
+					"",
+					"4D.Blob",
+					"<-",
+					""
+				]
+			],
+			"Summary": "Convert the audio response to a blob. Null if there is no audio, ie. on API error.",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIResult"
 	}
 }
