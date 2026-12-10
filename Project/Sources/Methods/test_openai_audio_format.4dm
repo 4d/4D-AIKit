@@ -20,8 +20,9 @@ ASSERT:C1129($speechBody.instructions=$long; "Long instructions must be sent")
 ASSERT:C1129($speechBody.response_format="custom"; "Unknown response_format must be sent")
 ASSERT:C1129($speechBody.speed=10; "Speed is not limited on client side")
 
-// MARK:- parameters: filename is not a body field
-$transcriptionBody:=cs:C1710.OpenAIAudioTranscriptionParameters.new({filename: "a.wav"}).body()
+// MARK:- parameters: format is not a body field
+$transcriptionBody:=cs:C1710.OpenAIAudioTranscriptionParameters.new({format: "wav"}).body()
+ASSERT:C1129(Not:C34(OB Is defined:C1231($transcriptionBody; "format")); "format must not be sent as a field")
 ASSERT:C1129(Not:C34(OB Is defined:C1231($transcriptionBody; "filename")); "filename must not be sent as a field")
 $transcriptionBody:=cs:C1710.OpenAIAudioTranscriptionParameters.new({}).body()
 ASSERT:C1129(Not:C34(OB Is defined:C1231($transcriptionBody; "temperature")); "temperature not set must not be sent")
@@ -106,6 +107,12 @@ ASSERT:C1129($part.filename="sample.wav"; "File keeps its name: "+$part.filename
 $part:=cs:C1710._AudioUtils.me.filePart(File:C1566("/PACKAGE/sample.mp3"); "sample.wav")
 ASSERT:C1129($part.filename="sample.wav"; "Given filename wins over the file name: "+$part.filename)
 ASSERT:C1129(cs:C1710._AudioUtils.me.filePart("not a file"; "")=Null:C1517; "Text is not a file")
+
+// MARK:- format option: sent as the extension of the file name, with its MIME type
+$part:=cs:C1710._AudioUtils.me.filePart(4D:C1709.Blob.new($bytes); "audio.mp3")  // what transcriptions.create() builds for {format: "mp3"}
+$form:=Convert to text:C1012($client._formData({}; {file: $part}; "BOUNDARY"); "UTF-8")
+ASSERT:C1129(Position:C15("name=\"file\"; filename=\"audio.mp3\""; $form)>0; "format replaces the format deduced from the blob: "+$form)
+ASSERT:C1129(Position:C15("Content-Type: audio/mpeg"; $form)>0; "MIME type of the format: "+$form)
 ASSERT:C1129(cs:C1710._AudioUtils.me.filePart({}; "")=Null:C1517; "Object is not a file")
 
 // MARK:- required arguments

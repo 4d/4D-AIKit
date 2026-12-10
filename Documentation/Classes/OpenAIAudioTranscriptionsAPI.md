@@ -23,7 +23,7 @@ Transcribes audio into the input language (speech-to-text).
 
 An error is thrown if *file* is not a file or a blob, or if *model* is empty.
 
-The server identifies the format of the audio with the extension of the file name. The `filename` parameter (ie. `"audio.wav"`) gives this name. Otherwise it is the name of the file, or for a blob `audio.<format>` with the format deduced from the signature of the content (`wav`, `ogg`, `flac`, `m4a`, `webm`, else `mp3`).
+The server identifies the format of the audio with the extension of the file name. The `format` parameter (ie. `"wav"`) gives this format. Otherwise it is the extension of the file, or for a blob the format deduced from the signature of the content (`wav`, `ogg`, `flac`, `m4a`, `webm`, else `mp3`).
 
 #### Available Models
 
@@ -63,7 +63,7 @@ var $result:=$client.audio.transcriptions.create($audioFile; "gpt-transcribe"; $
 Transcribe a blob:
 
 ```4d
-var $result:=$client.audio.transcriptions.create($audioBlob; "gpt-transcribe"; {filename: "meeting.m4a"})
+var $result:=$client.audio.transcriptions.create($audioBlob; "gpt-transcribe"; {format: "m4a"})
 ```
 
 Stream the text while it is transcribed (see [asynchronous call](../asynchronous-call.md)):

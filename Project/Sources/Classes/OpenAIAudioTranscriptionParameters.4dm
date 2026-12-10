@@ -34,8 +34,8 @@ property temperature : Real:=-1
 // The timestamp granularities to populate, ie. "word" and "segment". Need the response format verbose_json.
 property timestamp_granularities : Collection
 
-// The file name sent to the server, ie. "audio.wav": its extension tells the audio format. By default the name of the file, or deduced from the content of a blob. Not sent as a field.
-property filename : Text
+// The audio format, ie. "wav": replaces the extension of the file or the format deduced from the content of a blob. Not sent as a field.
+property format : Text
 
 Class extends OpenAIParameters
 

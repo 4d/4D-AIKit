@@ -19,7 +19,7 @@ The `OpenAIAudioTranscriptionParameters` class is designed to configure and mana
 | `response_format`          | Text       | The format of the transcript output (see formats below). Default: `json`.                       |
 | `stream`                   | Boolean    | Enable streaming of the transcription response. Asynchronous: you must provide a callback, see [transcriptions.create()](OpenAIAudioTranscriptionsAPI.md#create). |
 | `temperature`              | Real       | Sampling temperature between 0 and 1. Not sent when not set: the provider default is used.        |
-| `filename`                 | Text       | The file name sent to the server, ie. `"audio.wav"`: its extension tells the audio format. By default the name of the file, or for a blob `audio.<format>` with the format deduced from its signature. |
+| `format`                   | Text       | The audio format, ie. `"wav"`. Replaces the extension of the file, or the format deduced from the signature of a blob. |
 
 ### response_format
 

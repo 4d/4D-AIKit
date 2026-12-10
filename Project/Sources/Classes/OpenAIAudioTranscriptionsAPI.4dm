@@ -25,7 +25,9 @@ Function create($file : Variant; $model : Text; $parameters : cs:C1710.OpenAIAud
 		ASSERT:C1129($parameters._isAsync(); "When streaming you must provide a formula")
 	End if
 
-	var $part:=cs:C1710._AudioUtils.me.filePart($file; String:C10($parameters["filename"]))
+	// the server reads the audio format from the extension of the file name
+	var $filename : Text:=(Length:C16(String:C10($parameters.format))>0) ? ("audio."+$parameters.format) : ""
+	var $part:=cs:C1710._AudioUtils.me.filePart($file; $filename)
 	If ($part=Null:C1517)
 		throw:C1805(1; "Expected a non-empty value for `file` (must be 4D.File or 4D.Blob/Blob)")
 	End if

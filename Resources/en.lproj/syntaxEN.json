@@ -3128,8 +3128,8 @@
 			],
 			"Summary": ""
 		},
-		"filename": {
-			"Syntax": "filename : Text"
+		"format": {
+			"Syntax": "format : Text"
 		},
 		"timestamp_granularities": {
 			"Syntax": "timestamp_granularities : Collection"
