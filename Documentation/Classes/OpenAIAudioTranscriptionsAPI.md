@@ -74,27 +74,29 @@ $client.audio.transcriptions.create($audioFile; "gpt-transcribe"; {stream: True;
     onTerminate: Formula(MyEnd($1))})
 ```
 
-The callbacks receive an [OpenAIChatCompletionsStreamResult](OpenAIChatCompletionsStreamResult.md), with the event in its `data` property:
+`onData` receives an [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md) for each event: a `transcript.text.delta` for each piece of text, then `transcript.text.done` with the complete text.
 
 ```4d
 // MyDelta
-#DECLARE($result : cs.AIKit.OpenAIChatCompletionsStreamResult)
-If (String($result.data.type)="transcript.text.delta")
-    Form.text+=String($result.data.delta)
+#DECLARE($event : cs.AIKit.OpenAIAudioTranscriptionStreamResult)
+If ($event.type="transcript.text.delta")
+    Form.text+=$event.delta
 End if
 ```
 
+`onTerminate`, `onResponse` and `onError` receive an [OpenAIAudioTranscriptionResult](OpenAIAudioTranscriptionResult.md), as the synchronous call: `text`, `transcription` and `usage` come from the `transcript.text.done` event.
+
 ```4d
-// MyEnd: `data` is the last event, with the full text
-#DECLARE($result : cs.AIKit.OpenAIChatCompletionsStreamResult)
+// MyEnd
+#DECLARE($result : cs.AIKit.OpenAIAudioTranscriptionResult)
 If ($result.success)
-    Form.text:=String($result.data.text)
-    Form.usage:=$result.usage  // in the transcript.text.done event, if the server sends it
+    Form.text:=$result.text  // the complete text
+    Form.usage:=$result.usage  // if the server sends it
 End if
 ```
 
 > [!NOTE]
-> A server that ignores `stream`, like whisper.cpp, calls `onTerminate` only: still read the text from `$result.data.text`.
+> A server that ignores `stream`, like whisper.cpp, calls `onTerminate` only, with the same result. If the stream is cut before its end, `text` is the text received so far.
 
 ## See also
 

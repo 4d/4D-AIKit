@@ -1,6 +1,55 @@
 // Result class for audio transcription (speech-to-text)
+// With `stream`, it is also the result of onTerminate, onResponse and onError: it reads the event stream.
 
 Class extends OpenAIResult
+
+// The body as an object. For a streamed transcription, the last event "transcript.text.done": it holds the complete text, the languages and the usage.
+Function _objectBody() : Object
+	var $body:=Super:C1706._objectBody()
+	If ($body#Null:C1517)
+		return $body
+	End if
+
+	var $events:=This:C1470._streamEvents()
+	If ($events.length=0)
+		return Null:C1517
+	End if
+
+	$body:=$events.query("type = :1"; "transcript.text.done").last()
+	If ($body=Null:C1517)
+		$body:={text: $events.extract("delta").join("")}  // the stream was cut before its end: the text received so far
+	End if
+	This:C1470._parsed:=$body
+	return $body
+
+	// The decoded data events of a streamed body. Empty if the body is not an event stream.
+Function _streamEvents() : Collection
+	var $events:=[]
+	If ((This:C1470.request=Null:C1517) || (This:C1470.request.response=Null:C1517))
+		return $events
+	End if
+	var $text:=This:C1470.textContent
+	var $contentType : Text:=(This:C1470.headers=Null:C1517) ? "" : String:C10(This:C1470.headers["content-type"])
+	If ((Position:C15("text/event-stream"; $contentType)=0) && (Position:C15("data:"; $text)#1))
+		return $events
+	End if
+
+	// SSE allows CRLF, LF and bare CR as line separator
+	$text:=Replace string:C233($text; Char:C90(Carriage return:K15:38)+Char:C90(Line feed:K15:40); Char:C90(Line feed:K15:40))
+	$text:=Replace string:C233($text; Char:C90(Carriage return:K15:38); Char:C90(Line feed:K15:40))
+
+	var $line : Text
+	For each ($line; Split string:C1554($text; Char:C90(Line feed:K15:40)))
+		If ((Position:C15("data:"; $line)#1) || (Position:C15("{"; $line)=0))
+			continue  // other field, comment, or a data without json like "[DONE]"
+		End if
+		var $event : Variant:=Try(JSON Parse:C1218(Substring:C12($line; Position:C15("{"; $line))))
+		If (Value type:C1509($event)=Is object:K8:27)
+			$events.push($event)
+		End if
+	End for each
+
+	return $events
 
 // Get the transcription object from the response. Null on API error, or with the non-JSON response formats (text, srt, vtt).
 Function get transcription() : cs:C1710.OpenAIAudioTranscription

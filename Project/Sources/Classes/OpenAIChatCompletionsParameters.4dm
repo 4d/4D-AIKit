@@ -134,3 +134,6 @@ Function body() : Object
 Function _isAsync() : Boolean
 	return Super:C1706._isAsync()\
 		 || ((Bool:C1537(This:C1470.stream)) && (This:C1470.onData#Null:C1517) && (OB Instance of:C1731(This:C1470.onData; 4D:C1709.Function)))
+	
+Function _streamResultClass() : 4D:C1709.Class
+	return cs:C1710.OpenAIChatCompletionsStreamResult

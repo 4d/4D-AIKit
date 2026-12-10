@@ -45,10 +45,16 @@ Function onTerminate($request : 4D:C1709.HTTPRequest; $event : Object)
 			This:C1470._handleSSELine($request; $pending)
 		End if 
 		
-		var $result:=cs:C1710.OpenAIChatCompletionsStreamResult.new($request; $request.response.body; True:C214)
+		var $result : cs:C1710.OpenAIResult
+		If (OB Instance of:C1731(This:C1470._result; cs:C1710.OpenAIChatCompletionsResult))
+			$result:=This:C1470._parameters._streamResultClass().new($request; $request.response.body; True:C214)  // chat: the last chunk
+		Else
+			$result:=This:C1470._result  // the result of the synchronous call, which reads the event stream
+			$result._terminated:=True:C214
+		End if
 		If (This:C1470._streamErrors.length>0)
 			$result._streamErrors:=This:C1470._streamErrors  // some packets were skipped, data could be incomplete
-		End if 
+		End if
 		_openAICallbacks(This:C1470._parameters; $result)
 	Else 
 		This:C1470._result._terminated:=True:C214  // force terminated because onTerminate is before onTerminated
@@ -138,7 +144,7 @@ Function _handleSSELine($request : 4D:C1709.HTTPRequest; $line : Text) : Boolean
 		return True:C214  // some local servers (Qwen, MLX) send their keep alive comment as a data value: "data: : ping"
 	End if 
 	
-	var $chunkResult:=cs:C1710.OpenAIChatCompletionsStreamResult.new($request; $payload; False:C215)
+	var $chunkResult : cs:C1710.OpenAIStreamResult:=This:C1470._parameters._streamResultClass().new($request; $payload; False:C215)
 	If (($chunkResult._decodingErrors#Null:C1517) && ($chunkResult._decodingErrors.length>0))
 		// a complete data packet we cannot decode: keep the stream alive but remember it
 		This:C1470._streamErrors.combine($chunkResult._decodingErrors)

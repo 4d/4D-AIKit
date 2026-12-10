@@ -61,7 +61,7 @@ Throws the first error in the `errors` collection. This function is useful for p
 Several classes inherit from `OpenAIResult` to extend its functionality for specific use cases. Below are some of the classes that extend `OpenAIResult`:
 
 - [OpenAIChatCompletionsResult](OpenAIChatCompletionsResult.md)
-- [OpenAIChatCompletionsStreamResult](OpenAIChatCompletionsStreamResult.md)
+- [OpenAIStreamResult](OpenAIStreamResult.md), and its subclasses [OpenAIChatCompletionsStreamResult](OpenAIChatCompletionsStreamResult.md) and [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md)
 - [OpenAIImagesResult](OpenAIImagesResult.md)
 - [OpenAIModelResult](OpenAIModelResult.md)
 - [OpenAIModelListResult](OpenAIModelListResult.md)

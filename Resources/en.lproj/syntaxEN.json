@@ -102,6 +102,52 @@
 				"Summary": ""
 			}
 		},
+		"OpenAIStreamResult": {
+			"new()": {
+				"Syntax": "**.new**( *request* : 4D.HTTPRequest; *body* : Variant; *terminated* : Boolean )",
+				"Params": [
+					[
+						"request",
+						"4D.HTTPRequest",
+						"->"
+					],
+					[
+						"body",
+						"Variant",
+						"->"
+					],
+					[
+						"terminated",
+						"Boolean",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
+		"OpenAIAudioTranscriptionStreamResult": {
+			"new()": {
+				"Syntax": "**.new**( *request* : 4D.HTTPRequest; *body* : Variant; *terminated* : Boolean )",
+				"Params": [
+					[
+						"request",
+						"4D.HTTPRequest",
+						"->"
+					],
+					[
+						"body",
+						"Variant",
+						"->"
+					],
+					[
+						"terminated",
+						"Boolean",
+						"->"
+					]
+				],
+				"Summary": ""
+			}
+		},
 		"_Env": {
 			"new()": {
 				"Syntax": "**.new**()",
@@ -819,17 +865,6 @@
 		}
 	},
 	"OpenAIChatCompletionsStreamResult": {
-		"get usage()": {
-			"Syntax": "**.get usage**() : Object",
-			"Params": [
-				[
-					"",
-					"Object",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
 		"get choices()": {
 			"Syntax": "**.get choices**() : Collection",
 			"Params": [
@@ -841,23 +876,37 @@
 			],
 			"Summary": ""
 		},
-		"get terminated()": {
-			"Syntax": "**.get terminated**() : Boolean",
-			"Params": [
-				[
-					"",
-					"Boolean",
-					"<-"
-				]
-			],
-			"Summary": ""
-		},
 		"get choice()": {
 			"Syntax": "**.get choice**() : cs.AIKit.OpenAIChoice",
 			"Params": [
 				[
 					"",
 					"cs.AIKit.OpenAIChoice",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"_inheritedFrom_": "OpenAIStreamResult"
+	},
+	"OpenAIStreamResult": {
+		"get usage()": {
+			"Syntax": "**.get usage**() : Object",
+			"Params": [
+				[
+					"",
+					"Object",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"get terminated()": {
+			"Syntax": "**.get terminated**() : Boolean",
+			"Params": [
+				[
+					"",
+					"Boolean",
 					"<-"
 				]
 			],
@@ -889,6 +938,100 @@
 			"Syntax": "data : Object"
 		},
 		"_inheritedFrom_": "OpenAIResult"
+	},
+	"OpenAIAudioTranscriptionStreamResult": {
+		"get type()": {
+			"Syntax": "**.get type**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The type of the event: transcript.text.delta, transcript.text.done, or transcript.text.segment (diarized_json format)",
+			"SummaryFormat": "text"
+		},
+		"get delta()": {
+			"Syntax": "**.get delta**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The piece of text added by a transcript.text.delta event. Empty for the other events.",
+			"SummaryFormat": "text"
+		},
+		"get text()": {
+			"Syntax": "**.get text**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The complete text of a transcript.text.done event, or the text of a transcript.text.segment event. Empty for a delta.",
+			"SummaryFormat": "text"
+		},
+		"get logprobs()": {
+			"Syntax": "**.get logprobs**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The log probabilities of the tokens, with include containing logprobs. Null otherwise.",
+			"SummaryFormat": "text"
+		},
+		"get languages()": {
+			"Syntax": "**.get languages**() : Collection",
+			"Params": [
+				[
+					"",
+					"Collection",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The languages detected in the audio, as a collection of {code}, in the transcript.text.done event. Null otherwise.",
+			"SummaryFormat": "text"
+		},
+		"get segmentId()": {
+			"Syntax": "**.get segmentId**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-",
+					""
+				]
+			],
+			"Summary": "The identifier of the diarized segment of a delta, or of a transcript.text.segment event. Empty otherwise.",
+			"SummaryFormat": "text"
+		},
+		"get done()": {
+			"Syntax": "**.get done**() : Boolean",
+			"Params": [
+				[
+					"",
+					"Boolean",
+					"<-",
+					""
+				]
+			],
+			"Summary": "True for the last event, transcript.text.done: it holds the complete text and the usage.",
+			"SummaryFormat": "text"
+		},
+		"_inheritedFrom_": "OpenAIStreamResult"
 	},
 	"OpenAIFileResult": {
 		"get file()": {
@@ -3230,7 +3373,7 @@
 					""
 				]
 			],
-			"Summary": "The transcribed text, whatever the response format. Empty on API error.",
+			"Summary": "The transcribed text, whatever the response format, also when streamed. Empty on API error.",
 			"SummaryFormat": "text"
 		},
 		"get transcription()": {

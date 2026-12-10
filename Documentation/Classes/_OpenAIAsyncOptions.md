@@ -30,4 +30,4 @@ On terminate send [OpenAIResult](OpenAIResult.md) to the callback "formula".
 
 ### onData()
 
-On data receive send [OpenAIChatCompletionsStreamResult](OpenAIChatCompletionsStreamResult.md) to the callback "formula".
+On data receive send an [OpenAIStreamResult](OpenAIStreamResult.md) to the callback "formula": its class is given by the parameters, ie. [OpenAIChatCompletionsStreamResult](OpenAIChatCompletionsStreamResult.md) for a chat completion, [OpenAIAudioTranscriptionStreamResult](OpenAIAudioTranscriptionStreamResult.md) for a transcription.

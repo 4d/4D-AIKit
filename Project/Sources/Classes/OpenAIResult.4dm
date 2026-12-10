@@ -10,6 +10,9 @@ property _terminated : Boolean
 // to force errors'
 property _errors : Collection
 
+// Errors on SSE packets skipped during a stream, set on the terminate result.
+property _streamErrors : Collection
+
 // True if success ie. response receive and no API errors.
 Function get success : Boolean
 	If ((This:C1470.request=Null:C1517) || (This:C1470.request.response=Null:C1517))
@@ -76,8 +79,12 @@ Function get errors : Collection
 	var $body:=This:C1470._objectBody()
 	If ((($body#Null:C1517) && ($body.error#Null:C1517)) || (This:C1470.request.response.status>=300))
 		return [cs:C1710.OpenAIError.new(This:C1470.request.response; $body)]
-	End if 
-	
+	End if
+
+	If ((This:C1470._streamErrors#Null:C1517) && (This:C1470._streamErrors.length>0))
+		return This:C1470._streamErrors  // success could be True: data is there but incomplete
+	End if
+
 	return []
 	
 Function throw()

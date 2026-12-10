@@ -2,6 +2,8 @@
 
 The `OpenAIAudioTranscriptionResult` class handles the response from audio transcription (speech-to-text) requests.
 
+With `stream: True`, it is also the result received by `onTerminate`, `onResponse` and `onError`: it reads the event stream, and its `text`, `transcription` and `usage` come from the last event, `transcript.text.done`.
+
 ## Inherits
 
 - [OpenAIResult](OpenAIResult.md)
@@ -48,7 +50,7 @@ For models billed by audio duration, like `whisper-1` (`type` is `"duration"`):
 | `type` | Text | Always `"duration"`. |
 | `seconds` | Real | Duration of the input audio, in seconds. |
 
-The `text` format has no `usage`, and other servers may not return it, like Ollama. When streaming, `usage` is in the `transcript.text.done` event: see [transcriptions.create()](OpenAIAudioTranscriptionsAPI.md#create).
+The `text` format has no `usage`, and other servers may not return it, like Ollama. When streaming, `usage` comes from the `transcript.text.done` event.
 
 ```4d
 var $usage:=$result.usage

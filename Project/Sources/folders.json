@@ -4,6 +4,7 @@
 			"_openAICallbacks"
 		],
 		"classes": [
+			"OpenAIStreamResult",
 			"_OpenAIAsyncOptions"
 		]
 	},
@@ -47,6 +48,7 @@
 			"OpenAIAudioTranscription",
 			"OpenAIAudioTranscriptionParameters",
 			"OpenAIAudioTranscriptionResult",
+			"OpenAIAudioTranscriptionStreamResult",
 			"OpenAIAudioTranscriptionsAPI"
 		]
 	},

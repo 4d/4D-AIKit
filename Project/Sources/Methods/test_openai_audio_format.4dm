@@ -247,3 +247,76 @@ ASSERT:C1129($aliasResult.request.url="http://127.0.0.1:1/local/v1/audio/transcr
 ASSERT:C1129(Not:C34($aliasResult.success); "Connection must fail")
 ASSERT:C1129($aliasResult.text=""; "No text when connection failed")
 ASSERT:C1129($aliasResult.transcription=Null:C1517; "No transcription when connection failed")
+
+// MARK:- stream: the event class depends on the parameters
+ASSERT:C1129(cs:C1710.OpenAIParameters.new()._streamResultClass()=cs:C1710.OpenAIStreamResult; "Default stream event class")
+ASSERT:C1129(cs:C1710.OpenAIChatCompletionsParameters.new()._streamResultClass()=cs:C1710.OpenAIChatCompletionsStreamResult; "Chat stream event class")
+ASSERT:C1129(cs:C1710.OpenAIAudioTranscriptionParameters.new()._streamResultClass()=cs:C1710.OpenAIAudioTranscriptionStreamResult; "Transcription stream event class")
+
+// MARK:- stream: typed events of a transcription (payloads of the real OpenAI stream, gpt-transcribe)
+var $event:=cs:C1710.OpenAIAudioTranscriptionStreamResult.new(Null:C1517; "data: {\"type\":\"transcript.text.delta\",\"delta\":\"This\",\"logprobs\":[{\"token\":\"This\",\"logprob\":0.0,\"bytes\":[84,104,105,115]}]}"; False:C215)
+ASSERT:C1129(OB Instance of:C1731($event; cs:C1710.OpenAIStreamResult); "A transcription event is a stream result")
+ASSERT:C1129($event.success; "Delta event decoded")
+ASSERT:C1129($event.type="transcript.text.delta"; "Delta type: "+$event.type)
+ASSERT:C1129($event.delta="This"; "Delta text: "+$event.delta)
+ASSERT:C1129($event.text=""; "No complete text in a delta")
+ASSERT:C1129(Not:C34($event.done); "A delta is not the last event")
+ASSERT:C1129($event.logprobs[0].token="This"; "Delta logprobs")
+ASSERT:C1129($event.segmentId=""; "No segment without diarization")
+
+$event:=cs:C1710.OpenAIAudioTranscriptionStreamResult.new(Null:C1517; "data: {\"type\":\"transcript.text.done\",\"text\":\"This audio file\",\"usage\":{\"type\":\"duration\",\"seconds\":5},\"languages\":[{\"code\":\"en\"}]}"; False:C215)
+ASSERT:C1129($event.done; "Done event")
+ASSERT:C1129($event.text="This audio file"; "Complete text in the done event: "+$event.text)
+ASSERT:C1129($event.delta=""; "No delta in the done event")
+ASSERT:C1129($event.languages[0].code="en"; "Languages in the done event")
+ASSERT:C1129($event.usage.seconds=5; "Usage in the done event")
+
+$event:=cs:C1710.OpenAIAudioTranscriptionStreamResult.new(Null:C1517; "data: {\"type\":\"transcript.text.delta\",\"delta\":\"Hi\",\"segment_id\":\"seg_1\"}"; False:C215)
+ASSERT:C1129($event.segmentId="seg_1"; "Segment of a diarized delta: "+$event.segmentId)
+$event:=cs:C1710.OpenAIAudioTranscriptionStreamResult.new(Null:C1517; "data: {\"type\":\"transcript.text.segment\",\"id\":\"seg_2\",\"speaker\":\"A\",\"start\":0,\"end\":1.5,\"text\":\"Hi there\"}"; False:C215)
+ASSERT:C1129(($event.segmentId="seg_2") && ($event.text="Hi there") && ($event.data.speaker="A"); "Segment event: "+JSON Stringify:C1217($event.data))
+
+// MARK:- stream: the chat chunks are still chat chunks
+var $chatChunk:=cs:C1710.OpenAIChatCompletionsStreamResult.new(Null:C1517; "data: {\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hi\"}}]}"; False:C215)
+ASSERT:C1129(OB Instance of:C1731($chatChunk; cs:C1710.OpenAIStreamResult); "A chat chunk is a stream result")
+ASSERT:C1129($chatChunk.choices.length=1; "Chat chunk choices: "+JSON Stringify:C1217($chatChunk.data))
+
+// MARK:- stream: the transcription result reads the event stream (onTerminate)
+var $sse : Text:="data: {\"type\":\"transcript.text.delta\",\"delta\":\"This\"}\r\n\r\n"+\
+"data: {\"type\":\"transcript.text.delta\",\"delta\":\" audio\"}\r\n\r\n"+\
+"data: {\"type\":\"transcript.text.done\",\"text\":\"This audio\",\"usage\":{\"type\":\"duration\",\"seconds\":5},\"languages\":[{\"code\":\"en\"}]}\r\n\r\n"+\
+"data: [DONE]\r\n\r\n"
+$headers:={}
+$headers["content-type"]:="text/event-stream; charset=utf-8"
+$transcript:=cs:C1710.OpenAIAudioTranscriptionResult.new()
+$transcript.request:={response: {status: 200; headers: $headers; body: $sse}}
+ASSERT:C1129($transcript.success; "Streamed transcription")
+ASSERT:C1129($transcript.text="This audio"; "Complete text from the done event: "+$transcript.text)
+ASSERT:C1129($transcript.transcription.languages[0].code="en"; "Languages from the done event")
+ASSERT:C1129($transcript.usage.seconds=5; "Usage from the done event")
+ASSERT:C1129($transcript.errors.length=0; "No error: "+JSON Stringify:C1217($transcript.errors))
+ASSERT:C1129($transcript.textContent=$sse; "textContent is the raw event stream")
+
+// the stream was cut before its done event: the text received so far
+$transcript:=cs:C1710.OpenAIAudioTranscriptionResult.new()
+$transcript.request:={response: {status: 200; headers: $headers; body: Substring:C12($sse; 1; Position:C15("data: {\"type\":\"transcript.text.done\""; $sse)-1)}}
+ASSERT:C1129($transcript.text="This audio"; "Text of the deltas when the done event is missing: "+$transcript.text)
+
+// a server that does not send the content type
+$transcript:=cs:C1710.OpenAIAudioTranscriptionResult.new()
+$transcript.request:={response: {status: 200; headers: {}; body: $sse}}
+ASSERT:C1129($transcript.text="This audio"; "Event stream detected from the body: "+$transcript.text)
+
+// some packets could not be decoded during the stream
+$transcript:=cs:C1710.OpenAIAudioTranscriptionResult.new()
+$transcript.request:={response: {status: 200; headers: $headers; body: $sse}}
+$transcript._streamErrors:=[{message: "Unexpected stream data"}]
+ASSERT:C1129($transcript.success && ($transcript.errors.length=1); "Stream errors are reported, with success: "+JSON Stringify:C1217($transcript.errors))
+
+// the server refuses the request: a json error, not an event stream
+$headers:={}
+$headers["content-type"]:="application/json; charset=utf-8"
+$transcript:=cs:C1710.OpenAIAudioTranscriptionResult.new()
+$transcript.request:={response: {status: 404; headers: $headers; body: "{\"error\":{\"message\":\"The model `bad-model` does not exist\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}"}}
+ASSERT:C1129(Not:C34($transcript.success) && ($transcript.text="") && ($transcript.transcription=Null:C1517); "No text on a stream error")
+ASSERT:C1129($transcript.errors.length=1; "The error of the server: "+JSON Stringify:C1217($transcript.errors))

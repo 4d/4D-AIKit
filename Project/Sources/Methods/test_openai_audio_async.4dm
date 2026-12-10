@@ -118,17 +118,24 @@ If ($audioFile.exists)
 	
 	cs:C1710._TestSignal.me.wait(30*1000)
 	
-	var $streamResult : cs:C1710.OpenAIChatCompletionsStreamResult:=cs:C1710._TestSignal.me.result
+	// onTerminate receives the same result as the synchronous call
+	var $streamResult : cs:C1710.OpenAIAudioTranscriptionResult:=cs:C1710._TestSignal.me.result
 	var $streamChunks:=cs:C1710._TestSignal.me.chunks
+	ASSERT:C1129(OB Instance of:C1731($streamResult; cs:C1710.OpenAIAudioTranscriptionResult); "onTerminate must receive a transcription result: "+OB Class:C1730($streamResult).name)
 	If (Asserted:C1132(Bool:C1537($streamResult.success); "Cannot stream transcription (async): "+JSON Stringify:C1217($streamResult.errors)))
-		ASSERT:C1129(String:C10($streamResult.data.type)="transcript.text.done"; "Last event must be done: "+JSON Stringify:C1217($streamResult.data))
-		ASSERT:C1129(Length:C16(String:C10($streamResult.data.text))>0; "Last event must have the text: "+JSON Stringify:C1217($streamResult.data))
+		ASSERT:C1129(Length:C16($streamResult.text)>0; "The streamed result must have the complete text")
+		If (Asserted:C1132($streamResult.transcription#Null:C1517; "The streamed result must have a transcription"))
+			ASSERT:C1129($streamResult.transcription.text=$streamResult.text; "transcription.text must be the complete text")
+		End if 
 	End if 
 	If (Asserted:C1132(($streamChunks#Null:C1517) && ($streamChunks.length>0); "No chunk received for transcription streaming"))
-		ASSERT:C1129(String:C10($streamChunks[0].data.type)="transcript.text.delta"; "First event must be a delta: "+JSON Stringify:C1217($streamChunks[0].data))
+		var $firstChunk : cs:C1710.OpenAIAudioTranscriptionStreamResult:=$streamChunks[0]
+		ASSERT:C1129(OB Instance of:C1731($firstChunk; cs:C1710.OpenAIAudioTranscriptionStreamResult); "onData must receive a transcription stream result: "+OB Class:C1730($firstChunk).name)
+		ASSERT:C1129($firstChunk.type="transcript.text.delta"; "First event must be a delta: "+JSON Stringify:C1217($firstChunk.data))
+		ASSERT:C1129($streamChunks[$streamChunks.length-1].done; "Last event must be done: "+JSON Stringify:C1217($streamChunks[$streamChunks.length-1].data))
 		// the pieces of text received in onData make the complete text
 		var $deltas : Text:=$streamChunks.extract("data.delta").join("")
-		ASSERT:C1129($deltas=String:C10($streamResult.data.text); "Deltas must make the complete text: ["+$deltas+"] vs ["+String:C10($streamResult.data.text)+"]")
+		ASSERT:C1129($deltas=$streamResult.text; "Deltas must make the complete text: ["+$deltas+"] vs ["+$streamResult.text+"]")
 	End if
 
 	cs:C1710._TestSignal.me.reset()
@@ -141,15 +148,15 @@ If ($audioFile.exists)
 	cs:C1710._TestSignal.me.init()
 
 	// no onTerminate: onData alone makes the call asynchronous, the signal is triggered by the last event
-	CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.transcriptions.create($audioFile; $models.transcriptions; {stream: True:C214; onData: Formula:C1597(cs:C1710._TestSignal.me.pushChunk($1; String:C10($1.data.type)="transcript.text.done"))})))
+	CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.transcriptions.create($audioFile; $models.transcriptions; {stream: True:C214; onData: Formula:C1597(cs:C1710._TestSignal.me.pushChunk($1; $1.done))})))
 
 	cs:C1710._TestSignal.me.wait(30*1000)
 
 	$streamChunks:=cs:C1710._TestSignal.me.chunks
 	If (Asserted:C1132(($streamChunks#Null:C1517) && ($streamChunks.length>0); "No chunk received for transcription streaming with onData only"))
-		var $lastChunk : Object:=$streamChunks[$streamChunks.length-1]
-		ASSERT:C1129(String:C10($lastChunk.data.type)="transcript.text.done"; "onData must receive the done event: "+JSON Stringify:C1217($lastChunk.data))
-		ASSERT:C1129(Length:C16(String:C10($lastChunk.data.text))>0; "The done event must have the text: "+JSON Stringify:C1217($lastChunk.data))
+		var $lastChunk : cs:C1710.OpenAIAudioTranscriptionStreamResult:=$streamChunks[$streamChunks.length-1]
+		ASSERT:C1129($lastChunk.done; "onData must receive the done event: "+JSON Stringify:C1217($lastChunk.data))
+		ASSERT:C1129(Length:C16($lastChunk.text)>0; "The done event must have the text: "+JSON Stringify:C1217($lastChunk.data))
 	End if
 
 	cs:C1710._TestSignal.me.reset()
