@@ -14,12 +14,20 @@ property transcriptionFormats : Collection  // the supported response_format val
 
 Class constructor($client : cs:C1710.OpenAI)
 	
-	// OpenAI shuts down all its /audio/speech models on 2027-01-06, and gpt-transcribe has only the json and text formats
-	This:C1470.speech:=(Current date:C33<!2027-01-06!) ? "gpt-4o-mini-tts" : ""
+	// gpt-transcribe has only the json and text formats
+	This:C1470.speech:="gpt-4o-mini-tts"
 	This:C1470.voices:=["alloy"; "echo"; "nova"]
 	This:C1470.transcriptionFormats:=["json"; "text"]
 	
-	Case of 
+	Case of
+		: (Position:C15("api.openai.com"; $client.baseURL)>0)
+
+			// OpenAI shuts down all its /audio/speech models on 2027-01-06: no speech model left to test.
+			// A mock or another compatible server keeps the speech tests.
+			If (Current date:C33>=!2027-01-06!)
+				This:C1470.speech:=""
+			End if
+
 		: ((Position:C15("ollama"; $client.baseURL)>0) || (Position:C15(":11434"; $client.baseURL)>0))
 			
 			This:C1470.embeddings:="nomic-embed-text"

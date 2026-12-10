@@ -25,8 +25,12 @@ Function trigger($result : cs:C1710.OpenAIResult)
 	End use 
 	This:C1470.signal.trigger()
 	
-Function pushChunk($result : cs:C1710.OpenAIResult)
+	// $last: trigger the signal, for a stream without onTerminate
+Function pushChunk($result : cs:C1710.OpenAIResult; $last : Boolean)
 	$result._requestSharable()
 	Use (This:C1470)
 		This:C1470.chunks.push(OB Copy:C1225($result; ck shared:K85:29; This:C1470))
-	End use 
+	End use
+	If ($last)
+		This:C1470.signal.trigger()
+	End if 

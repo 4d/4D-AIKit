@@ -126,8 +126,32 @@ If ($audioFile.exists)
 	End if 
 	If (Asserted:C1132(($streamChunks#Null:C1517) && ($streamChunks.length>0); "No chunk received for transcription streaming"))
 		ASSERT:C1129(String:C10($streamChunks[0].data.type)="transcript.text.delta"; "First event must be a delta: "+JSON Stringify:C1217($streamChunks[0].data))
-	End if 
-	
+		// the pieces of text received in onData make the complete text
+		var $deltas : Text:=$streamChunks.extract("data.delta").join("")
+		ASSERT:C1129($deltas=String:C10($streamResult.data.text); "Deltas must make the complete text: ["+$deltas+"] vs ["+String:C10($streamResult.data.text)+"]")
+	End if
+
 	cs:C1710._TestSignal.me.reset()
-	
-End if 
+
+End if
+
+// MARK:- Test Transcription streaming with onData only (async)
+If ($audioFile.exists)
+
+	cs:C1710._TestSignal.me.init()
+
+	// no onTerminate: onData alone makes the call asynchronous, the signal is triggered by the last event
+	CALL WORKER:C1389(Current method name:C684; Formula:C1597($client.audio.transcriptions.create($audioFile; $models.transcriptions; {stream: True:C214; onData: Formula:C1597(cs:C1710._TestSignal.me.pushChunk($1; String:C10($1.data.type)="transcript.text.done"))})))
+
+	cs:C1710._TestSignal.me.wait(30*1000)
+
+	$streamChunks:=cs:C1710._TestSignal.me.chunks
+	If (Asserted:C1132(($streamChunks#Null:C1517) && ($streamChunks.length>0); "No chunk received for transcription streaming with onData only"))
+		var $lastChunk : Object:=$streamChunks[$streamChunks.length-1]
+		ASSERT:C1129(String:C10($lastChunk.data.type)="transcript.text.done"; "onData must receive the done event: "+JSON Stringify:C1217($lastChunk.data))
+		ASSERT:C1129(Length:C16(String:C10($lastChunk.data.text))>0; "The done event must have the text: "+JSON Stringify:C1217($lastChunk.data))
+	End if
+
+	cs:C1710._TestSignal.me.reset()
+
+End if
