@@ -28,7 +28,7 @@ Upload a file that can be used across various endpoints.
 | `parameters`    | [OpenAIFileParameters](OpenAIFileParameters.md) | Optional parameters including expiration policy.         |
 | Function result | [OpenAIFileResult](OpenAIFileResult.md) | The file result |
 
-**Throws:** An error if `file` is not a 4D.File or 4D.Blob, or if `purpose` is empty.
+**Throws:** An error if `file` is not a 4D.File or 4D.Blob, or if `purpose` is empty. A `file` that does not exist on disk throws the 4D file error when it is read: no request is sent, and the callbacks are not called.
 
 #### Supported Purposes
 

@@ -140,6 +140,25 @@ Catch
 End try
 ASSERT:C1129($thrown; "Bad file type must throw")
 
+// MARK:- a file not on disk throws the 4D file error, before any request
+var $missingFile:=File:C1566("/PACKAGE/aikit_missing_audio.mp3")
+var $fileError : Integer
+$fileError:=0
+Try
+	$client.audio.transcriptions.create($missingFile; "model")
+Catch
+	$fileError:=(Last errors:C1799.query("errCode = 600").length>0) ? 600 : -1
+End try
+ASSERT:C1129($fileError=600; "Missing file must throw the 4D file error (600) for a transcription: "+String:C10($fileError))
+
+$fileError:=0
+Try
+	$client.files.create($missingFile; "user_data")
+Catch
+	$fileError:=(Last errors:C1799.query("errCode = 600").length>0) ? 600 : -1
+End try
+ASSERT:C1129($fileError=600; "Missing file must throw the 4D file error (600) for a file upload: "+String:C10($fileError))
+
 // MARK:- speech result
 var $audio : Blob
 TEXT TO BLOB:C554("ID3 audio"; $audio; UTF8 text without length:K22:17)

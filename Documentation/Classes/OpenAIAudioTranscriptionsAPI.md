@@ -21,7 +21,7 @@ Transcribes audio into the input language (speech-to-text).
 | *parameters*   | [OpenAIAudioTranscriptionParameters](OpenAIAudioTranscriptionParameters.md) | Optional parameters for transcription.       |
 | Function result| [OpenAIAudioTranscriptionResult](OpenAIAudioTranscriptionResult.md) | The result containing the transcription.             |
 
-An error is thrown if *file* is not a file or a blob, or if *model* is empty.
+An error is thrown if *file* is not a file or a blob, or if *model* is empty. A *file* that does not exist on disk throws the 4D file error when it is read: no request is sent, and the callbacks are not called.
 
 The server identifies the format of the audio with the extension of the file name. The `format` parameter (ie. `"wav"`) gives this format. Otherwise it is the extension of the file, or for a blob the format deduced from the signature of the content (`wav`, `ogg`, `flac`, `m4a`, `webm`, else `mp3`).
 
