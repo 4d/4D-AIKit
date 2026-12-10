@@ -83,6 +83,23 @@ https://developers.openai.com/api/reference/resources/images
 var $images:=$client.images.generate("A futuristic city skyline at sunset"; {size: "1024x1024"}).images
 ```
 
+#### Audio
+
+https://developers.openai.com/api/reference/resources/audio
+
+Transcribe an audio file
+
+```4d
+var $text:=$client.audio.transcriptions.create(File("/RESOURCES/audio/meeting.mp3"); "gpt-transcribe").text
+```
+
+Generate an audio file from text
+
+```4d
+var $result:=$client.audio.speech.create("Hello, welcome to 4D AIKit!"; "speech"; "alloy") // "speech": model alias
+$result.saveToDisk(Folder(fk desktop folder).file("welcome.mp3"))
+```
+
 #### Models
 
 https://developers.openai.com/api/reference/resources/models
