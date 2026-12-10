@@ -140,6 +140,24 @@ Catch
 End try
 ASSERT:C1129($thrown; "Bad file type must throw")
 
+// MARK:- stream needs an onData callback
+var $streamError : Text
+var $transcriptionParams : Object
+For each ($transcriptionParams; [{stream: True:C214}; {stream: True:C214; onTerminate: Formula:C1597(True:C214)}; {stream: True:C214; formula: Formula:C1597(True:C214)}])
+	$streamError:=""
+	Try
+		$client.audio.transcriptions.create(4D:C1709.Blob.new($bytes); "model"; $transcriptionParams)
+	Catch
+		$streamError:=String:C10(Last errors:C1799.first().message)
+	End try
+	ASSERT:C1129($streamError="Expected an `onData` callback when `stream` is True"; "stream without onData must throw: "+JSON Stringify:C1217($transcriptionParams)+" "+$streamError)
+End for each
+
+var $streamParams:=cs:C1710.OpenAIAudioTranscriptionParameters.new({stream: True:C214; onData: Formula:C1597(True:C214)})
+ASSERT:C1129($streamParams._isAsync(); "stream with onData only is asynchronous")
+ASSERT:C1129(cs:C1710.OpenAIAudioTranscriptionParameters.new($streamParams)._isAsync(); "onData is kept when copying a parameters object")
+ASSERT:C1129(Not:C34(cs:C1710.OpenAIAudioTranscriptionParameters.new({onData: Formula:C1597(True:C214)})._isAsync()); "onData without stream is not asynchronous")
+
 // MARK:- a file not on disk throws the 4D file error, before any request
 var $missingFile:=File:C1566("/PACKAGE/aikit_missing_audio.mp3")
 var $fileError : Integer

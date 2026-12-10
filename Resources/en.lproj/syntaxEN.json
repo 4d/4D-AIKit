@@ -3149,6 +3149,9 @@
 		"stream": {
 			"Syntax": "stream : Boolean"
 		},
+		"onData": {
+			"Syntax": "onData : 4D.Function"
+		},
 		"languages": {
 			"Syntax": "languages : Collection"
 		},

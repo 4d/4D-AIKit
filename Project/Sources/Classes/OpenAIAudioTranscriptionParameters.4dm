@@ -25,8 +25,11 @@ property prompt : Text
 // The format of the transcript output, ie. json, text, srt, verbose_json, vtt, diarized_json
 property response_format : Text
 
-// Enable streaming of the transcription response. You must provide a formula.
+// Enable streaming of the transcription response. You must provide an onData callback.
 property stream : Boolean
+
+// Function to call asynchronously for each event of the stream, with `stream`. /!\ Be sure your current process not die.
+property onData : 4D:C1709.Function
 
 // Sampling temperature between 0 and 1. Not sent when negative (default -1): the provider default is used.
 property temperature : Real:=-1
@@ -41,6 +44,17 @@ Class extends OpenAIParameters
 
 Class constructor($object : Object)
 	Super:C1705($object)
+
+	If ((This:C1470.onData=Null:C1517) && ($object#Null:C1517) && ($object.onData#Null:C1517))
+		This:C1470.onData:=$object.onData
+	End if
+
+Function _isAsync() : Boolean
+	return Super:C1706._isAsync() || This:C1470._isStreaming()
+
+	// True if the text is received piece by piece: stream with an onData callback.
+Function _isStreaming() : Boolean
+	return Bool:C1537(This:C1470.stream) && (This:C1470.onData#Null:C1517) && (OB Instance of:C1731(This:C1470.onData; 4D:C1709.Function))
 
 Function body() : Object
 	var $body:=Super:C1706.body()

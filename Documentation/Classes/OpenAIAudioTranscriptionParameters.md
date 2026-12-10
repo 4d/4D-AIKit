@@ -17,7 +17,8 @@ The `OpenAIAudioTranscriptionParameters` class is designed to configure and mana
 | `languages`                | Collection | The possible languages of the input audio in ISO-639-1 format (e.g., `["en"; "fr"]`). **Use it with `gpt-transcribe`**, in place of `language`. |
 | `prompt`                   | Text       | Optional text to guide the model's style or continue a previous audio segment.                  |
 | `response_format`          | Text       | The format of the transcript output (see formats below). Default: `json`.                       |
-| `stream`                   | Boolean    | Enable streaming of the transcription response. Asynchronous: you must provide a callback, see [transcriptions.create()](OpenAIAudioTranscriptionsAPI.md#create). |
+| `stream`                   | Boolean    | Enable streaming of the transcription response. Asynchronous: you must provide an `onData` callback, see [transcriptions.create()](OpenAIAudioTranscriptionsAPI.md#create). |
+| `onData`                   | 4D.Function | With `stream`, function called for each event of the stream. Required with `stream`. |
 | `temperature`              | Real       | Sampling temperature between 0 and 1. Not sent when not set: the provider default is used.        |
 | `format`                   | Text       | The audio format, ie. `"wav"`. Replaces the extension of the file, or the format deduced from the signature of a blob. |
 

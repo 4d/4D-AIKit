@@ -21,8 +21,8 @@ Function create($file : Variant; $model : Text; $parameters : cs:C1710.OpenAIAud
 		$parameters:=cs:C1710.OpenAIAudioTranscriptionParameters.new($parameters)
 	End if
 
-	If (Bool:C1537($parameters.stream))
-		ASSERT:C1129($parameters._isAsync(); "When streaming you must provide a formula")
+	If (Bool:C1537($parameters.stream) && Not:C34($parameters._isStreaming()))
+		throw:C1805(1; "Expected an `onData` callback when `stream` is True")
 	End if
 
 	// the server reads the audio format from the extension of the file name
