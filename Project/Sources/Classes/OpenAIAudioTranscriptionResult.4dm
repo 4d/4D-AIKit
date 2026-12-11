@@ -19,7 +19,9 @@ Function _objectBody() : Object
 	If ($body=Null:C1517)
 		$body:={text: $events.extract("delta").join("")}  // the stream was cut before its end: the text received so far
 	End if
-	This:C1470._parsed:=$body
+	If (Not:C34(OB Is shared:C1759(This:C1470)))  // a shared copy, like the one of a worker, cannot cache without Use
+		This:C1470._parsed:=$body
+	End if
 	return $body
 
 	// The decoded data events of a streamed body. Empty if the body is not an event stream.

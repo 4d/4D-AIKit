@@ -50,7 +50,9 @@ Function _objectBody() : Object
 					Try
 						var $parsed:=(JSON Parse:C1218(This:C1470.request.response.body))
 						If (Value type:C1509($parsed)=Is object:K8:27)
-							This:C1470._parsed:=$parsed
+							If (Not:C34(OB Is shared:C1759(This:C1470)))  // a shared copy cannot cache without Use
+								This:C1470._parsed:=$parsed
+							End if 
 							return $parsed
 						End if 
 					Catch
