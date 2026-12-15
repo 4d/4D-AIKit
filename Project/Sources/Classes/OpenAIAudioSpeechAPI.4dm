@@ -32,7 +32,7 @@ Function create($input : Text; $model : Text; $voice : Variant; $parameters : cs
 				throw:C1805(1; "Expected a non-empty value for `voice`")
 			End if
 		: (Value type:C1509($voice)=Is object:K8:27)
-			If (Length:C16(String:C10($voice.id))=0)
+			If (($voice.id=Null:C1517) || (Length:C16(String:C10($voice.id))=0))
 				throw:C1805(1; "Expected an `id` for the custom `voice`")
 			End if
 		Else

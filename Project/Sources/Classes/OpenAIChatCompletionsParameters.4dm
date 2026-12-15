@@ -85,7 +85,7 @@ Function _mapTools
 Function body() : Object
 	var $body : Object:=Super:C1706.body()
 	
-	If (Length:C16(String:C10(This:C1470.model))>0)
+	If ((This:C1470.model#Null:C1517) && (Length:C16(String:C10(This:C1470.model))>0))
 		$body.model:=This:C1470.model
 	End if 
 	If (This:C1470.max_completion_tokens>0)
@@ -109,7 +109,7 @@ Function body() : Object
 	If (This:C1470.stream_options#Null:C1517)
 		$body.stream_options:=This:C1470.stream_options
 	End if 
-	If (Length:C16(String:C10(This:C1470.reasoning_effort))>0)
+	If ((This:C1470.reasoning_effort#Null:C1517) && (Length:C16(String:C10(This:C1470.reasoning_effort))>0))
 		$body.reasoning_effort:=This:C1470.reasoning_effort
 	End if 
 	If (This:C1470.response_format#Null:C1517)
@@ -126,7 +126,7 @@ Function body() : Object
 	If (This:C1470.prediction#Null:C1517)
 		$body.prediction:=This:C1470.prediction
 	End if 
-	If (Length:C16(String:C10(This:C1470.service_tier))>0)
+	If ((This:C1470.service_tier#Null:C1517) && (Length:C16(String:C10(This:C1470.service_tier))>0))
 		$body.service_tier:=This:C1470.service_tier
 	End if 
 	return $body

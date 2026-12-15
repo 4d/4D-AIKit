@@ -12,7 +12,7 @@ Class constructor($object : Object)
 Function body() : Object
 	var $body:=Super:C1706.body()
 	
-	If (Length:C16(String:C10(This:C1470.encoding_format))>0)
+	If ((This:C1470.encoding_format#Null:C1517) && (Length:C16(String:C10(This:C1470.encoding_format))>0))
 		$body.encoding_format:=This:C1470.encoding_format
 	End if 
 	If (This:C1470.dimensions>0)

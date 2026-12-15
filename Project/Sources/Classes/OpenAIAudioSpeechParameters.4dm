@@ -18,11 +18,11 @@ Class constructor($object : Object)
 Function body() : Object
 	var $body:=Super:C1706.body()
 
-	If (Length:C16(String:C10(This:C1470.instructions))>0)
+	If ((This:C1470.instructions#Null:C1517) && (Length:C16(String:C10(This:C1470.instructions))>0))
 		$body.instructions:=This:C1470.instructions
 	End if
 
-	If (Length:C16(String:C10(This:C1470.response_format))>0)
+	If ((This:C1470.response_format#Null:C1517) && (Length:C16(String:C10(This:C1470.response_format))>0))
 		$body.response_format:=This:C1470.response_format
 	End if
 
@@ -30,7 +30,7 @@ Function body() : Object
 		$body.speed:=This:C1470.speed
 	End if
 
-	If (Length:C16(String:C10(This:C1470.stream_format))>0)
+	If ((This:C1470.stream_format#Null:C1517) && (Length:C16(String:C10(This:C1470.stream_format))>0))
 		$body.stream_format:=This:C1470.stream_format
 	End if
 

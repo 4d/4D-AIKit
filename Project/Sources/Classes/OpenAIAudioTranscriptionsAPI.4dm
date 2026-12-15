@@ -26,7 +26,7 @@ Function create($file : Variant; $model : Text; $parameters : cs:C1710.OpenAIAud
 	End if
 
 	// the server reads the audio format from the extension of the file name
-	var $filename : Text:=(Length:C16(String:C10($parameters.format))>0) ? ("audio."+$parameters.format) : ""
+	var $filename : Text:=(($parameters.format#Null:C1517) && (Length:C16(String:C10($parameters.format))>0)) ? ("audio."+$parameters.format) : ""
 	var $part:=cs:C1710._AudioUtils.me.filePart($file; $filename)
 	If ($part=Null:C1517)
 		throw:C1805(1; "Expected a non-empty value for `file` (must be 4D.File or 4D.Blob/Blob)")

@@ -56,7 +56,7 @@ Function create($file : Variant; $purpose : Text; $parameters : cs:C1710.OpenAIF
 	var $body:=$parameters.body()
 	$body.purpose:=$purpose
 	
-	If (Length:C16(String:C10($parameters.filename))>0)
+	If (($parameters.filename#Null:C1517) && (Length:C16(String:C10($parameters.filename))>0))
 		var $files:={file: {file: $file; filename: $parameters.filename}}
 	Else 
 		$files:={file: $file}

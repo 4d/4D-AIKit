@@ -61,7 +61,7 @@ Class constructor($object : Object)
 Function body() : Object
 	var $body:={}
 	
-	If (Length:C16(String:C10(This:C1470.user))>0)
+	If ((This:C1470.user#Null:C1517) && (Length:C16(String:C10(This:C1470.user))>0))
 		$body.user:=This:C1470.user
 	End if 
 	

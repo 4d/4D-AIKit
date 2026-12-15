@@ -18,7 +18,7 @@ Function body() : Object
 		$body.expires_after:={}
 		
 		// Anchor timestamp after which the expiration policy applies. Supported anchors: created_at.
-		If (Length:C16(String:C10(This:C1470.expires_after.anchor))>0)
+		If ((This:C1470.expires_after.anchor#Null:C1517) && (Length:C16(String:C10(This:C1470.expires_after.anchor))>0))
 			$body.expires_after.anchor:=This:C1470.expires_after.anchor
 		End if 
 		

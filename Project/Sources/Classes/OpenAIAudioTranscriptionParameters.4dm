@@ -73,15 +73,15 @@ Function body() : Object
 		End if
 	End for each
 
-	If (Length:C16(String:C10(This:C1470.language))>0)
+	If ((This:C1470.language#Null:C1517) && (Length:C16(String:C10(This:C1470.language))>0))
 		$body.language:=This:C1470.language
 	End if
 
-	If (Length:C16(String:C10(This:C1470.prompt))>0)
+	If ((This:C1470.prompt#Null:C1517) && (Length:C16(String:C10(This:C1470.prompt))>0))
 		$body.prompt:=This:C1470.prompt
 	End if
 
-	If (Length:C16(String:C10(This:C1470.response_format))>0)
+	If ((This:C1470.response_format#Null:C1517) && (Length:C16(String:C10(This:C1470.response_format))>0))
 		$body.response_format:=This:C1470.response_format
 	End if
 

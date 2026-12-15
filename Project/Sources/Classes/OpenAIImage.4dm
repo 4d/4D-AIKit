@@ -21,11 +21,11 @@ Class constructor($object : Object)
 Function asBlob() : 4D:C1709.Blob
 	
 	Case of 
-		: (Length:C16(String:C10(This:C1470.url))>0)
+		: ((This:C1470.url#Null:C1517) && (Length:C16(String:C10(This:C1470.url))>0))
 			
 			return cs:C1710._ImageUtils.me.httpURLToBlob(This:C1470.url)
 			
-		: (Length:C16(String:C10(This:C1470.b64_json))>0)
+		: ((This:C1470.b64_json#Null:C1517) && (Length:C16(String:C10(This:C1470.b64_json))>0))
 			
 			return cs:C1710._ImageUtils.me.base64ToBlob(This:C1470.b64_json)
 			
