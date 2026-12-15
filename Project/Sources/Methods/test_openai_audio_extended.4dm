@@ -3377,7 +3377,8 @@ var $c27972_params:=cs.OpenAIAudioTranscriptionParameters.new({stream: True; \
 	onTerminate: Formula(cs._TestAudio.me.add("onTerminate"; $1; True))})
 var $c27972_result:=cs.OpenAIAudioTranscriptionResult.new()
 $c27972_result.request:=$u.request(200; "application/json"; JSON Stringify({text: $hello}))
-var $c27972_options:=cs._OpenAIAsyncOptions.new({method: "POST"; headers: {}}; $mock; $c27972_params; $c27972_result)
+var $c27972_class : 4D.Class:=cs._OpenAIAsyncOptions
+var $c27972_options:=$c27972_class.new({method: "POST"; headers: {}}; $mock; $c27972_params; $c27972_result)
 $u.init()
 $msg:=$u.errorOf(Formula($c27972_options.onData(Null; {data: $u.blobOf(JSON Stringify({text: $hello}))})))
 ASSERT($msg=""; "#27972 the json body must not fail because of stream: "+$msg)
@@ -4446,8 +4447,9 @@ End if
 // MARK:- #27725 Verify audio.speech.create() throws model error when model is Null or omitted
 $r:=Null
 $msg:=""
+var $c27725_speech : Object:=$mock.audio.speech
 Try
-	$r:=$mock.audio.speech.create("Hello world"; Null; "alloy")
+	$r:=$c27725_speech.create.apply($c27725_speech; ["Hello world"; Null; "alloy"])
 Catch
 	$msg:=(Last errors.length>0) ? String(Last errors.first().message) : "error"
 End try
