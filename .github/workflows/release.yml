@@ -26,6 +26,7 @@ jobs:
         uses: 4d/build4d-action@main
         with:
           actions: "release"
+          strip-tests: "true"
           product-line: vcs
           version: vcs
           build: official
