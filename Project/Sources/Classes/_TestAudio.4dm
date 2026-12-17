@@ -78,8 +78,10 @@ Function call($object : Object; $function : Text; $arguments : Collection; $sign
 	// Run a formula and return the message of the error it throws, "" if none
 Function errorOf($formula : 4D:C1709.Function) : Text
 	var $message : Text
+	var $value : Variant
 	Try
-		$formula.call()
+		// the result is assigned: in compiled mode, a call as a statement of a formula reading an attribute raises "A ':=' was expected"
+		$value:=$formula.call()
 	Catch
 		$message:=(Last errors:C1799.length>0) ? String:C10(Last errors:C1799.first().message) : "error"
 	End try
@@ -88,8 +90,9 @@ Function errorOf($formula : 4D:C1709.Function) : Text
 	// Run a formula and return the errors it throws, [] if none
 Function errorsOf($formula : 4D:C1709.Function) : Collection
 	var $errors:=[]
+	var $value : Variant
 	Try
-		$formula.call()
+		$value:=$formula.call()  // assigned, see errorOf
 	Catch
 		$errors:=Last errors:C1799.copy()
 	End try

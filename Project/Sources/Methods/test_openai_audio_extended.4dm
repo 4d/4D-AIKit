@@ -262,7 +262,8 @@ If ($hasApiKey)
 End if 
 
 // MARK:- #27805 Verify transcription of a file larger than the 25 MB provider limit
-// The provider decides its limits: api.openai.com accepts this 26 MB silent file. Only the consistency of the result is checked.
+// The provider decides its limits: api.openai.com accepts this 26 MB silent file with gpt-transcribe (whisper-1 refuses it, see #27958).
+// Only the consistency of the result is checked.
 var $c27805_file : 4D.File
 If ($hasApiKey)
 	$c27805_file:=$g1_dir.file("big.wav")
